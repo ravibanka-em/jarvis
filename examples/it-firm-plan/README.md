@@ -67,3 +67,5 @@ a firm GitHub organisation.
 1. Jarvis → 2. Inbox agent (email) → 3. Researcher → 4. CEO + team board → 5. Operations, Marketing, Sales (one
 at a time) → 6. Business Analyst, Project Manager, Designer, System Admin → 7. first client project through the
 full flow. Each agent: interview, blueprint, "build it", one-week trial, review, then the next.
+
+Step-by-step build guides for every agent in this plan: [docs/agents/](../../docs/agents/README.md).

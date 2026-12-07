@@ -1,0 +1,100 @@
+# CEO agent and the firm board
+
+The CEO agent sets the firm's direction: strategy, growth plan, pipeline overview, weekly plan, approvals within the limits you set. This step also creates the **firm board**, the shared repository where all firm agents assign work and talk both ways.
+
+| | |
+|---|---|
+| **Repository** | `firm-ceo` |
+| **GitHub owner** | **Your firm's organisation** |
+| **Environment** | `Firm-Leadership` |
+| **Time** | about 45 minutes, plus a one-week trial |
+
+## Before you start
+Jarvis live. A **GitHub organisation** for the firm (github.com → your avatar → **Your organizations** →
+**New organization**; the Free plan is fine to start). Your **firm email** connected in claude.ai → Settings →
+Connectors, if you want the CEO to read it.
+> **Check:** a Claude account may connect only one account per connector type (e.g. one Gmail). If your
+> personal Inbox agent already uses Gmail, the firm email may need a different connector (e.g. a Google Workspace
+> or Outlook connector) or a separate setup; Jarvis will tell you what it can see.
+
+## 1. Create the repository (about 2 minutes)
+1. Go to **github.com/new** (signed in as yourself).
+2. **Owner:** choose **your firm's organisation** from the Owner dropdown. Everything for the firm lives in the firm's organisation, so the firm owns its work.
+3. **Repository name:** `firm-ceo`.
+4. Choose **Private**.
+5. Leave **Add a README**, **.gitignore** and **license** all unticked, so the repository starts empty (Jarvis
+   fills it in).
+6. Click **Create repository**.
+
+> Creating it yourself, under the right owner, is the reliable way: a cloud session may not be allowed to create
+> repositories under an organisation, and you control exactly where it lands.
+
+## 2. Give Claude access to it (about 1 minute)
+The Claude GitHub app is installed **separately** on your personal account and on your organisation.
+1. GitHub → your organisation's page → **Settings** → **GitHub Apps** (under Integrations) → **Claude** → **Configure**.
+2. Under **Repository access**, keep **Only select repositories** and add `firm-ceo`. Save.
+3. **First firm repository only:** if Claude isn't installed on the organisation yet, install it: in
+   claude.ai/code open the repository picker → **Add repositories / Configure GitHub** → on GitHub choose your
+   **organisation** (not your personal account) → **Only select repositories** → pick the repository → **Install**.
+   You need to be an owner of the organisation (you are, if you created it).
+
+## 3. Environment: Firm-Leadership (about 2 minutes)
+1. claude.ai/code → environment menu → **Add environment**.
+2. **Name:** `Firm-Leadership` · **Personal** · **Network access: Limited** with **Allow package managers** ticked.
+3. Leave variables and setup script empty. Never put keys in variables (they're stored as plain text).
+4. If the settings show a **Repositories** list, add `<org>/firm-ceo`.
+5. Save.
+
+## 4. Create the firm board
+See **The firm board** at the end of this guide (do it before step 5).
+
+## 5. Build it with Jarvis (about 20–30 minutes)
+1. Open a session on **your Jarvis repository** (claude.ai/code or the mobile app), environment **Jarvis**.
+2. Say: **"Build an agent for the CEO of my IT consulting and services firm, and create the firm board. I've already created the repository <org>/firm-ceo
+   and the environment Firm-Leadership."**
+3. Jarvis asks the 11 required questions, then up to 31 choices. Suggested answers for this agent:
+
+| Question | Suggested answer |
+|---|---|
+| M1 Name and purpose | CEO agent: run my IT consulting and services firm's direction and growth |
+| M3 Jobs | Weekly plan and priorities, pipeline and growth review, approving managers' proposals within limits, monthly firm report to me |
+| M4 Instructions from | Only me |
+| M5 Memory | ★ Files in its repository |
+| M6 Connections | Firm email (read), firm calendar, CRM or a sheet of clients and leads |
+| M7 Channel | ★ Claude app |
+| M8 Schedule | 1 run a day on working days + weekly plan on Mondays |
+| M9 Always ask | ★ list, plus: prices, proposals, hiring, spending, anything sent to a client |
+| M10 Token plan | ~6 runs/week |
+| D31 Team | Yes: **create the board now** (`firm-board`); role `ceo`, reports to owner, accepts goals from owner, may message ops-manager, marketing-manager, sales-manager, researcher |
+
+4. Read the blueprint, ask for changes, then say **"build it"**. Jarvis fills the repository, sets up the
+   agent's memory, adds it to its agent registry and projects list (and adds it to the firm board's `chain.yaml`), and gives you the routine steps.
+
+## 6. Create its routines (about 5 minutes)
+At **claude.ai/code/routines → New routine**, once per routine below. Paste the prompt Jarvis gives you (it's
+also in the agent's `docs/routines/`), choose repository **<org>/firm-ceo**, environment **Firm-Leadership**, and tick
+only the listed connectors (untick the rest).
+
+| Routine | Schedule (your time zone) | Model | Connectors |
+|---|---|---|---|
+| CEO run | Mon–Fri 09:00 | Capable | Firm email, firm calendar, CRM/sheet |
+| CEO weekly plan | Mon 09:30 | Capable | Same |
+
+Then say **"routines done"** in your Jarvis session. It checks them and asks you to press **Run now** once on each
+(dry runs: nothing is sent until go-live).
+
+## 7. Trial and go-live
+1. Watch the dry runs; when they look right, open a session on **<org>/firm-ceo** and say **"go live"**.
+2. One week at low autonomy (drafts and proposals only), then a review in Jarvis's weekly digest.
+3. Only after that review, start the next agent in the [build order](README.md#build-order).
+
+**Checks:** the agent appears in Jarvis's agent registry and briefing · its Run Log gets a row per run · its
+weekly budget shows in Jarvis's digest · it reads the firm board and answers items addressed to it.
+
+## The firm board (created in this step)
+1. **Create it yourself first**, like step 1: Owner = **your organisation**, name `firm-board`, Private, empty.
+2. Add `firm-board` to the Claude GitHub app on the organisation (step 2).
+3. In the build conversation, tell Jarvis: **"The board repository is <org>/firm-board, already created."** Jarvis
+   copies the template (`docs/templates/team-board/` in your Jarvis repository) into it and adds the CEO to
+   `chain.yaml`.
+4. Every later firm agent joins this board in its own guide.

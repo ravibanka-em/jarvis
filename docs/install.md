@@ -21,7 +21,9 @@ update their pages.
    button, then **Create a new repository**.
    - The button only exists on this page (not on your profile, dashboard or the "New repository" page).
 4. Fill in the form:
-   - **Owner:** your account.
+   - **Owner:** **your personal account**. If you've created an organisation (e.g. for a business), it also
+     appears here: don't choose it for Jarvis. Jarvis is your personal assistant; firm repositories go under the
+     organisation (see [docs/agents/](agents/README.md)).
    - **Repository name:** e.g. `jarvis` (or the name you'll give your assistant).
    - **Include all branches:** leave it unticked.
    - Choose **Private**. Your copy will hold your memory, so keep it private.
@@ -165,3 +167,7 @@ When a project's work needs a website its environment can't reach, or an API key
 | I want fewer runs or a lower budget | Say "change my settings" → token plan |
 | A run says it couldn't save memory | It saved to the `memory-pending` branch; fix the GitHub app access (step 8) and the next run merges it |
 | I want to start over | Say "change my settings" for specific answers, or create a fresh copy (Part A) |
+
+## Next: building more agents
+Step-by-step guides for every other agent (Inbox, Researcher, CEO and the firm board, managers, specialists,
+client projects and workers), including which GitHub owner each repository uses: **[docs/agents/](agents/README.md)**.

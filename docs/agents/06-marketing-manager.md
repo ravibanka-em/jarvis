@@ -1,0 +1,85 @@
+# Marketing Manager
+
+Builds the firm's brand and demand: content, campaigns, website, social. Takes goals from the CEO; consults the Researcher; gives goals to the specialists (e.g. the Designer for brand assets, the System Admin for the website).
+
+| | |
+|---|---|
+| **Repository** | `firm-marketing` |
+| **GitHub owner** | **Your firm's organisation** |
+| **Environment** | `Firm-Leadership` |
+| **Time** | about 45 minutes, plus a one-week trial |
+
+## Before you start
+The CEO agent and firm board built ([04-ceo-and-board.md](04-ceo-and-board.md)).
+
+## 1. Create the repository (about 2 minutes)
+1. Go to **github.com/new** (signed in as yourself).
+2. **Owner:** choose **your firm's organisation** from the Owner dropdown. Everything for the firm lives in the firm's organisation, so the firm owns its work.
+3. **Repository name:** `firm-marketing`.
+4. Choose **Private**.
+5. Leave **Add a README**, **.gitignore** and **license** all unticked, so the repository starts empty (Jarvis
+   fills it in).
+6. Click **Create repository**.
+
+> Creating it yourself, under the right owner, is the reliable way: a cloud session may not be allowed to create
+> repositories under an organisation, and you control exactly where it lands.
+
+## 2. Give Claude access to it (about 1 minute)
+The Claude GitHub app is installed **separately** on your personal account and on your organisation.
+1. GitHub → your organisation's page → **Settings** → **GitHub Apps** (under Integrations) → **Claude** → **Configure**.
+2. Under **Repository access**, keep **Only select repositories** and add `firm-marketing`. Save.
+3. **First firm repository only:** if Claude isn't installed on the organisation yet, install it: in
+   claude.ai/code open the repository picker → **Add repositories / Configure GitHub** → on GitHub choose your
+   **organisation** (not your personal account) → **Only select repositories** → pick the repository → **Install**.
+   You need to be an owner of the organisation (you are, if you created it).
+
+## 3. Environment: Firm-Leadership (about 2 minutes)
+`Firm-Leadership` is shared with the CEO, Operations, Marketing and Sales agents. If it doesn't exist yet, create it as in [04-ceo-and-board.md](04-ceo-and-board.md)
+(step 3). If it exists, open it (environment menu → **Edit**) and add `<org>/firm-marketing` to its
+**Repositories** list, if the list is shown. 
+
+## 4. Give it the firm board
+The board repository (`firm-board`, in your organisation) must also be selected in the Claude GitHub app on the
+organisation (step 2), so this agent's routines can read and write it. Do this once; it covers all firm agents.
+
+## 5. Build it with Jarvis (about 20–30 minutes)
+1. Open a session on **your Jarvis repository** (claude.ai/code or the mobile app), environment **Jarvis**.
+2. Say: **"Build an agent for the Marketing Manager of my IT firm, reporting to the CEO agent. I've already created the repository <org>/firm-marketing
+   and the environment Firm-Leadership."**
+3. Jarvis asks the 11 required questions, then up to 31 choices. Suggested answers for this agent:
+
+| Question | Suggested answer |
+|---|---|
+| M1 Name and purpose | Marketing Manager: builds the firm's brand and demand: content, campaigns, website, social |
+| M3 Jobs | Marketing plan and calendar, content drafts for approval, campaign ideas, website updates through the specialists, monthly marketing report |
+| M4 Instructions from | Me; goals from the CEO agent through the firm board |
+| M5 Memory | ★ Files in its repository |
+| M6 Connections | Firm email (read), social or website tools if connected |
+| M7 Channel | ★ Claude app |
+| M8 Schedule | 1 run a day on working days |
+| M9 Always ask | ★ list, plus: anything sent to a client or published |
+| M10 Token plan | ~5 runs/week |
+| D31 Team | Yes, board `firm-board`; role `marketing-manager`, reports to ceo, accepts goals from ceo, may message ops-manager, sales-manager, business-analyst, project-manager, designer, system-admin, researcher |
+
+4. Read the blueprint, ask for changes, then say **"build it"**. Jarvis fills the repository, sets up the
+   agent's memory, adds it to its agent registry and projects list (and adds it to the firm board's `chain.yaml`), and gives you the routine steps.
+
+## 6. Create its routines (about 5 minutes)
+At **claude.ai/code/routines → New routine**, once per routine below. Paste the prompt Jarvis gives you (it's
+also in the agent's `docs/routines/`), choose repository **<org>/firm-marketing**, environment **Firm-Leadership**, and tick
+only the listed connectors (untick the rest).
+
+| Routine | Schedule (your time zone) | Model | Connectors |
+|---|---|---|---|
+| Marketing Manager run | Mon–Fri, a different hour from the other managers (e.g. 10:00 / 10:30 / 11:00) | Capable | As in M6 |
+
+Then say **"routines done"** in your Jarvis session. It checks them and asks you to press **Run now** once on each
+(dry runs: nothing is sent until go-live).
+
+## 7. Trial and go-live
+1. Watch the dry runs; when they look right, open a session on **<org>/firm-marketing** and say **"go live"**.
+2. One week at low autonomy (drafts and proposals only), then a review in Jarvis's weekly digest.
+3. Only after that review, start the next agent in the [build order](README.md#build-order).
+
+**Checks:** the agent appears in Jarvis's agent registry and briefing · its Run Log gets a row per run · its
+weekly budget shows in Jarvis's digest · it reads the firm board and answers items addressed to it.

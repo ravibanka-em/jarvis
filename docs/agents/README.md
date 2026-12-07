@@ -1,0 +1,70 @@
+# Building your agents, step by step
+
+These guides build the full plan in [`examples/it-firm-plan/`](../../examples/it-firm-plan/README.md): Jarvis as
+the main agent, a personal lane, and an IT consulting and services firm run by agents. Adapt the names to your
+own plan; the steps are the same for any agent.
+
+## Who owns which repository
+
+On **github.com/new** the **Owner** dropdown shows your personal account and any organisation you've created.
+The rule: **personal things under your personal account; everything for the firm under the firm's
+organisation.** Jarvis is personal, even though it manages the firm's agents too.
+
+| Repository | GitHub owner | Environment | Guide |
+|---|---|---|---|
+| `jarvis` | **Personal account** | `Jarvis` | [01-jarvis.md](01-jarvis.md) |
+| `agent-inbox` | **Personal account** | `Inbox` | [02-inbox.md](02-inbox.md) |
+| `agent-research` | **Personal account** | `Research` | [03-researcher.md](03-researcher.md) |
+| `firm-board` | **Firm organisation** | (none; read by the firm agents) | [04-ceo-and-board.md](04-ceo-and-board.md) |
+| `firm-ceo` | **Firm organisation** | `Firm-Leadership` | [04-ceo-and-board.md](04-ceo-and-board.md) |
+| `firm-ops` | **Firm organisation** | `Firm-Leadership` | [05-operations-manager.md](05-operations-manager.md) |
+| `firm-marketing` | **Firm organisation** | `Firm-Leadership` | [06-marketing-manager.md](06-marketing-manager.md) |
+| `firm-sales` | **Firm organisation** | `Firm-Leadership` | [07-sales-manager.md](07-sales-manager.md) |
+| `firm-ba` | **Firm organisation** | `Firm-Delivery` | [08-business-analyst.md](08-business-analyst.md) |
+| `firm-pm` | **Firm organisation** | `Firm-Delivery` | [09-project-manager.md](09-project-manager.md) |
+| `firm-design` | **Firm organisation** | `Firm-Delivery` | [10-designer.md](10-designer.md) |
+| `firm-sysadmin` | **Firm organisation** | `Infra` | [11-system-admin.md](11-system-admin.md) |
+| `client-<name>` (one per client project) | **Firm organisation** | `client-<name>` | [12-client-projects-and-workers.md](12-client-projects-and-workers.md) |
+
+**Why:**
+- **The firm owns its work:** client code, the board and the firm's agents stay with the firm if you add
+  people, sell, or change accounts. Your personal assistant, inbox and research stay yours.
+- **Access stays separate:** the Claude GitHub app is installed **separately** on your personal account and on
+  the organisation, each with its own list of selected repositories. Jarvis can use both, because both
+  installations belong to you.
+- **Private, always:** choose **Private** for every repository. Only the starter you copy Jarvis from is public.
+
+**Environments** aren't on GitHub: they belong to your Claude account (claude.ai/code → environment menu), so
+there's no owner choice for them.
+
+## Before the firm agents: create the organisation
+github.com → your avatar → **Your organizations** → **New organization** → the **Free** plan is fine to start →
+name it after the firm → you're its owner. (Branch protection and production-environment approvals on private
+repositories may need a paid organisation plan later; the System Admin will tell you when it matters.)
+
+## Build order
+
+| Step | Build | Guide |
+|---|---|---|
+| 1 | Jarvis | [01-jarvis.md](01-jarvis.md) |
+| 2 | Inbox agent (email only for now) | [02-inbox.md](02-inbox.md) |
+| 3 | Researcher | [03-researcher.md](03-researcher.md) |
+| 4 | Firm organisation, CEO agent and firm board | [04-ceo-and-board.md](04-ceo-and-board.md) |
+| 5 | Operations, Marketing and Sales managers (one at a time) | [05](05-operations-manager.md) · [06](06-marketing-manager.md) · [07](07-sales-manager.md) |
+| 6 | Business Analyst, Project Manager, Designer, System Admin | [08](08-business-analyst.md) · [09](09-project-manager.md) · [10](10-designer.md) · [11](11-system-admin.md) |
+| 7 | First client project with developer and tester workers | [12-client-projects-and-workers.md](12-client-projects-and-workers.md) |
+
+Each agent: create its repository (right owner) → give Claude access → environment → build it with Jarvis
+("build an agent for …") → routines → dry runs → "go live" → one-week trial → review. **Finish one agent's trial
+review before starting the next.**
+
+## Every guide follows the same shape
+1. Create the repository yourself, under the right owner, private and empty.
+2. Add it to the Claude GitHub app on that owner.
+3. Create or reuse its environment.
+4. (Firm agents) make sure the firm board is in the GitHub app.
+5. Build it with Jarvis, with suggested answers for the interview.
+6. Create its routines.
+7. Trial and go-live.
+
+The suggested answers are starting points: change any of them during the interview.

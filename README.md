@@ -27,7 +27,7 @@ how much of your Claude plan it may use. From then on it learns from every instr
 
 ## Install
 
-Full step-by-step guide: **[docs/install.md](docs/install.md)**. In short:
+Full step-by-step guide: **[docs/install.md](docs/install.md)**. Guides for building every other agent, with which GitHub owner each repository uses: **[docs/agents/](docs/agents/README.md)**. In short:
 
 1. Click **Use this template → Create a new repository**, choose **Private**.
 2. In claude.ai/code, connect GitHub and give Claude access to your new copy; create a minimal "Jarvis"
