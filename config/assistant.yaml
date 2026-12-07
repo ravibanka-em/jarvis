@@ -74,4 +74,13 @@ communication:                 # decisions D13-D17
 
 prerequisites: []              # M11: anything else it needs (accounts, files, access)
 
-decisions: {}                  # every decision D1-D30: answer + "assumed" if the owner skipped it
+home:                          # Gideon's home base
+  repository: ""               # owner/name of this copy (setup fills it in)
+  environment: Gideon          # the cloud environment Gideon's sessions and routines use (or Default)
+
+delegation:                    # D31-D32; the project list itself is memory/projects.md
+  worker_sessions: allowed     # allowed (★) | not-allowed | unavailable (this account has no session tools)
+  max_workers_per_week: 3      # counted inside token_plan.weekly_run_cap
+  approval_each_time: true
+
+decisions: {}                  # every decision D1-D32: answer + "assumed" if the owner skipped it

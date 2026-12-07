@@ -7,7 +7,7 @@ Gideon runs on Claude Code. Copy this repository, say **"set me up"**, answer it
 itself: what it does, where it keeps memory, which of your tools it uses, how it talks to you, when it runs and
 how much of your Claude plan it may use. From then on it learns from every instruction, edit and answer.
 
-- 🧭 **Sets itself up:** 11 required questions, then up to 30 choices, each with a recommended answer.
+- 🧭 **Sets itself up:** 11 required questions, then up to 32 choices, each with a recommended answer.
 - 🧠 **Learns forever:** preferences become rules, edits become proposed rules, repeated tasks become playbooks,
   new duties become responsibilities.
 - ✅ **Approval first:** nothing is sent or changed without your OK; autonomy grows only when you raise it.
@@ -17,6 +17,9 @@ how much of your Claude plan it may use. From then on it learns from every instr
   or another store.
 - 🔌 **Tool-agnostic:** uses whichever connections you choose (email, calendar, chat, notes, tasks); none are
   required.
+- 🗂️ **One home base, many repositories:** works in the other repositories you list, attaching them for small
+  jobs and starting worker sessions in their own environments for bigger ones, with your approval and pull
+  requests.
 - 🤖 **Builds and manages sub-agents:** "build an agent for …" starts an interview, a blueprint and a build, and
   Gideon monitors the agents it builds.
 
@@ -25,7 +28,8 @@ how much of your Claude plan it may use. From then on it learns from every instr
 Full step-by-step guide: **[docs/install.md](docs/install.md)**. In short:
 
 1. Click **Use this template → Create a new repository**, choose **Private**.
-2. In claude.ai/code, connect GitHub and give Claude access to your new copy.
+2. In claude.ai/code, connect GitHub and give Claude access to your new copy; create a minimal "Gideon"
+   environment (recommended).
 3. (Optional) Connect the tools you want Gideon to use in claude.ai → Settings → Connectors.
 4. Start a session on your copy and type **set me up**.
 5. Approve the blueprint, say **set yourself up**, and create the routines it lists.
@@ -45,6 +49,7 @@ Depends on what you choose in setup. Common jobs:
 | End-of-day report | Drafts your daily update and sends it after your approval |
 | Meetings | Asks you if a recurring meeting is on, then reminds attendees |
 | Weekly digest | What it learned, proposed rules, autonomy suggestions, token use vs your plan |
+| Projects | Works in your other repositories (read, docs, code via pull requests), with your approval |
 | Sub-agents | Builds dedicated agents on request, then monitors them |
 
 ## How it learns
@@ -70,7 +75,7 @@ CLAUDE.md                 Operating manual (rules that apply to every run)
 config/assistant.yaml     Your settings (filled in by setup)
 memory/                   Everything it learns about you
 .claude/skills/           gideon-setup, gideon-run, gideon-report, gideon-meetings, gideon-digest,
-                          gideon-playbooks, gideon-agent-builder, gideon-self-update
+                          gideon-playbooks, gideon-delegate, gideon-agent-builder, gideon-self-update
 docs/                     Install guide, token plan, FAQ, legacy memory (where the defaults come from)
 plugins/                  Optional Claude Code plugin with the standalone agent builder
 ```

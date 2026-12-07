@@ -17,5 +17,6 @@ your copy of the repo and versioned, so you can see every change Gideon made and
 | `decisions-log.md` | Every outward action | Append only; filtered by date when needed |
 | `run-log.md` | One row per run (steps, outcome, summary) | Append only; never read whole |
 | `agents.md` | Sub-agents Gideon built and manages | When managing agents |
+| `projects.md` | Other repositories Gideon may work in, and how | When working in another repository |
 
 You can edit any of these files yourself. Gideon picks up your changes on its next run.

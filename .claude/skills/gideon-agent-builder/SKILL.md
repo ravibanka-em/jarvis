@@ -280,6 +280,8 @@ things live) and update it whenever the agent changes.
   history.
 
 ## 5. Managing sub-agents (Gideon's job after the build)
+- **Projects list:** also add each built agent to `memory/projects.md` (kind "sub-agent", its repository and
+  environment), so Gideon can read its Run Log and, with approval, work in it (`gideon-delegate`).
 - **Registry:** keep each agent's entry in `memory/agents.md` current: status, repo, memory, routines, model per
   routine, token budget, trial and review dates, last health check.
 - **Health check** (first run of each day, if setup D18 chose monitoring): read each Live/Trial agent's latest

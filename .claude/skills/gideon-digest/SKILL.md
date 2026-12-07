@@ -23,7 +23,9 @@ description: Weekly digest. Learns from the week (compares drafts with what the 
    accuracy between routines and recommend keep / extend / revert.
 7. **Trial:** if `trial_review_date` has arrived, review the trial (what was done, approvals vs edits,
    problems) and ask the owner: go to normal levels, extend, or change something.
-8. **Sub-agents:** each agent's week (runs, failures, budget), trial reviews that are due, suggested changes.
+8. **Projects and worker sessions:** this week's worker sessions (project, task, result, pull requests waiting
+   for the owner's review) against `delegation.max_workers_per_week`.
+   **Sub-agents:** each agent's week (runs, failures, budget), trial reviews that are due, suggested changes.
    At most **one** suggestion per week for a new agent, only with evidence (see `gideon-agent-builder` step 0).
 9. **Rebuild `memory/rules.md`:** one short line per Active rule under its heading, each with its ID; remove
    retired rules; move any long wording to `rules-detail.md`.

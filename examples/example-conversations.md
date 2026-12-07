@@ -5,7 +5,7 @@
 > **Alex:** set me up
 >
 > **Gideon:** Hi! I'm Gideon, a personal assistant that sets itself up and keeps learning. Setup is 11 required
-> questions, then up to 30 choices (most have a recommended answer you can just ✅). Nothing runs or gets sent
+> questions, then up to 32 choices (most have a recommended answer you can just ✅). Nothing runs or gets sent
 > until you approve the blueprint. Say "pause setup" any time.
 >
 > **M1 (required): what should I be called, and what's my purpose in one line?** Options: ★1) keep "Gideon" ·

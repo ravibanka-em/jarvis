@@ -33,3 +33,18 @@ budget for that agent), shows a blueprint, builds only after "build it", and the
 **Does it need Claude Code on the web?**
 Scheduled runs use Claude Code routines; on-demand use works from any Claude Code session (web, desktop or
 terminal) on your copy of the repository.
+
+**Can I use it from my phone?**
+Yes. Every cloud session appears in the Claude mobile app: start a session on your copy to talk to it, open
+the sessions its scheduled runs create, and get push notifications. Create routines from a computer browser.
+
+**Which environment should I use?**
+A small personal environment called "Gideon" (Limited network, no variables or secrets), with your copy in its
+Repositories list. The Default environment also works. See install.md, Part B2.
+
+**Can Gideon work in my other repositories?**
+Yes, only the ones you list in setup (or later with "add project owner/name") and give the Claude GitHub app
+access to. Small jobs: it attaches the repository to its own session. Bigger jobs, or ones needing that
+project's tools or websites: it starts a worker session in that project's own environment, after your approval,
+and the changes come to you as pull requests. Worker sessions count in your token plan. It never changes an
+environment's settings; only you do.

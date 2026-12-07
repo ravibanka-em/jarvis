@@ -17,7 +17,7 @@ the end. **Skip any step whose connection or job isn't configured.**
 3. **Budget check (every scheduled routine: runs, report, digest; not sessions the owner opens):**
    - Weeks start **Monday 00:00 in the owner's time zone**. `week_start` stores that Monday's date
      (YYYY-MM-DD). If `week_start` is empty or earlier than this week's Monday, set it to this week's Monday and
-     `runs_this_week` to 0.
+     `runs_this_week` and `workers_this_week` to 0. (Each worker session started also adds 1 to both.)
    - Add 1 to `runs_this_week`. If it now exceeds `token_plan.weekly_run_cap`, apply `token_plan.on_cap`:
      **quick-check-only** (do 0a only; if anything is found, send the owner a one-line list of what's waiting,
      then close), **pause-and-ask** (set `paused_for_budget`, message the owner, stop until they answer), or
@@ -31,7 +31,7 @@ the end. **Skip any step whose connection or job isn't configured.**
 ### State keys (`memory/state.json`, live values only, under 3,000 characters)
 `paused`, `paused_for_budget`, `away`, `last_run_utc`, `last_reply_marker` (newest owner message handled),
 `last_seen_marker` (other chats), `briefing_sent` (date), `report_sent` (date), `last_digest_utc`,
-`week_start`, `runs_this_week`, `budget_notice_week`, `last_call_utc`, `no_call_until_utc`,
+`week_start`, `runs_this_week`, `budget_notice_week`, `workers_this_week`, `workers` (open worker sessions), `last_call_utc`, `no_call_until_utc`,
 `promises` (`what`, `due_utc`), 
 `delivery_failures`, `queued_for_briefing`, `claims` (overlapping runs), `handoff_note` (≤ 300 characters,
 replaced each run). Before saving: remove done promises and sent briefing items, drop earlier days' entries,
@@ -81,7 +81,8 @@ failure. **If nothing is new or due:** append a Run Log row ("Quiet run"), set
      Record repeatable ones as playbooks (`gideon-playbooks`).
    - **"Routines done", "go live", "set yourself up", answers to setup questions** → `gideon-setup` (sections
      3–5). **"Build an agent…", "pause/resume/retire <agent>", answers to agent-build questions** →
-     `gideon-agent-builder`. **"Change my settings"** → `gideon-setup` "Changing settings later". **"Merge it" / "update
+     `gideon-agent-builder`. **Work in another repository** ("fix … in project-a", "check agent-x's log") or
+     **"add project …"** → `gideon-delegate`. **"Change my settings"** → `gideon-setup` "Changing settings later". **"Merge it" / "update
      yourself"** → `gideon-self-update`. **"Pause" / "stop"** → set `paused`, confirm, stop.
    - Anything starting with **URGENT** → handle first.
    - Reply to each with a proper answer or 👍. No automatic "Noted".
@@ -129,6 +130,10 @@ For loops due now: if the other person already replied, close it; otherwise prop
 needed until the owner raises the level). Reminders for the owner are sent when their date arrives; for
 repeating reminders (Repeats set), move Next follow-up to the next occurrence instead of closing. After two
 nudges, ask the owner.
+
+## 5a. Worker sessions (if State `workers` isn't empty)
+Follow up each open worker session (`gideon-delegate` 1b step 4): small read of its status; report finished
+ones once and archive them; report failed or day-old ones.
 
 ## 5b. Sub-agents (if any are in `memory/agents.md` and D18 chose monitoring)
 In the first run of the day: read each Live/Trial agent's latest Run Log row (its own repo or store), note

@@ -1,6 +1,6 @@
 ---
 name: gideon-setup
-description: First-time setup of the Gideon personal assistant, and later changes to its settings. Interviews the owner one question at a time (11 mandatory questions, then 30 decisions with options, including the token plan), writes a blueprint for approval, then configures itself (config, memory, routine prompts) and guides the owner through the steps only they can do. Use when setup_complete is false, or when the owner says "set me up" or "change my settings".
+description: First-time setup of the Gideon personal assistant, and later changes to its settings. Interviews the owner one question at a time (11 mandatory questions, then 32 decisions with options, including the token plan and the other repositories it may work in), writes a blueprint for approval, then configures itself (config, memory, routine prompts) and guides the owner through the steps only they can do. Use when setup_complete is false, or when the owner says "set me up" or "change my settings".
 ---
 
 # Gideon setup
@@ -20,7 +20,7 @@ reason in one line when it helps the owner decide.
    - whether you can see routines (`list_triggers` or similar). Usually the owner creates routines in the web
      page, so plan for that.
 3. Greet the owner in two or three lines: what Gideon is, that setup is about 11 required questions plus up to
-   30 choices (most have a recommended answer they can just ✅), that nothing runs or is sent until they approve
+   32 choices (most have a recommended answer they can just ✅), that nothing runs or is sent until they approve
    the blueprint, and that they can say "pause setup" any time.
 4. Start a setup record in `memory/setup-progress.md` (answers so far, next question). An interview can span
    several sessions; always continue from there.
@@ -35,7 +35,7 @@ reason in one line when it helps the owner decide.
   "assumed ★").
 - **Mandatory (M1–M11):** can't be skipped or left blank; "use defaults" doesn't apply; an explicit ✅ on the
   ★ answer counts. Ask all of them first.
-- **Decisions (D1–D30):** may be skipped one at a time, or all remaining with "use your defaults for the rest":
+- **Decisions (D1–D32):** may be skipped one at a time, or all remaining with "use your defaults for the rest":
   then use ★ and mark each "assumed". The token decisions (D22–D30) are shown with their effect on usage.
 - After M8 (schedule) and again after D29 (models), show a **usage estimate**: scheduled runs per week, and a
   steps-per-week range (low = runs × quiet-run target, high = runs × busy-run target; the first run of the day,
@@ -48,6 +48,8 @@ Look for answers that can't all be honoured, e.g.:
   and raise the cap, or move the job;
 - a routine outside working hours (e.g. a report after the working day ends) vs "after-hours items wait";
 - two routines at the same time (e.g. the digest and a scheduled run): ★ move one 30 minutes later;
+- a project in D31 that the Claude GitHub app can't reach yet (give the owner the steps), or worker sessions
+  chosen when this account has no session tools (say so; use attach-only);
 - holidays "from your calendar" with no calendar connected; calls chosen with a channel that can't ring;
 - a cap lower than the runs the schedule needs. Ask about each, one per message, with options (★ the least surprising fix). Never
 silently pick one.
@@ -59,7 +61,9 @@ When all mandatory questions are answered and every decision is answered, skippe
 - instruction-givers, always-approve list, never-do list;
 - memory store and layout; connections (account, read/write, which routines use each); never-use list;
 - channel; routines (name, schedule, model, connections); **token plan** (weekly cap, what happens at the cap,
-  step targets, usage estimate, all D22–D30 choices);
+  step targets, usage estimate, all D22–D30 token choices);
+- **projects** Gideon may work in (D31) and worker sessions (D32), with the GitHub-app and environment steps
+  for each;
 - communication (briefing, noise, urgent, calls, quiet hours, days off);
 - learning, playbooks, sub-agents, dry run, trial, self-update;
 - **every decision, with assumed ones marked**;
@@ -68,7 +72,8 @@ Send it: "Your blueprint is ready (docs/my-blueprint.md, summary below). Change 
 **set yourself up**." Include a 10–15 line summary in the message.
 
 ## 3. Configure (only after the owner says "set yourself up")
-1. **Config:** fill `config/assistant.yaml` from the answers (keep `setup_complete: false` until step 6).
+1. **Config:** fill `config/assistant.yaml` from the answers, including `home.repository` (from
+   `git remote get-url origin`) and `home.environment` (the environment this session runs in) (keep `setup_complete: false` until step 6).
 2. **Rename (if the owner chose a new name):** in CLAUDE.md change the title line ("# Gideon: …" → "# <Name>:
    …"); the first paragraph already reads the name from config. Use the new name in routine names and prompts
    and in `memory/README.md`'s first line. Skill folder names stay `gideon-*`. Offer to change
@@ -82,7 +87,8 @@ Send it: "Your blueprint is ready (docs/my-blueprint.md, summary below). Change 
      this week's Monday in the owner's time zone and `runs_this_week` to 0);
    - recurring reminders for the owner go in `open-loops.md` (Owner type "Owner", with a Repeats field), not in
      `responsibilities.md`;
-   - `agents.md` (empty registry), `approvals.md` (next ref = 1).
+   - `agents.md` (empty registry), `approvals.md` (next ref = 1);
+   - `projects.md` from D31 (repository, kind, environment, what Gideon may do, direct pushes no).
    If the store is Notion or another tool: create the same structure there (one database or page per file),
    put every ID in `config.memory.ids`, and keep `state` small (live values only).
 4. **Routine prompts:** for each routine write `docs/routines/<name>.md` with the exact prompt (template in
@@ -98,9 +104,10 @@ Send numbered steps, one routine per message if there are several, and wait for 
 1. Open **claude.ai/code/routines** → **New routine**.
 2. Name, prompt (paste from `docs/routines/<name>.md`), repository (this one), schedule with time zone, model.
 3. Connectors: tick exactly the ones listed for that routine; untick everything else.
-4. For an on-demand chat routine: also turn on the API trigger and paste its token into the chat bot's
+4. Environment: the "Gideon" environment (see `docs/install.md` Part B2), or Default.
+5. For an on-demand chat routine: also turn on the API trigger and paste its token into the chat bot's
    handler (the owner pastes it; never ask for a token in chat).
-5. Save; when all are created, say "routines done".
+6. Save; when all are created, say "routines done".
 Then verify what you can (`list_triggers` / `get_trigger` if available: schedule, repo, model, connectors) and
 ask the owner to press **Run now** once on each routine. Because `go_live` is still false, these runs are dry
 runs: they read and propose but send nothing. Read the Run Log row each one writes (pull `main` first) and fix

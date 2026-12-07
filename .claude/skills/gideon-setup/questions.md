@@ -48,7 +48,7 @@ owner's own words.
 - **M11 Anything else I need?** Accounts, files, templates, access to request, people I should know about.
   "None" is a valid answer.
 
-## Decisions (D1–D30): your choices; "skip" uses ★ (marked "assumed")
+## Decisions (D1–D32): your choices; "skip" uses ★ (marked "assumed")
 
 **About the assistant**
 - **D1 Success measure:** ★1) nothing slips (no missed mail or follow-ups) · 2) time saved per week ·
@@ -118,6 +118,17 @@ owner's own words.
   lighter at the time of writing); record the exact names in the config.
 - **D30 Measuring:** ★1) weekly digest reports runs and steps against the plan, and reminds you to check your
   Claude usage page · 2) no tracking.
+
+**Other repositories and environments (D31–D32).** I live in this repository (my home base). I can also work in
+your other repositories, but only the ones you list here and give the Claude GitHub app access to.
+- **D31 Projects I may work in:** list each repository (owner/name), what I may do there (read only · docs and
+  small edits via pull request · code changes via worker sessions), and its environment if it has its own.
+  ★1) none for now; add projects later by telling me · 2) these: … · own words.
+- **D32 Worker sessions:** for bigger jobs I can start a separate session on that repository in its own
+  environment, hand it the task, follow it and report back (changes come to you as pull requests).
+  ★1) allowed, each one only after your ✅, at most 3 a week, counted in the weekly run cap · 2) allowed with a
+  different weekly limit · 3) not allowed: I only read or make small changes by attaching the repository ·
+  own words. (If this account doesn't offer worker sessions, I'll tell you and use option 3.)
 
 ## Routine prompts (templates for `docs/routines/<name>.md`)
 
