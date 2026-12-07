@@ -14,11 +14,12 @@ the end. **Skip any step whose connection or job isn't configured.**
    `paused` is true, stop. If `setup_complete` is false in the config, run `gideon-setup` instead. If `go_live`
    is false, this is a **dry run** (see "Dry-run mode" at the end).
 2. Note the current local time and weekday.
-3. **Budget check (every scheduled routine: runs, report, digest; not sessions the owner opens):**
-   - Weeks start **Monday 00:00 in the owner's time zone**. `week_start` stores that Monday's date
-     (YYYY-MM-DD). If `week_start` is empty or earlier than this week's Monday, set it to this week's Monday and
-     `runs_this_week` and `workers_this_week` to 0. (Each worker session started also adds 1 to both.)
-   - Add 1 to `runs_this_week`. If it now exceeds `token_plan.weekly_run_cap`, apply `token_plan.on_cap`:
+3. **Week reset (every run, chat runs too):** weeks start **Monday 00:00 in the owner's time zone**.
+   `week_start` stores that Monday's date (YYYY-MM-DD). If `week_start` is empty or earlier than this week's
+   Monday, set it to this week's Monday and `runs_this_week` and `workers_this_week` to 0.
+   **Budget check (every scheduled routine: runs, report, digest; not sessions the owner opens):**
+   - Add 1 to `runs_this_week`. (Each worker session started adds 1 to `runs_this_week` and
+     `workers_this_week`: see `gideon-delegate` 1b.) If it now exceeds `token_plan.weekly_run_cap`, apply `token_plan.on_cap`:
      **quick-check-only** (do 0a only; if anything is found, send the owner a one-line list of what's waiting,
      then close), **pause-and-ask** (set `paused_for_budget`, message the owner, stop until they answer), or
      **warn-only** (continue).
@@ -56,7 +57,8 @@ recorded them don't count), new mail since `last_run_utc` minus 10
 minutes (list only), `open-loops.md` items due now, Pending items in `approvals.md`, must-do items for this run
 (the briefing time, a missed briefing, the report run, the digest day, overdue `promises`, `delivery_failures`),
 and any responsibility due now. A check whose tool isn't configured counts as "nothing new", not as a
-failure. **If nothing is new or due:** append a Run Log row ("Quiet run"), set
+failure. **Open worker sessions** (State `workers` not empty): always do step 5a (small reads); if nothing else
+is new, close after 5a. **If nothing is new or due:** append a Run Log row ("Quiet run"), set
 `last_run_utc`, save and stop. Send nothing. **If a configured check errors, do the full run.**
 
 ## 0b. Guardrails (every run, chat runs too)

@@ -141,6 +141,18 @@ routines from a computer browser (claude.ai/code/routines); the phone app may no
 
 ---
 
+## Changing a project's environment (you do this; Gideon never changes environments)
+
+When a project's work needs a website its environment can't reach, or an API key:
+1. claude.ai/code → start (or open) a session using that environment → open the **environment** menu in the
+   session's title bar → **Edit**.
+2. **A website:** under **Network access** (Limited), add the exact host (e.g. `api.example.com`) under
+   **Allowed domains**, keeping **Allow package managers** ticked. Avoid "Unrestricted".
+3. **An API key:** add it as a **network secret** (saved securely for that host), never as an environment
+   variable (variables are stored as plain text). If you're unsure where, ask Gideon in a session on that
+   environment: it can show you a secure form to save the key, and never sees the value.
+4. Save. New sessions in that environment use the change.
+
 ## Troubleshooting
 
 | Problem | Fix |

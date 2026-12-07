@@ -18,7 +18,9 @@ reason in one line when it helps the owner decide.
    - whether git can push to this repository (`git push --dry-run origin HEAD:main` after a first commit, or
      check `git remote -v` and the session's GitHub access);
    - whether you can see routines (`list_triggers` or similar). Usually the owner creates routines in the web
-     page, so plan for that.
+     page, so plan for that;
+   - whether repository and session tools exist (`check_repo_access` / `add_repo`, `create_session`,
+     `list_environments`): needed for D31–D32 (projects and worker sessions).
 3. Greet the owner in two or three lines: what Gideon is, that setup is about 11 required questions plus up to
    32 choices (most have a recommended answer they can just ✅), that nothing runs or is sent until they approve
    the blueprint, and that they can say "pause setup" any time.
@@ -38,7 +40,8 @@ reason in one line when it helps the owner decide.
 - **Decisions (D1–D32):** may be skipped one at a time, or all remaining with "use your defaults for the rest":
   then use ★ and mark each "assumed". The token decisions (D22–D30) are shown with their effect on usage.
 - After M8 (schedule) and again after D29 (models), show a **usage estimate**: scheduled runs per week, and a
-  steps-per-week range (low = runs × quiet-run target, high = runs × busy-run target; the first run of the day,
+  steps-per-week range (low = runs × quiet-run target, high = runs × busy-run target, plus up to
+  `max_workers_per_week` worker sessions at the busy target; the first run of the day,
   the report and the digest always use the busy target, since they never exit early), so the owner sees what
   they're choosing.
 
@@ -51,7 +54,8 @@ Look for answers that can't all be honoured, e.g.:
 - a project in D31 that the Claude GitHub app can't reach yet (give the owner the steps), or worker sessions
   chosen when this account has no session tools (say so; use attach-only);
 - holidays "from your calendar" with no calendar connected; calls chosen with a channel that can't ring;
-- a cap lower than the runs the schedule needs. Ask about each, one per message, with options (★ the least surprising fix). Never
+- a cap lower than the runs the schedule needs **plus** `delegation.max_workers_per_week` (worker sessions count
+  in the cap; ★ raise the cap by that number). Ask about each, one per message, with options (★ the least surprising fix). Never
 silently pick one.
 
 ## 2. Blueprint
@@ -88,7 +92,8 @@ Send it: "Your blueprint is ready (docs/my-blueprint.md, summary below). Change 
    - recurring reminders for the owner go in `open-loops.md` (Owner type "Owner", with a Repeats field), not in
      `responsibilities.md`;
    - `agents.md` (empty registry), `approvals.md` (next ref = 1);
-   - `projects.md` from D31 (repository, kind, environment, what Gideon may do, direct pushes no).
+   - `projects.md` from D31, using `gideon-delegate` section 0b for each (access and environment checks), plus
+     any agents already in `agents.md` (kind "sub-agent").
    If the store is Notion or another tool: create the same structure there (one database or page per file),
    put every ID in `config.memory.ids`, and keep `state` small (live values only).
 4. **Routine prompts:** for each routine write `docs/routines/<name>.md` with the exact prompt (template in

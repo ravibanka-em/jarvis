@@ -246,6 +246,8 @@ chat or store it in the repo.** The routine ignores any text sent with the trigg
 messages from the channel itself.
 
 ### 3d. Steps only the owner can do
+Include, first: add the new agent's repository to the **Claude GitHub app** (GitHub → Settings → Applications →
+Claude → Configure → select the repository → Save), so the agent's routines and Gideon can reach it.
 Send exact, numbered steps and wait for "done":
 1. Create each routine at claude.ai/code/routines: name, schedule (with time zone), the repo, the prompt text
    you wrote (template T5), and **which connectors to tick and which to untick** (untick anything the agent
@@ -264,6 +266,8 @@ Set Status Waiting on owner, and remind them once a day until it's done.
 - For on-demand chat: the owner sends a test message; confirm the agent replied.
 
 ### 3f. Register and start the trial
+Add the agent to `memory/projects.md` (kind "sub-agent", repository, environment, "read only" unless the owner
+allows more), using `gideon-delegate` section 0b.
 Fill the registry row (repo, memory, bot, routines, connectors, autonomy, go-live and review dates), set
 Status Trial, and tell the owner it's running in trial. Write a short **system map** page in its memory
 (what runs when, what a normal day looks like, responsibilities, hard rules, memory, safety nets, where
@@ -280,8 +284,8 @@ things live) and update it whenever the agent changes.
   history.
 
 ## 5. Managing sub-agents (Gideon's job after the build)
-- **Projects list:** also add each built agent to `memory/projects.md` (kind "sub-agent", its repository and
-  environment), so Gideon can read its Run Log and, with approval, work in it (`gideon-delegate`).
+- **Projects list:** every built agent is in `memory/projects.md` (kind "sub-agent"), added at registration
+  (step 3f), so Gideon can read its Run Log and, with approval, work in it (`gideon-delegate`).
 - **Registry:** keep each agent's entry in `memory/agents.md` current: status, repo, memory, routines, model per
   routine, token budget, trial and review dates, last health check.
 - **Health check** (first run of each day, if setup D18 chose monitoring): read each Live/Trial agent's latest

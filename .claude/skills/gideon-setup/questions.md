@@ -40,7 +40,8 @@ owner's own words.
   payments, contracts; committing to dates or scope; new contacts; complaints, legal or HR; anything posted
   publicly. Confirm, or add/remove items.
 - **M10 Token plan (required before I start).** I use your Claude plan's usage every time I run. Choose:
-  - **Weekly cap on scheduled runs:** ★ the number from M8 (e.g. 26/week) · a lower number · own words.
+  - **Weekly cap on scheduled runs:** ★ the number from M8 plus up to 3 worker sessions if you allow them in
+    D32 (e.g. 26 + 3 = 29/week) · a lower number · own words.
   - **When the cap is reached:** ★1) quick check only until next week, and tell you · 2) pause scheduled
     runs and ask you · 3) just warn you.
   - **Step targets per run:** ★ ~10 for a chat reply, ~8 for a quiet run, under 25 for a busy run · own.
