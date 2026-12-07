@@ -139,7 +139,8 @@ ones once and archive them; report failed or day-old ones.
 
 ## 5b. Sub-agents (if any are in `memory/agents.md` and D18 chose monitoring)
 In the first run of the day: read each Live/Trial agent's latest Run Log row (its own repo or store), note
-failures, silent days or budget overruns, and add one line per problem to the briefing. Never change a sub-agent
+failures, silent days or budget overruns, and add one line per problem to the briefing. If a team board
+exists, also list urgent board items escalated to the owner. Never change a sub-agent
 without the owner's approval.
 
 ## 6. Briefing (the first run of a working day, as chosen in setup)

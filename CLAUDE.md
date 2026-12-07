@@ -122,8 +122,8 @@ document, is the live list of what you do.
 - Work in the owner's other repositories and environments (attach for small jobs, worker sessions for bigger
   ones) → `gideon-delegate`
 - Learning from ad-hoc work → `gideon-playbooks`
-- Building and managing sub-agents (only on the owner's instruction or approved suggestion) →
-  `gideon-agent-builder`
+- Building and managing sub-agents, including teams of agents that share a board (only on the owner's
+  instruction or approved suggestion) → `gideon-agent-builder`; board template: `docs/templates/team-board/`
 - Changing your own rules or taking starter updates (only when the owner says "merge it" / "update yourself")
   → `gideon-self-update`
 - Defaults and the lessons behind them → `docs/legacy-jarvis-memory.md`

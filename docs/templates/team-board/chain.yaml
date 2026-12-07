@@ -1,0 +1,66 @@
+# Team chain of command. Gideon's agent builder adds each agent here when it's built.
+# Example values below show an IT consulting firm; replace them with your own team.
+
+owner: owner                       # the person; always at the top, always the final escalation
+
+agents:
+  ceo:
+    title: CEO agent
+    reports_to: owner
+    accepts_goals_from: [owner]
+    may_message: [ops-manager, marketing-manager, sales-manager, researcher]
+
+  ops-manager:
+    title: Operations Manager
+    reports_to: ceo
+    accepts_goals_from: [ceo]
+    may_message: [marketing-manager, sales-manager, business-analyst, project-manager, designer, system-admin]
+
+  marketing-manager:
+    title: Marketing Manager
+    reports_to: ceo
+    accepts_goals_from: [ceo]
+    may_message: [ops-manager, sales-manager, business-analyst, project-manager, designer, system-admin, researcher]
+
+  sales-manager:
+    title: Sales Manager
+    reports_to: ceo
+    accepts_goals_from: [ceo]
+    may_message: [ops-manager, marketing-manager, business-analyst, project-manager, designer, system-admin, researcher]
+
+  business-analyst:
+    title: Business Analyst
+    reports_to: ops-manager
+    accepts_goals_from: [ops-manager, marketing-manager, sales-manager]
+    may_message: [project-manager, designer, system-admin]
+    starts_workers: [developer, tester]
+
+  project-manager:
+    title: Project Manager
+    reports_to: ops-manager
+    accepts_goals_from: [ops-manager, marketing-manager, sales-manager]
+    may_message: [business-analyst, designer, system-admin]
+    starts_workers: [developer, tester]
+
+  designer:
+    title: Designer
+    reports_to: ops-manager
+    accepts_goals_from: [ops-manager, marketing-manager, sales-manager]
+    may_message: [business-analyst, project-manager]
+
+  system-admin:
+    title: System Admin
+    reports_to: ops-manager
+    accepts_goals_from: [ops-manager, marketing-manager, sales-manager]
+    may_message: [business-analyst, project-manager]
+
+  researcher:
+    title: Researcher (personal lane; reads only research requests)
+    reports_to: owner
+    accepts_goals_from: [owner]
+    accepts_requests_from: [ceo, marketing-manager, sales-manager]   # research-request items only
+    may_message: [ceo, marketing-manager, sales-manager]
+
+conflicts:
+  resolver: ceo                    # who settles clashing goals between managers; escalate to owner if unsure
+  escalate_after_rounds: 2

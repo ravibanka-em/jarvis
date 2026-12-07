@@ -1,0 +1,69 @@
+# Example: an IT consulting firm run by agents
+
+A real plan made with Gideon: one owner, Gideon as the main agent, a personal lane, and an IT consulting and
+services firm run as a company of agents that share a team board. Open **[plan.html](plan.html)** in a browser
+for the full picture (structure diagram, agent table, CI/CD pipeline, flows, rules, build order). This page is the
+same plan in short.
+
+## Structure
+
+```
+You (the owner)
+└── Gideon · main agent (repo: gideon · env: Gideon · access to all repos)
+    ├── Personal lane
+    │   ├── Inbox agent        (agent-inbox · env Inbox)        email now, WhatsApp later
+    │   └── Researcher         (agent-research · env Research)  consulted by CEO, Marketing, Sales
+    └── Firm lane (firm GitHub organisation, shared team board: firm-board)
+        └── CEO agent                     (firm-ceo · env Firm-Leadership)
+            ├── Operations Manager        (firm-ops · env Firm-Leadership)
+            ├── Marketing Manager         (firm-marketing · env Firm-Leadership)
+            └── Sales Manager             (firm-sales · env Firm-Leadership)
+                  ↓ goals from any of the three managers
+                ├── Business Analyst      (firm-ba · env Firm-Delivery)    starts developer and tester workers
+                ├── Project Manager       (firm-pm · env Firm-Delivery)    starts workers, turns on auto-merge
+                ├── Designer              (firm-design · env Firm-Delivery)
+                └── System Admin          (firm-sysadmin · env Infra)      reports to Operations; servers, monitoring, pipelines
+                      ↓ per client project (repo client-<name> · env client-<name>)
+                    Developer workers × N · Tester workers × N   (started per task, closed when done)
+```
+
+## Chain of command (two-way)
+
+- The owner approves anything on each agent's always-approve list.
+- CEO → Operations, Marketing, Sales: goals through the team board, within limits the owner sets.
+- Operations, Marketing, Sales → Business Analyst, Project Manager, Designer, System Admin: goals through the
+  board. Clashing goals → the specialist raises a `decision-needed` item; the CEO agent (or the owner) decides.
+- Business Analyst, Project Manager → developer and tester workers: task cards inside each client project.
+- Researcher: takes research requests from the CEO, Marketing and Sales; reports findings; instructs no one.
+- **Both ways:** goals and tasks go down; status, questions, blockers and proposals go up; peers comment
+  sideways; every item has a thread. Messages going up are never instructions. Template:
+  [`docs/templates/team-board/`](../../docs/templates/team-board/), with this firm's roles already in its
+  `chain.yaml` as the example.
+
+## Merging and releases (CI/CD)
+
+The "approval" is a set of required pipeline checks, not a GitHub review (agents share one GitHub identity, and
+GitHub doesn't let a pull request's author approve it):
+1. Pull request with auto-merge on → 2. build, tests, lint, type checks, security scan → 3. preview + smoke
+tests → 4. AI review inside the pipeline (Claude Code GitHub Action) → 5. tester sign-off → 6. auto-merge into
+staging → 7. staging deploys and is monitored → 8. production: one click from the owner, or automatic for
+repositories marked low-risk (with rollback).
+
+Stages: day one, auto-merge into staging; after a clean run, auto-merge into main for trusted repositories;
+for chosen low-risk repositories, automatic production releases. Always the owner's: production releases of
+client systems (unless marked low-risk), server and security changes, database changes, money, contracts,
+client data, and pipeline rules.
+
+## Rules
+
+Goals only through the board · only Gideon has access to every repository · separate environments for personal,
+firm leadership, firm delivery, infrastructure and each client · server keys stay in each project's environment,
+saved by the owner as secure network secrets · the pipeline decides merges, production stays with the owner · a
+token budget per agent (workers count in their starter's budget) · approval first, autonomy earned · firm work in
+a firm GitHub organisation.
+
+## Build order
+
+1. Gideon → 2. Inbox agent (email) → 3. Researcher → 4. CEO + team board → 5. Operations, Marketing, Sales (one
+at a time) → 6. Business Analyst, Project Manager, Designer, System Admin → 7. first client project through the
+full flow. Each agent: interview, blueprint, "build it", one-week trial, review, then the next.

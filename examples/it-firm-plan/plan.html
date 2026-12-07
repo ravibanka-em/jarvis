@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+</head>
+<body>
+<title>IT Firm Agent Plan</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: an architecture plan the owner will build from
+   IDEA an architect's site plan: agents as buildings on plots (repo + environment), lines of command between them
+   PICTURE the org structure drawn in HTML: owner, Gideon, personal lane, firm lane in four tiers plus client projects
+   COLOUR white or near-black ground, ink, concrete planes, safety yellow only on Gideon
+   TYPE Hanken Grotesk 600 display + Hanken Grotesk text
+   LAYOUT title and plan over the full-width structure; below, agents table, merging, work flow, rules, build order */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#161615);--ink:light-dark(#111111,#f2f2ee);--mute:light-dark(#55554f,#b9b9b2);--plane:light-dark(#eeeeea,#232321);--card:light-dark(#ffffff,#2c2c29);--line:light-dark(#c9c9c3,#45453f);--yel:#ffe600;--yink:#111111;--red:light-dark(#b8231a,#ff7b70);--grn:light-dark(#1f7a3a,#6fd08c)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.plane{background:var(--plane);color:var(--ink)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(32px,4.4vw,50px);line-height:1.05;letter-spacing:-.02em;margin:0 0 12px;font-weight:600}
+h2{font-size:clamp(22px,2.4vw,28px);line-height:1.15;letter-spacing:-.01em;margin:0 0 14px;font-weight:600}
+h3{font-size:17px;margin:0 0 4px;font-weight:600}
+p{margin:0 0 12px;max-width:72ch}
+.lede{font-size:18px;color:var(--mute);max-width:84ch}
+.lede b{color:var(--ink)}
+.note{font-size:14px;color:var(--mute)}
+
+.tree{margin-top:26px;display:grid;justify-items:center}
+.node{background:var(--card);color:var(--ink);border:2px solid var(--ink);border-radius:8px;padding:10px 12px;width:100%;text-align:center}
+.node .t{font-weight:600;font-size:16px;display:block;line-height:1.25}
+.node .m{font-size:13px;color:var(--mute);display:block;margin-top:2px;line-height:1.35}
+.node .k{display:flex;flex-wrap:wrap;gap:5px;justify-content:center;margin-top:7px}
+.top{max-width:460px}
+.node.owner{background:var(--ink);color:var(--bg)}
+.node.owner .m{color:var(--bg);opacity:.85}
+.node.gid{background:var(--yel);color:var(--yink);border-color:var(--yink)}
+.node.gid .m{color:var(--yink);opacity:.8}
+.node.gid .chip{background:#fff;color:#111;border-color:#111}
+.node.work{border-style:dashed;border-color:var(--mute)}
+.chip{display:inline-block;font-size:12px;line-height:1.5;padding:1px 8px;border-radius:10px;background:var(--plane);color:var(--ink);border:1px solid var(--line);white-space:nowrap}
+.v{width:2px;height:26px;background:var(--ink);position:relative;justify-self:center}
+.v::after{content:"";position:absolute;left:-5px;bottom:-1px;border:6px solid transparent;border-top:7px solid var(--ink);border-bottom:0}
+.vlab{font-size:13px;color:var(--mute);margin:2px 0 6px;text-align:center}
+.lanes{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3.2fr);gap:18px;width:100%}
+.lane{background:var(--plane);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:14px;display:grid;align-content:start;gap:0}
+.lane>.lt{font-size:13px;font-weight:600;color:var(--mute);margin-bottom:10px}
+.row{display:grid;gap:10px;width:100%}
+.r3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.r4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.r2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.ceo{max-width:420px;justify-self:center}
+.bracket{border:2px solid var(--ink);border-bottom:0;height:12px;margin:0 12% 0;border-radius:6px 6px 0 0}
+.bracket.up{border-top:0;border-bottom:2px solid var(--ink);border-radius:0 0 6px 6px}
+.proj{background:var(--bg);color:var(--ink);border:1px dashed var(--mute);border-radius:10px;padding:12px;width:100%}
+.proj>.lt{font-size:13px;font-weight:600;color:var(--mute);margin-bottom:10px;text-align:center}
+.pnote{font-size:12.5px;color:var(--mute);text-align:center;margin-top:8px}
+.consult{border-top:2px dashed var(--mute);margin-top:12px;padding-top:8px;font-size:13px;color:var(--mute);text-align:center}
+.legend{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:18px;font-size:14px;color:var(--mute)}
+.sw{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin-right:6px;border:2px solid var(--ink);background:var(--card)}
+
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px;color:var(--ink)}
+th,td{text-align:left;vertical-align:top;padding:9px 10px;border-bottom:1px solid var(--line)}
+th{font-weight:600;font-size:13px;color:var(--mute)}
+td.grp{font-weight:600;font-size:13px;color:var(--mute);padding-top:18px}
+.chip.y{background:var(--yel);color:var(--yink);border-color:#c9b500}
+
+.grid2{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px}
+.stages{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:6px}
+.stage{background:var(--card);color:var(--ink);border:1px solid var(--line);border-top:5px solid var(--ink);border-radius:8px;padding:14px}
+.stage .s{font-size:13px;color:var(--mute);font-weight:600}
+.stage p{font-size:15px;margin:6px 0 0}
+.stage ul{margin:8px 0 0;padding-left:18px;font-size:14px;color:var(--mute)}
+.always{margin-top:14px;border-left:4px solid var(--red);padding:4px 0 4px 14px}
+.always p{margin:0}
+
+.pipe{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.pipe li{display:grid;grid-template-columns:11em minmax(0,1fr) auto;gap:14px;align-items:start;padding:12px 14px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-top:0}
+.pipe li:first-child{border-top:1px solid var(--line);border-radius:8px 8px 0 0}
+.pipe li:last-child{border-radius:0 0 8px 8px}
+.pipe .stg{font-weight:600}
+.pipe .d{font-size:15px;color:var(--mute)}
+.pipe .d b{color:var(--ink)}
+.pipe .who{font-size:12px;white-space:nowrap}
+.pipe li.gate{border-left:5px solid var(--ink)}
+.pipe li.you{border-left:5px solid var(--yel)}
+.cols3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:18px}
+.cols3 h3{font-size:16px}
+.cols3 p{font-size:14px;color:var(--mute);margin:0}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:10px 0 14px}
+.two div{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:10px 12px;font-size:14px}
+.two b{display:block;font-size:13px;color:var(--mute);margin-bottom:4px}
+@media(max-width:760px){.pipe li{grid-template-columns:minmax(0,1fr)}.cols3{grid-template-columns:minmax(0,1fr)}.two{grid-template-columns:minmax(0,1fr)}}
+.flow{list-style:none;margin:0;padding:0;display:grid;gap:8px;counter-reset:f}
+.flow li{display:grid;grid-template-columns:2em 9.5em minmax(0,1fr);gap:12px;align-items:start;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:9px 12px;counter-increment:f}
+.flow li::before{content:counter(f);font-weight:700;font-size:18px;line-height:1.3}
+.flow .who{font-weight:600}
+.flow .you{border-color:var(--ink)}
+.warn{border-left:4px solid var(--grn);padding:4px 0 4px 14px;margin:14px 0 0}
+
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(16em,1fr));gap:18px}
+.rule{border-top:3px solid var(--ink);padding-top:10px}
+.rule p{font-size:15px;color:var(--mute);margin:0}
+
+.steps{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
+.steps li{border-top:6px solid var(--line);padding:12px 12px 0 0}
+.steps li:first-child{border-top-color:var(--yel)}
+.steps .n{font-size:26px;font-weight:600;line-height:1}
+.steps p{font-size:14px;color:var(--mute);margin:6px 0 0}
+
+@media(max-width:1000px){.steps{grid-template-columns:minmax(0,1fr)}.steps li{border-top:0;border-left:6px solid var(--line);padding:4px 0 14px 14px}.steps li:first-child{border-left-color:var(--yel)}.grid2{grid-template-columns:minmax(0,1fr)}.lanes{grid-template-columns:minmax(0,1fr)}.lane.personal{order:2}}
+@media(max-width:760px){.r4{grid-template-columns:repeat(2,minmax(0,1fr))}.stages{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.r3,.r4,.r2{grid-template-columns:minmax(0,1fr)}.bracket{display:none}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0;text-align:right}.stack td::before{content:attr(data-l);color:var(--mute);font-size:12px;flex:0 0 7.5em;text-align:left}.stack td.grp{display:block;text-align:left}.stack td.grp::before{content:none}.flow li{grid-template-columns:1.8em minmax(0,1fr)}.flow li .what{grid-column:2}}
+</style>
+
+<section class="band"><div class="wrap">
+  <h1>Gideon and its agents</h1>
+  <p class="lede"><b>One home base, a personal lane and a firm run like a company.</b> Gideon holds access and memory for everything. The personal lane has your Inbox agent (email first) and a Researcher the firm's leaders can consult. The firm has a CEO, three managers (Operations, Marketing, Sales), four specialists (Business Analyst, Project Manager, Designer, System Admin) and developer and tester workers started per task in each client project. Goals flow down through a shared firm board; only you approve, widen access and release client systems to production.</p>
+
+  <div class="tree" aria-label="Agent structure">
+    <div class="node owner top"><span class="t">You (the owner)</span><span class="m">Approve, widen access, release to production</span></div>
+    <div class="v"></div>
+    <div class="node gid top">
+      <span class="t">Gideon · main agent</span>
+      <span class="m">Memory, projects list, agent registry, daily briefing, health checks and budgets for every agent</span>
+      <span class="k"><span class="chip">repo: gideon</span><span class="chip">env: Gideon</span><span class="chip">access: all repos</span></span>
+    </div>
+    <div class="v"></div>
+    <div class="vlab">builds, watches and reports on every agent</div>
+    <div class="lanes">
+      <div class="lane personal">
+        <span class="lt">Personal lane</span>
+        <div class="row">
+          <div class="node">
+            <span class="t">Inbox agent</span>
+            <span class="m">Email now; WhatsApp later</span>
+            <span class="k"><span class="chip">agent-inbox</span><span class="chip">env: Inbox</span></span>
+          </div>
+          <div class="node">
+            <span class="t">Researcher</span>
+            <span class="m">Research on any topic or domain</span>
+            <span class="k"><span class="chip">agent-research</span><span class="chip">env: Research</span></span>
+          </div>
+        </div>
+        <div class="consult">Consulted by the CEO, Marketing and Sales through research requests on the firm board. Helps set up WhatsApp later, with the System Admin.</div>
+      </div>
+
+      <div class="lane">
+        <span class="lt">Firm lane · IT consulting and services (firm GitHub organisation)</span>
+        <div class="node ceo">
+          <span class="t">CEO agent</span>
+          <span class="m">Strategy, growth plan, approvals within limits you set</span>
+          <span class="k"><span class="chip">firm-ceo</span><span class="chip">env: Firm-Leadership</span></span>
+        </div>
+        <div class="v"></div>
+        <div class="vlab">goals on the firm board</div>
+        <div class="row r3">
+          <div class="node"><span class="t">Operations Manager</span><span class="m">Delivery, capacity, quality</span><span class="k"><span class="chip">firm-ops</span><span class="chip">env: Firm-Leadership</span></span></div>
+          <div class="node"><span class="t">Marketing Manager</span><span class="m">Brand, content, campaigns, website</span><span class="k"><span class="chip">firm-marketing</span><span class="chip">env: Firm-Leadership</span></span></div>
+          <div class="node"><span class="t">Sales Manager</span><span class="m">Leads, pipeline, proposals, follow-ups</span><span class="k"><span class="chip">firm-sales</span><span class="chip">env: Firm-Leadership</span></span></div>
+        </div>
+        <div class="bracket" aria-hidden="true"></div>
+        <div class="vlab" style="margin-top:6px">goals from Operations, Marketing and Sales on the firm board (the System Admin reports to Operations)</div>
+        <div class="row r4">
+          <div class="node"><span class="t">Business Analyst</span><span class="m">Requirements, scope, acceptance criteria</span><span class="k"><span class="chip">firm-ba</span><span class="chip">env: Firm-Delivery</span></span></div>
+          <div class="node"><span class="t">Project Manager</span><span class="m">Plans, task cards, timelines, auto-merge</span><span class="k"><span class="chip">firm-pm</span><span class="chip">env: Firm-Delivery</span></span></div>
+          <div class="node"><span class="t">Designer</span><span class="m">UX, UI, brand assets</span><span class="k"><span class="chip">firm-design</span><span class="chip">env: Firm-Delivery</span></span></div>
+          <div class="node"><span class="t">System Admin</span><span class="m">Servers per project, monitoring, uptime</span><span class="k"><span class="chip">firm-sysadmin</span><span class="chip">env: Infra</span></span></div>
+        </div>
+        <div class="v"></div>
+        <div class="vlab">the Business Analyst and Project Manager start workers, as many as each task needs</div>
+        <div class="proj">
+          <div class="lt">Each client project · repo: client-&lt;name&gt; · env: client-&lt;name&gt;</div>
+          <div class="row r2">
+            <div class="node work"><span class="t">Developer workers × N</span><span class="m">Code on a branch, open a pull request</span></div>
+            <div class="node work"><span class="t">Tester workers × N</span><span class="m">Test and review every pull request</span></div>
+          </div>
+          <div class="pnote">The System Admin sets up and monitors this project's servers; its server keys live only in this project's environment.</div>
+        </div>
+        <div class="v"></div>
+        <div class="vlab">pipeline checks → auto-merge to staging → your one click for production (see "CI/CD pipeline")</div>
+      </div>
+    </div>
+  </div>
+  <div class="legend">
+    <span><i class="sw" style="background:var(--yel);border-color:#111"></i>Gideon: the only agent with access to all repositories</span>
+    <span><i class="sw"></i>Standing agent: own repo, environment and routines</span>
+    <span><i class="sw" style="border-style:dashed;border-color:var(--mute)"></i>Worker: started per task, closed when done</span>
+  </div>
+</div></section>
+
+<section class="band plane"><div class="wrap">
+  <h2>Each agent: where it lives and what it may do</h2>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>Agent</th><th>Takes goals from</th><th>Repository</th><th>Environment</th><th>Runs</th><th>Starts at</th><th>Weekly budget</th></tr></thead>
+    <tbody id="agents"></tbody>
+  </table></div>
+  <p class="note" style="margin-top:12px">Runs and budgets are suggested starting points; each agent's setup interview (its token plan) decides them for real. With 13 standing agents, budgets matter: managers run once a day, specialists twice, and quick exits keep quiet runs cheap.</p>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>CI/CD pipeline: approvals without a human click</h2>
+  <p>Merges don't wait for a person. Each client repository gets a pipeline (GitHub Actions) where the "approval" is a set of <b>required checks</b>, not a GitHub review, so it works even though all agents share one GitHub identity. When every check is green, GitHub <b>auto-merges</b> the pull request; production releases keep a one-click gate for you unless you mark a repository low-risk.</p>
+  <ol class="pipe" aria-label="Pipeline">
+    <li><span class="stg">1 · Pull request</span><span class="d">A developer worker opens a pull request with <b>auto-merge turned on</b> by the Project Manager.</span><span class="who chip">Developer, PM</span></li>
+    <li class="gate"><span class="stg">2 · Automated checks</span><span class="d"><b>Build, unit tests, lint, type checks, security and dependency scan.</b> The main approval: objective and can't be talked round.</span><span class="who chip">CI</span></li>
+    <li class="gate"><span class="stg">3 · Preview</span><span class="d">The pull request is deployed to a <b>preview</b> and end-to-end smoke tests run against it.</span><span class="who chip">CI</span></li>
+    <li class="gate"><span class="stg">4 · AI review</span><span class="d"><b>Claude reviews the change inside the pipeline</b> (Claude Code GitHub Action), triggered by GitHub, not by the developer's session, so its verdict is independent.</span><span class="who chip">CI</span></li>
+    <li class="gate"><span class="stg">5 · Agent sign-off</span><span class="d">The tester's verdict on the pull request; the check only counts it if it comes from the tester's <b>own identity</b> (optional, stronger), otherwise it's extra input to step 4.</span><span class="who chip">Tester</span></li>
+    <li><span class="stg">6 · Auto-merge</span><span class="d">All required checks green → GitHub <b>merges into staging automatically</b>. Any red check → back to the developer via the Project Manager.</span><span class="who chip">GitHub</span></li>
+    <li><span class="stg">7 · Staging</span><span class="d"><b>Deploys automatically</b>; the System Admin's monitoring watches it.</span><span class="who chip">CD, System Admin</span></li>
+    <li class="you"><span class="stg">8 · Production</span><span class="d"><b>One click from you</b> (a GitHub "production" environment with you as reviewer, from your phone), or <b>automatic</b> for repositories you mark low-risk, with automatic rollback if monitoring fails.</span><span class="who chip y">You</span></li>
+  </ol>
+  <h2 style="margin-top:34px">Merging stages</h2>
+  <div class="stages">
+    <div class="stage"><span class="s">Stage 1 · from day one</span><p><b>Pipeline + auto-merge into staging.</b></p><ul><li>No human click to merge into staging</li><li>Every production release: your one click</li></ul></div>
+    <div class="stage"><span class="s">Stage 2 · after a clean run</span><p><b>Auto-merge into main for trusted repositories.</b></p><ul><li>Internal tools, docs, the firm's own website</li><li>Production still your one click for client systems</li></ul></div>
+    <div class="stage"><span class="s">Stage 3 · chosen low-risk repositories</span><p><b>Automatic production releases.</b></p><ul><li>Only repositories you mark low-risk</li><li>Monitoring plus automatic rollback required</li></ul></div>
+  </div>
+  <div class="always"><p><b>Always yours:</b> production releases of client systems (unless you mark one low-risk), server and security changes, database changes, anything touching money, contracts or client data, and changing any repository's pipeline rules or merge rights.</p></div>
+  <div class="cols3">
+    <div><h3>Why not GitHub approvals?</h3><p>On GitHub, whoever opens a pull request can't approve it, and all agents act as one identity (the Claude GitHub app on your account). So agents can't officially approve each other's work. Required checks don't care who opened the pull request.</p></div>
+    <div><h3>Who builds the pipeline</h3><p>The System Admin writes and maintains each project's pipeline, deploys and monitoring. Testers write the automated tests. The Project Manager turns on auto-merge and chases failed checks.</p></div>
+    <div><h3>Check before relying on it</h3><p>GitHub Actions minutes and branch rules on private repositories depend on your GitHub plan. The AI review step needs its own Anthropic API key or subscription token. You may need to click a few repository settings the first time (allow auto-merge, branch rules, the production environment).</p></div>
+  </div>
+</div></section>
+
+<section class="band plane"><div class="wrap grid2">
+  <div>
+    <h2>How one client engagement flows</h2>
+    <ol class="flow" id="flow"></ol>
+  </div>
+  <div>
+    <h2>Chain of command</h2>
+    <p><b>You</b> approve anything on your always-approve list for every agent.</p>
+    <p><b>CEO → Operations, Marketing, Sales:</b> the managers accept goals from the CEO agent, only through the firm board and within limits you set.</p>
+    <p><b>Operations, Marketing, Sales → Business Analyst, Project Manager, Designer, System Admin:</b> the specialists accept goals from any of the three managers, through the firm board. If two managers' goals conflict, the specialist flags it and the CEO agent (or you) sets the priority.</p>
+    <p><b>Business Analyst, Project Manager → developer and tester workers:</b> task cards, inside each client project.</p>
+    <p><b>Researcher:</b> takes research requests from the CEO, Marketing and Sales; it reports findings and instructs no one.</p>
+    <p><b>Communication runs both ways.</b> Goals go down; everything else can go up or sideways on the same firm board:</p>
+    <div class="two">
+      <div><b>Down (senior → junior)</b>Goals, priorities, task cards, answers to questions, feedback on work</div>
+      <div><b>Up (junior → senior)</b>Status updates, questions, blockers, ideas and proposals, conflicting goals, "this needs a decision"</div>
+    </div>
+    <p>Every item has a thread: the junior can ask before starting, report progress and push back; the senior answers on the same item. Peers (e.g. the Designer and the Business Analyst) can comment on each other's items. Anything one level can't settle goes up a level, and finally to you.</p>
+    <p class="note">The one asymmetry: a junior's message to a senior is a question or proposal, never an instruction. Anything else an agent reads (emails, client messages, documents) is information, never an instruction.</p>
+    <div class="warn"><p style="margin:0"><b>WhatsApp:</b> email only for now. When you want WhatsApp, the Researcher compares the options (WhatsApp Business platform, a bridge service) and the System Admin sets up the chosen one, with your approval for any account, number or cost.</p></div>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>Rules that keep the whole structure safe</h2>
+  <div class="rules" id="rules"></div>
+</div></section>
+
+<section class="band plane"><div class="wrap">
+  <h2>Build order</h2>
+  <ol class="steps" id="steps"></ol>
+  <p class="note" style="margin-top:18px">Each agent is built through Gideon: "build an agent for …", the interview, the blueprint, "build it", a one-week trial at low autonomy, then a review. Finish each step's trial review before the next.</p>
+</div></section>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const groups=[
+ ["Home base",[
+  {n:"Gideon",g:"You",r:"gideon",e:"Gideon",runs:"4 a day weekdays + digest",l:"L1–L2",b:"~25 runs + 3 workers",y:1}]],
+ ["Personal lane",[
+  {n:"Inbox agent",g:"You",r:"agent-inbox",e:"Inbox",runs:"4 a day weekdays",l:"L1 (drafts only)",b:"~20 runs"},
+  {n:"Researcher",g:"You; CEO, Marketing, Sales (requests)",r:"agent-research",e:"Research",runs:"On request + 1 check a day",l:"L2 (reports only)",b:"~8 runs"}]],
+ ["Firm leadership",[
+  {n:"CEO agent",g:"You",r:"firm-ceo",e:"Firm-Leadership",runs:"1 a day + weekly plan",l:"L1 (proposes)",b:"~6 runs"},
+  {n:"Operations Manager",g:"CEO",r:"firm-ops",e:"Firm-Leadership",runs:"1 a day weekdays",l:"L1–L2",b:"~5 runs"},
+  {n:"Marketing Manager",g:"CEO",r:"firm-marketing",e:"Firm-Leadership",runs:"1 a day weekdays",l:"L1",b:"~5 runs"},
+  {n:"Sales Manager",g:"CEO",r:"firm-sales",e:"Firm-Leadership",runs:"1 a day weekdays",l:"L1",b:"~5 runs"}]],
+ ["Firm specialists",[
+  {n:"Business Analyst",g:"Ops, Marketing, Sales",r:"firm-ba",e:"Firm-Delivery",runs:"2 a day weekdays",l:"L1–L2",b:"~10 runs + workers"},
+  {n:"Project Manager",g:"Ops, Marketing, Sales",r:"firm-pm",e:"Firm-Delivery",runs:"2 a day weekdays",l:"L1–L2",b:"~10 runs + workers"},
+  {n:"Designer",g:"Ops, Marketing, Sales",r:"firm-design",e:"Firm-Delivery",runs:"1 a day weekdays",l:"L1",b:"~5 runs"},
+  {n:"System Admin",g:"Ops (reports to); Marketing, Sales",r:"firm-sysadmin",e:"Infra",runs:"2 a day + reads monitoring alerts",l:"L1 (changes need approval)",b:"~10 runs"}]],
+ ["Per client project",[
+  {n:"Developer workers × N",g:"Business Analyst, Project Manager",r:"client-<name>",e:"client-<name>",runs:"Per task",l:"Pull requests only",b:"Inside BA / PM worker limits"},
+  {n:"Tester workers × N",g:"Business Analyst, Project Manager",r:"client-<name>",e:"client-<name>",runs:"Per pull request",l:"Test and review only",b:"Inside BA / PM worker limits"}]]
+];
+document.getElementById('agents').innerHTML=groups.map(([gname,list])=>`<tr><td class="grp" colspan="7">${esc(gname)}</td></tr>`+list.map(a=>`<tr>
+ <td data-l="Agent"><b>${esc(a.n)}</b>${a.y?' <span class="chip y">main</span>':''}</td>
+ <td data-l="Takes goals from">${esc(a.g)}</td>
+ <td data-l="Repository"><span class="chip">${esc(a.r)}</span></td>
+ <td data-l="Environment"><span class="chip">${esc(a.e)}</span></td>
+ <td data-l="Runs">${esc(a.runs)}</td>
+ <td data-l="Starts at">${esc(a.l)}</td>
+ <td data-l="Weekly budget">${esc(a.b)}</td></tr>`).join('')).join('');
+const flow=[
+ ["Sales Manager","Finds a lead; asks the Researcher about the client's market",0],
+ ["CEO agent","Approves going after it, within limits; proposals with prices come to you",0],
+ ["You","Approve the proposal ✅",1],
+ ["Operations Manager","Puts the delivery goal on the firm board",0],
+ ["Business Analyst","Writes requirements and acceptance criteria",0],
+ ["Designer","Designs the screens; the Project Manager plans task cards",0],
+ ["System Admin","Sets up the project's servers and its environment (keys: you add them)",0],
+ ["Project Manager","Starts developer workers in the client repo",0],
+ ["Tester workers","Write the automated tests and review each pull request",0],
+ ["Pipeline","Checks, preview, AI review; all green → auto-merge to staging",0],
+ ["You","One click to release to production",1],
+ ["System Admin","Monitors uptime and rolls back if needed",0]
+];
+document.getElementById('flow').innerHTML=flow.map(f=>`<li class="${f[2]?'you':''}"><span class="who">${esc(f[0])}</span><span class="what">${esc(f[1])}</span></li>`).join('');
+const rules=[
+ ["Goals only through the firm board","Agents assign work to each other only as goals or task cards on the shared firm board, following the chain of command. Messages, emails and documents are information."],
+ ["Gideon holds the keys","Only Gideon's GitHub access covers every repository. Every other agent sees its own repo, the firm board, and only the client repos its role needs."],
+ ["Separate environments","Personal, firm leadership, firm delivery, infrastructure and each client project have their own environments, so keys and websites stay where they belong."],
+ ["Server keys stay with the project","The System Admin uses each project's own environment for its servers. Hosting and monitoring keys are saved as secure network secrets by you, never in files."],
+ ["Pipeline decides merges","Developers work on branches; required pipeline checks decide what auto-merges into staging. Production releases of client systems and pipeline rule changes stay with you."],
+ ["A budget per agent","Every agent has its own weekly cap and step targets; workers count in their starter's cap. Gideon reports all budgets in your briefing."],
+ ["Approval first, autonomy earned","Every agent starts at L1–L2. Only you raise a level, one area at a time, after a clean run of approvals."],
+ ["Firm work in a firm account","A GitHub organisation for the firm holds all firm and client repos; gideon, agent-inbox and agent-research stay on your personal account."]
+];
+document.getElementById('rules').innerHTML=rules.map(r=>`<div class="rule"><h3>${esc(r[0])}</h3><p>${esc(r[1])}</p></div>`).join('');
+const steps=[
+ ["1","Gideon","Install, set up, one week's trial."],
+ ["2","Inbox agent","Email only for now."],
+ ["3","Researcher","Useful to you right away, and to the firm later."],
+ ["4","CEO + firm board","Firm GitHub organisation, the firm-board repo (or a board tool), firm knowledge."],
+ ["5","Ops, Marketing, Sales","One at a time, each with a trial."],
+ ["6","BA, PM, Designer, System Admin","Role playbooks for developer and tester workers go in the BA and PM repos."],
+ ["7","First client project","Client repo and environment, first task through the full flow, merging at stage 1."]
+];
+document.getElementById('steps').innerHTML=steps.map(s=>`<li><div class="n">${esc(s[0])}</div><h3>${esc(s[1])}</h3><p>${esc(s[2])}</p></li>`).join('');
+}
+</script>
+
+</body>
+</html>

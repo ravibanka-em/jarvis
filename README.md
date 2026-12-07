@@ -20,6 +20,8 @@ how much of your Claude plan it may use. From then on it learns from every instr
 - 🗂️ **One home base, many repositories:** works in the other repositories you list, attaching them for small
   jobs and starting worker sessions in their own environments for bigger ones, with your approval and pull
   requests.
+- 🏢 **Teams of agents:** sub-agents can share a team board (template included) where goals go down and status,
+  questions, blockers and proposals go up, each item with its own thread.
 - 🤖 **Builds and manages sub-agents:** "build an agent for …" starts an interview, a blueprint and a build, and
   Gideon monitors the agents it builds.
 
@@ -67,6 +69,8 @@ the cap, step targets and the model per routine, before anything is scheduled.
 - [A finished blueprint](examples/example-blueprint.md) (for a made-up user)
 - [What setup and daily use look like](examples/example-conversations.md)
 - [Memory after a few weeks](examples/example-memory.md)
+- [An IT consulting firm run by agents](examples/it-firm-plan/README.md): a full multi-agent plan (CEO, managers,
+  specialists, developer and tester workers, team board, CI/CD with auto-merge)
 
 ## Repository layout
 
@@ -76,7 +80,7 @@ config/assistant.yaml     Your settings (filled in by setup)
 memory/                   Everything it learns about you
 .claude/skills/           gideon-setup, gideon-run, gideon-report, gideon-meetings, gideon-digest,
                           gideon-playbooks, gideon-delegate, gideon-agent-builder, gideon-self-update
-docs/                     Install guide, token plan, FAQ, legacy memory (where the defaults come from)
+docs/                     Install guide, token plan, FAQ, legacy memory, team-board template
 plugins/                  Optional Claude Code plugin with the standalone agent builder
 ```
 
