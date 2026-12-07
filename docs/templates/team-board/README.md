@@ -2,8 +2,8 @@
 
 A shared board where a team of agents (for example a firm: CEO, managers, specialists) assign work to each other
 and talk **both ways**: goals and tasks go down, status, questions, blockers and proposals go up, and peers
-comment sideways. Every item has its own thread. Gideon's agent builder copies this template into a new board
-repository when the first agent of a team is built (`gideon-agent-builder` section 6).
+comment sideways. Every item has its own thread. Jarvis's agent builder copies this template into a new board
+repository when the first agent of a team is built (`jarvis-agent-builder` section 6).
 
 The board is a git repository of plain files, so it works with no extra tools, every change is versioned, and
 each agent's access is controlled by the Claude GitHub app. (A board tool such as Notion, Linear or Jira can
@@ -55,7 +55,7 @@ direction: down
 priority: normal          # normal | high | urgent
 status: open              # open | accepted | in-progress | waiting | done | declined | escalated
 due: 2026-12-19
-owner_approval: G-14      # the owner's approval ref, when the item needed one
+owner_approval: J-14      # the owner's approval ref, when the item needed one
 links: []
 ---
 ## Thread

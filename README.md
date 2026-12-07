@@ -1,9 +1,9 @@
-# Gideon
+# Jarvis
 
 **A personal assistant for Claude that sets itself up by asking you questions, then keeps learning your roles,
 rules and style, with your approval at every step.**
 
-Gideon runs on Claude Code. Copy this repository, say **"set me up"**, answer its questions, and it configures
+Jarvis runs on Claude Code. Copy this repository, say **"set me up"**, answer its questions, and it configures
 itself: what it does, where it keeps memory, which of your tools it uses, how it talks to you, when it runs and
 how much of your Claude plan it may use. From then on it learns from every instruction, edit and answer.
 
@@ -23,16 +23,16 @@ how much of your Claude plan it may use. From then on it learns from every instr
 - 🏢 **Teams of agents:** sub-agents can share a team board (template included) where goals go down and status,
   questions, blockers and proposals go up, each item with its own thread.
 - 🤖 **Builds and manages sub-agents:** "build an agent for …" starts an interview, a blueprint and a build, and
-  Gideon monitors the agents it builds.
+  Jarvis monitors the agents it builds.
 
 ## Install
 
 Full step-by-step guide: **[docs/install.md](docs/install.md)**. In short:
 
 1. Click **Use this template → Create a new repository**, choose **Private**.
-2. In claude.ai/code, connect GitHub and give Claude access to your new copy; create a minimal "Gideon"
+2. In claude.ai/code, connect GitHub and give Claude access to your new copy; create a minimal "Jarvis"
    environment (recommended).
-3. (Optional) Connect the tools you want Gideon to use in claude.ai → Settings → Connectors.
+3. (Optional) Connect the tools you want Jarvis to use in claude.ai → Settings → Connectors.
 4. Start a session on your copy and type **set me up**.
 5. Approve the blueprint, say **set yourself up**, and create the routines it lists.
 
@@ -42,7 +42,7 @@ You need a Claude plan that includes Claude Code on the web; scheduled runs also
 
 Depends on what you choose in setup. Common jobs:
 
-| Job | What Gideon does |
+| Job | What Jarvis does |
 |---|---|
 | Inbox | Sorts new mail, drafts replies in your style for approval, flags urgent items |
 | Calendar | Daily agenda, conflicts, prep needed |
@@ -78,21 +78,21 @@ the cap, step targets and the model per routine, before anything is scheduled.
 CLAUDE.md                 Operating manual (rules that apply to every run)
 config/assistant.yaml     Your settings (filled in by setup)
 memory/                   Everything it learns about you
-.claude/skills/           gideon-setup, gideon-run, gideon-report, gideon-meetings, gideon-digest,
-                          gideon-playbooks, gideon-delegate, gideon-agent-builder, gideon-self-update
+.claude/skills/           jarvis-setup, jarvis-run, jarvis-report, jarvis-meetings, jarvis-digest,
+                          jarvis-playbooks, jarvis-delegate, jarvis-agent-builder, jarvis-self-update
 docs/                     Install guide, token plan, FAQ, legacy memory, team-board template
 plugins/                  Optional Claude Code plugin with the standalone agent builder
 ```
 
 ## Updates
 
-Say **"update yourself"** in your copy. Gideon compares it with this starter, shows what changed, and applies
+Say **"update yourself"** in your copy. Jarvis compares it with this starter, shows what changed, and applies
 only what you approve to its instructions and skills. Your memory and settings are never overwritten.
 
 ## Background
 
-Gideon is the generic version of **Jarvis**, a personal assistant built and refined over several weeks of real
-use. The recommended answers, safety nets and token controls come from what worked (and what went wrong) there:
+This starter is the generic, open version of the **original Jarvis**, a work assistant built and refined over
+several weeks of real use. The recommended answers, safety nets and token controls come from what worked (and what went wrong) there:
 see [docs/legacy-jarvis-memory.md](docs/legacy-jarvis-memory.md).
 
 ## FAQ

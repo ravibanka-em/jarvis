@@ -1,11 +1,11 @@
 ---
-name: gideon-self-update
-description: Change the assistant's own instructions, skills or config, or take updates from the Gideon starter repo, only when the owner explicitly says so ("merge it", "update yourself"). Keeps CLAUDE.md, skills, config and the rules file consistent, never touches the owner's memory during starter updates, and never force-pushes.
+name: jarvis-self-update
+description: Change the assistant's own instructions, skills or config, or take updates from the Jarvis starter repo, only when the owner explicitly says so ("merge it", "update yourself"). Keeps CLAUDE.md, skills, config and the rules file consistent, never touches the owner's memory during starter updates, and never force-pushes.
 ---
 
 # Updating yourself
 
-## A. Changing your own rules (owner says "merge it" / "update main with G-n")
+## A. Changing your own rules (owner says "merge it" / "update main with J-n")
 A general approval of a proposal isn't enough: the owner has to say to merge or update.
 1. Make the change, keeping edits minimal and only to what was asked.
 2. Keep everything consistent: CLAUDE.md, the skills, `config/assistant.yaml` and `memory/rules.md` must never
@@ -26,4 +26,4 @@ The starter repo is `config/assistant.yaml` → `starter_repo`.
    `config/assistant.yaml` values, `docs/my-blueprint.md` or `docs/routines/`. If the new starter adds config
    keys, add them with their defaults and ask the owner about any that matter.
 4. If an update changes how routines should be set up, give the owner the exact steps.
-5. Update `starter_version`, commit ("Update to Gideon starter vX.Y"), push, and confirm.
+5. Update `starter_version`, commit ("Update to Jarvis starter vX.Y"), push, and confirm.

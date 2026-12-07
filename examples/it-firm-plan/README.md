@@ -1,6 +1,6 @@
 # Example: an IT consulting firm run by agents
 
-A real plan made with Gideon: one owner, Gideon as the main agent, a personal lane, and an IT consulting and
+A real plan made with Jarvis: one owner, Jarvis as the main agent, a personal lane, and an IT consulting and
 services firm run as a company of agents that share a team board. Open **[plan.html](plan.html)** in a browser
 for the full picture (structure diagram, agent table, CI/CD pipeline, flows, rules, build order). This page is the
 same plan in short.
@@ -9,7 +9,7 @@ same plan in short.
 
 ```
 You (the owner)
-└── Gideon · main agent (repo: gideon · env: Gideon · access to all repos)
+└── Jarvis · main agent (repo: jarvis · env: Jarvis · access to all repos)
     ├── Personal lane
     │   ├── Inbox agent        (agent-inbox · env Inbox)        email now, WhatsApp later
     │   └── Researcher         (agent-research · env Research)  consulted by CEO, Marketing, Sales
@@ -56,7 +56,7 @@ client data, and pipeline rules.
 
 ## Rules
 
-Goals only through the board · only Gideon has access to every repository · separate environments for personal,
+Goals only through the board · only Jarvis has access to every repository · separate environments for personal,
 firm leadership, firm delivery, infrastructure and each client · server keys stay in each project's environment,
 saved by the owner as secure network secrets · the pipeline decides merges, production stays with the owner · a
 token budget per agent (workers count in their starter's budget) · approval first, autonomy earned · firm work in
@@ -64,6 +64,6 @@ a firm GitHub organisation.
 
 ## Build order
 
-1. Gideon → 2. Inbox agent (email) → 3. Researcher → 4. CEO + team board → 5. Operations, Marketing, Sales (one
+1. Jarvis → 2. Inbox agent (email) → 3. Researcher → 4. CEO + team board → 5. Operations, Marketing, Sales (one
 at a time) → 6. Business Analyst, Project Manager, Designer, System Admin → 7. first client project through the
 full flow. Each agent: interview, blueprint, "build it", one-week trial, review, then the next.

@@ -1,7 +1,7 @@
 {
   "name": "agent-builder",
   "version": "1.0.0",
-  "description": "Build a new autonomous assistant agent from scratch: interview (required questions, then choices including a token plan), blueprint, build only after approval, trial and review. Standalone version of Gideon's agent builder.",
+  "description": "Build a new autonomous assistant agent from scratch: interview (required questions, then choices including a token plan), blueprint, build only after approval, trial and review. Standalone version of Jarvis's agent builder.",
   "author": { "name": "Ravi Banka" },
   "license": "MIT",
   "keywords": ["agent", "assistant", "routines", "builder"]

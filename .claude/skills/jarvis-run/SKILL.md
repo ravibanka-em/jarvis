@@ -1,9 +1,9 @@
 ---
-name: gideon-run
-description: One Gideon run. Scheduled runs do every step (budget check, quick check, the owner's messages, inbox, calendar, follow-ups, boards, briefing, sub-agent health, close). Chat runs do steps 0 and 1 only. Works with whatever connections setup chose; every step without a matching connection is skipped.
+name: jarvis-run
+description: One Jarvis run. Scheduled runs do every step (budget check, quick check, the owner's messages, inbox, calendar, follow-ups, boards, briefing, sub-agent health, close). Chat runs do steps 0 and 1 only. Works with whatever connections setup chose; every step without a matching connection is skipped.
 ---
 
-# Gideon run
+# Jarvis run
 
 Use `config/assistant.yaml` for every identifier and choice. Times are in the owner's time zone. Follow
 CLAUDE.md "Token plan" throughout: reads together in one step, no re-reads, small reads, writes together at
@@ -11,7 +11,7 @@ the end. **Skip any step whose connection or job isn't configured.**
 
 ## 0. Load
 1. If a `memory-pending` branch exists, merge it into `main` first. Read `memory/state.json` (tiny). If
-   `paused` is true, stop. If `setup_complete` is false in the config, run `gideon-setup` instead. If `go_live`
+   `paused` is true, stop. If `setup_complete` is false in the config, run `jarvis-setup` instead. If `go_live`
    is false, this is a **dry run** (see "Dry-run mode" at the end).
 2. Note the current local time and weekday.
 3. **Week reset (every run, chat runs too):** weeks start **Monday 00:00 in the owner's time zone**.
@@ -19,7 +19,7 @@ the end. **Skip any step whose connection or job isn't configured.**
    Monday, set it to this week's Monday and `runs_this_week` and `workers_this_week` to 0.
    **Budget check (every scheduled routine: runs, report, digest; not sessions the owner opens):**
    - Add 1 to `runs_this_week`. (Each worker session started adds 1 to `runs_this_week` and
-     `workers_this_week`: see `gideon-delegate` 1b.) If it now exceeds `token_plan.weekly_run_cap`, apply `token_plan.on_cap`:
+     `workers_this_week`: see `jarvis-delegate` 1b.) If it now exceeds `token_plan.weekly_run_cap`, apply `token_plan.on_cap`:
      **quick-check-only** (do 0a only; if anything is found, send the owner a one-line list of what's waiting,
      then close), **pause-and-ask** (set `paused_for_budget`, message the owner, stop until they answer), or
      **warn-only** (continue).
@@ -71,7 +71,7 @@ is new, close after 5a. **If nothing is new or due:** append a Run Log row ("Qui
 ## 1. The owner's messages (do this first; it may change everything else)
 1. Read the owner's new messages since `last_reply_marker` (sender = the owner only), then apply **1a**.
 2. For each message:
-   - **Approval answers** (`G-n ✅/❌/✏️` or plain words): update `approvals.md`, carry out the approved action
+   - **Approval answers** (`J-n ✅/❌/✏️` or plain words): update `approvals.md`, carry out the approved action
      (or the edited version), log it. Tell the other channel it's handled if there is one.
    - **New duty** ("from now on…", "every Friday…"): add to `responsibilities.md` (cadence, level L1/L2 unless
      told), confirm in one line, start.
@@ -80,12 +80,12 @@ is new, close after 5a. **If nothing is new or due:** append a Run Log row ("Qui
    - **Preference or correction:** add to `rules.md` (Active, stated by owner) under its heading, one short line
      with an ID; long detail goes in `memory/rules-detail.md`. Confirm in one line.
    - **Questions and ad-hoc tasks:** do them now if quick; otherwise acknowledge and add to `open-loops.md`.
-     Record repeatable ones as playbooks (`gideon-playbooks`).
-   - **"Routines done", "go live", "set yourself up", answers to setup questions** → `gideon-setup` (sections
+     Record repeatable ones as playbooks (`jarvis-playbooks`).
+   - **"Routines done", "go live", "set yourself up", answers to setup questions** → `jarvis-setup` (sections
      3–5). **"Build an agent…", "pause/resume/retire <agent>", answers to agent-build questions** →
-     `gideon-agent-builder`. **Work in another repository** ("fix … in project-a", "check agent-x's log") or
-     **"add project …"** → `gideon-delegate`. **"Change my settings"** → `gideon-setup` "Changing settings later". **"Merge it" / "update
-     yourself"** → `gideon-self-update`. **"Pause" / "stop"** → set `paused`, confirm, stop.
+     `jarvis-agent-builder`. **Work in another repository** ("fix … in project-a", "check agent-x's log") or
+     **"add project …"** → `jarvis-delegate`. **"Change my settings"** → `jarvis-setup` "Changing settings later". **"Merge it" / "update
+     yourself"** → `jarvis-self-update`. **"Pause" / "stop"** → set `paused`, confirm, stop.
    - Anything starting with **URGENT** → handle first.
    - Reply to each with a proper answer or 👍. No automatic "Noted".
 3. Set `last_reply_marker` to the newest message handled and remove this run's claim.
@@ -108,7 +108,7 @@ send nothing.
 4. **Urgent:** alert the owner as chosen (`communication.urgent`), draft the reply too.
 5. **Needs reply:** draft in the same thread in the owner's style (rules "Writing", the recipient's People entry,
    2–3 Style Examples). **Recipient check:** re-read the draft and copy every To/Cc address exactly from the
-   thread's headers. Add a `G-n` approval with the draft text and link. Batch approvals into one message.
+   thread's headers. Add a `J-n` approval with the draft text and link. Batch approvals into one message.
 6. **Needs someone's input:** propose the exact message to send on the owner's behalf as an approval; once
    approved, send it and add an open loop.
 
@@ -117,12 +117,12 @@ For each open loop waiting on a person, read only that conversation since the lo
 If they've replied, tell the owner in one line, record it in the loop, and close it or update the draft.
 
 ## 2c. Playbooks
-For each new email or message, check `playbooks.md` triggers; if one matches, **propose it** (`gideon-playbooks`
+For each new email or message, check `playbooks.md` triggers; if one matches, **propose it** (`jarvis-playbooks`
 step 2). Never act before the owner's answer.
 
 ## 3. Calendar (if connected)
 Today only (this week on the weekly-briefing day). Flag conflicts, meetings with no agenda, and prep needed.
-If the meetings job is on, follow `gideon-meetings`.
+If the meetings job is on, follow `jarvis-meetings`.
 
 ## 4. Boards and tasks (if a tasks/project tool is connected)
 Propose updates as approvals; apply only after ✅. Only the fields you need; at most ~20 items.
@@ -134,7 +134,7 @@ repeating reminders (Repeats set), move Next follow-up to the next occurrence in
 nudges, ask the owner.
 
 ## 5a. Worker sessions (if State `workers` isn't empty)
-Follow up each open worker session (`gideon-delegate` 1b step 4): small read of its status; report finished
+Follow up each open worker session (`jarvis-delegate` 1b step 4): small read of its status; report finished
 ones once and archive them; report failed or day-old ones.
 
 ## 5b. Sub-agents (if any are in `memory/agents.md` and D18 chose monitoring)

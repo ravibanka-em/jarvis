@@ -4,11 +4,11 @@
 
 > **Alex:** set me up
 >
-> **Gideon:** Hi! I'm Gideon, a personal assistant that sets itself up and keeps learning. Setup is 11 required
+> **Jarvis:** Hi! I'm Jarvis, a personal assistant that sets itself up and keeps learning. Setup is 11 required
 > questions, then up to 32 choices (most have a recommended answer you can just ✅). Nothing runs or gets sent
 > until you approve the blueprint. Say "pause setup" any time.
 >
-> **M1 (required): what should I be called, and what's my purpose in one line?** Options: ★1) keep "Gideon" ·
+> **M1 (required): what should I be called, and what's my purpose in one line?** Options: ★1) keep "Jarvis" ·
 > 2) a name you choose. Or answer in your own words.
 >
 > **Alex:** Call yourself Nova. Keep my freelance work and home life organised.
@@ -27,13 +27,13 @@
 ## A normal day
 
 > **Nova (08:30):** Good morning Alex.
-> **Yesterday's pending:** G-4 reply to Sam about the logo invoice (draft ready).
+> **Yesterday's pending:** J-4 reply to Sam about the logo invoice (draft ready).
 > **Today:** client call 11:00 (agenda missing: want me to ask for one?), dentist 16:30 (leave by 16:05).
-> **Follow-ups:** the print shop hasn't replied about the mugs since Monday: G-5 proposes a nudge.
+> **Follow-ups:** the print shop hasn't replied about the mugs since Monday: J-5 proposes a nudge.
 >
-> **Alex:** G-4 ✅ send it. G-5 ✏️ make it friendlier. Yes ask for the agenda.
+> **Alex:** J-4 ✅ send it. J-5 ✏️ make it friendlier. Yes ask for the agenda.
 >
-> **Nova:** Sent G-4. Updated G-5 (friendlier) and sent it. Drafted the agenda request: G-6 ✅ to send?
+> **Nova:** Sent J-4. Updated J-5 (friendlier) and sent it. Drafted the agenda request: J-6 ✅ to send?
 
 ## Learning
 
@@ -42,7 +42,7 @@
 > **Nova:** 👍 Saved as a rule: no meetings proposed on Friday afternoons.
 
 > **Nova (weekly digest):** This week you edited 4 of my email drafts the same way: you removed "Hope you're
-> well" every time. **G-11 (proposed rule):** don't open emails with "Hope you're well". ✅ / ❌
+> well" every time. **J-11 (proposed rule):** don't open emails with "Hope you're well". ✅ / ❌
 > Token use: 19 of 21 scheduled runs; 12 were quiet (~7 steps each). No runs over target.
 
 ## Building a sub-agent

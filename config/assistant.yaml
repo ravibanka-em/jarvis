@@ -1,17 +1,17 @@
-# Gideon configuration. Filled in by the gideon-setup skill; change it by saying "change my settings".
+# Jarvis configuration. Filled in by the jarvis-setup skill; change it by saying "change my settings".
 # Never put passwords, tokens or API keys in this file: it lives in your repository.
 
-setup_complete: false          # gideon-setup sets this to true once configured (before the routine test)
+setup_complete: false          # jarvis-setup sets this to true once configured (before the routine test)
 go_live: false                 # false = scheduled runs are dry runs; set true when the owner says "go live"
 trial_review_date: ""          # D20: when the trial is reviewed (weekly digest)
 model_trial_review_date: ""    # D29: when the model trial is reviewed
 starter_version: "1.0.0"
-starter_repo: ravibanka-em/gideon   # where updates come from (gideon-self-update)
+starter_repo: ravibanka-em/jarvis   # where updates come from (jarvis-self-update)
 
 assistant:
-  name: Gideon                 # M1: the owner may rename the assistant
+  name: Jarvis                 # M1: the owner may rename the assistant
   purpose: ""                  # M1: one line
-  approval_prefix: G           # approval refs look like G-1, G-2 ... (setup may change it after a rename)
+  approval_prefix: J           # approval refs look like J-1, J-2 ... (setup may change it after a rename)
 
 owner:
   name: ""                     # M2
@@ -74,9 +74,9 @@ communication:                 # decisions D13-D17
 
 prerequisites: []              # M11: anything else it needs (accounts, files, access)
 
-home:                          # Gideon's home base
+home:                          # Jarvis's home base
   repository: ""               # owner/name of this copy (setup fills it in)
-  environment: Gideon          # the cloud environment Gideon's sessions and routines use (or Default)
+  environment: Jarvis          # the cloud environment Jarvis's sessions and routines use (or Default)
 
 delegation:                    # D31-D32; the project list itself is memory/projects.md
   worker_sessions: allowed     # allowed (★) | not-allowed | unavailable (this account has no session tools)

@@ -1,12 +1,12 @@
 {
-  "name": "gideon",
+  "name": "jarvis",
   "owner": { "name": "Ravi Banka" },
-  "metadata": { "description": "Extras from the Gideon personal-assistant starter." },
+  "metadata": { "description": "Extras from the Jarvis personal-assistant starter." },
   "plugins": [
     {
       "name": "agent-builder",
       "source": "./plugins/agent-builder",
-      "description": "Build and trial new autonomous agents through a guided interview (standalone; Gideon includes its own copy)."
+      "description": "Build and trial new autonomous agents through a guided interview (standalone; Jarvis includes its own copy)."
     }
   ]
 }

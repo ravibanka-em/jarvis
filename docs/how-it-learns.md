@@ -1,9 +1,9 @@
-# How Gideon learns
+# How Jarvis learns
 
-Gideon starts knowing only what you told it in setup, and grows from there. Everything it learns is written
+Jarvis starts knowing only what you told it in setup, and grows from there. Everything it learns is written
 to `memory/` (or the store you chose), where you can read and edit it.
 
-| You… | Gideon… | Where it goes |
+| You… | Jarvis… | Where it goes |
 |---|---|---|
 | state a preference ("never book calls before 10") | adds an Active rule and confirms in one line | `rules.md` |
 | give it a new duty ("every Friday, send me…") | adds a responsibility at L1/L2 and starts | `responsibilities.md` |
@@ -17,5 +17,5 @@ to `memory/` (or the store you chose), where you can read and edit it.
 **Autonomy levels:** L0 observe · L1 draft/propose · L2 act after approval · L3 act, then tell · L4 act
 silently. Everything starts at L1/L2. Only you raise a level.
 
-**Sub-agents:** when a separate kind of work grows large enough, Gideon may suggest building a dedicated agent
+**Sub-agents:** when a separate kind of work grows large enough, Jarvis may suggest building a dedicated agent
 for it (at most once a week, with evidence). It builds only when you say so, then monitors it.

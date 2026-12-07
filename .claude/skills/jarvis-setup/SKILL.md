@@ -1,12 +1,12 @@
 ---
-name: gideon-setup
-description: First-time setup of the Gideon personal assistant, and later changes to its settings. Interviews the owner one question at a time (11 mandatory questions, then 32 decisions with options, including the token plan and the other repositories it may work in), writes a blueprint for approval, then configures itself (config, memory, routine prompts) and guides the owner through the steps only they can do. Use when setup_complete is false, or when the owner says "set me up" or "change my settings".
+name: jarvis-setup
+description: First-time setup of the Jarvis personal assistant, and later changes to its settings. Interviews the owner one question at a time (11 mandatory questions, then 32 decisions with options, including the token plan and the other repositories it may work in), writes a blueprint for approval, then configures itself (config, memory, routine prompts) and guides the owner through the steps only they can do. Use when setup_complete is false, or when the owner says "set me up" or "change my settings".
 ---
 
-# Gideon setup
+# Jarvis setup
 
 The question bank is in `questions.md` next to this file. The ★ recommended answers and the reasons behind them
-come from `docs/legacy-jarvis-memory.md` (what worked for Jarvis, the assistant Gideon is based on). Quote a
+come from `docs/legacy-jarvis-memory.md` (what worked for the original Jarvis, the work assistant this starter is based on). Quote a
 reason in one line when it helps the owner decide.
 
 ## 0. Before the first question
@@ -21,7 +21,7 @@ reason in one line when it helps the owner decide.
      page, so plan for that;
    - whether repository and session tools exist (`check_repo_access` / `add_repo`, `create_session`,
      `list_environments`): needed for D31–D32 (projects and worker sessions).
-3. Greet the owner in two or three lines: what Gideon is, that setup is about 11 required questions plus up to
+3. Greet the owner in two or three lines: what Jarvis is, that setup is about 11 required questions plus up to
    32 choices (most have a recommended answer they can just ✅), that nothing runs or is sent until they approve
    the blueprint, and that they can say "pause setup" any time.
 4. Start a setup record in `memory/setup-progress.md` (answers so far, next question). An interview can span
@@ -66,7 +66,7 @@ When all mandatory questions are answered and every decision is answered, skippe
 - memory store and layout; connections (account, read/write, which routines use each); never-use list;
 - channel; routines (name, schedule, model, connections); **token plan** (weekly cap, what happens at the cap,
   step targets, usage estimate, all D22–D30 token choices);
-- **projects** Gideon may work in (D31) and worker sessions (D32), with the GitHub-app and environment steps
+- **projects** Jarvis may work in (D31) and worker sessions (D32), with the GitHub-app and environment steps
   for each;
 - communication (briefing, noise, urgent, calls, quiet hours, days off);
 - learning, playbooks, sub-agents, dry run, trial, self-update;
@@ -78,21 +78,21 @@ Send it: "Your blueprint is ready (docs/my-blueprint.md, summary below). Change 
 ## 3. Configure (only after the owner says "set yourself up")
 1. **Config:** fill `config/assistant.yaml` from the answers, including `home.repository` (from
    `git remote get-url origin`) and `home.environment` (the environment this session runs in) (keep `setup_complete: false` until step 6).
-2. **Rename (if the owner chose a new name):** in CLAUDE.md change the title line ("# Gideon: …" → "# <Name>:
+2. **Rename (if the owner chose a new name):** in CLAUDE.md change the title line ("# Jarvis: …" → "# <Name>:
    …"); the first paragraph already reads the name from config. Use the new name in routine names and prompts
-   and in `memory/README.md`'s first line. Skill folder names stay `gideon-*`. Offer to change
-   `approval_prefix` to the new name's first letter (★ keep "G" if the owner doesn't mind). Everything else
-   personal stays in config and memory. In `memory/README.md` replace "Gideon" with the new name in the
+   and in `memory/README.md`'s first line. Skill folder names stay `jarvis-*`. Offer to change
+   `approval_prefix` to the new name's first letter (★ keep "J" if the owner doesn't mind). Everything else
+   personal stays in config and memory. In `memory/README.md` replace "Jarvis" with the new name in the
    first paragraph.
 3. **Memory:** if the store is files, fill the files in `memory/`:
    - `responsibilities.md` from M3 (+ chosen optional jobs), each with cadence and level;
    - `rules.md` with the owner's stated preferences (Active) and the chosen decisions that act as rules;
-   - `people.md` with anyone named; `state.json` reset (see `gideon-run` step 0 for keys; set `week_start` to
+   - `people.md` with anyone named; `state.json` reset (see `jarvis-run` step 0 for keys; set `week_start` to
      this week's Monday in the owner's time zone and `runs_this_week` to 0);
    - recurring reminders for the owner go in `open-loops.md` (Owner type "Owner", with a Repeats field), not in
      `responsibilities.md`;
    - `agents.md` (empty registry), `approvals.md` (next ref = 1);
-   - `projects.md` from D31, using `gideon-delegate` section 0b for each (access and environment checks), plus
+   - `projects.md` from D31, using `jarvis-delegate` section 0b for each (access and environment checks), plus
      any agents already in `agents.md` (kind "sub-agent").
    If the store is Notion or another tool: create the same structure there (one database or page per file),
    put every ID in `config.memory.ids`, and keep `state` small (live values only).
@@ -109,7 +109,7 @@ Send numbered steps, one routine per message if there are several, and wait for 
 1. Open **claude.ai/code/routines** → **New routine**.
 2. Name, prompt (paste from `docs/routines/<name>.md`), repository (this one), schedule with time zone, model.
 3. Connectors: tick exactly the ones listed for that routine; untick everything else.
-4. Environment: the "Gideon" environment (see `docs/install.md` Part B2), or Default.
+4. Environment: the "Jarvis" environment (see `docs/install.md` Part B2), or Default.
 5. For an on-demand chat routine: also turn on the API trigger and paste its token into the chat bot's
    handler (the owner pastes it; never ask for a token in chat).
 6. Save; when all are created, say "routines done".
@@ -119,7 +119,7 @@ runs: they read and propose but send nothing. Read the Run Log row each one writ
 anything wrong.
 
 ## 5. Finish
-- If D19 chose a dry run: run `gideon-run` once in **dry-run mode** on the last week of data and show the owner
+- If D19 chose a dry run: run `jarvis-run` once in **dry-run mode** on the last week of data and show the owner
   what it would have done.
 - Ask the owner to say **go live**. On "go live": set `go_live: true`, set `trial_review_date` and
   `model_trial_review_date` (go-live date + the trial length from D20/D29), reset `runs_this_week` to 0 (setup

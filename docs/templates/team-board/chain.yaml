@@ -1,4 +1,4 @@
-# Team chain of command. Gideon's agent builder adds each agent here when it's built.
+# Team chain of command. Jarvis's agent builder adds each agent here when it's built.
 # Example values below show an IT consulting firm; replace them with your own team.
 
 owner: owner                       # the person; always at the top, always the final escalation

@@ -1,5 +1,5 @@
 ---
-name: gideon-playbooks
+name: jarvis-playbooks
 description: Learn from the owner's ad-hoc requests and anticipate them. Record each ad-hoc task as a playbook, propose the matching playbook when a similar email or message arrives, act only after the owner approves, and suggest promoting a playbook to a responsibility after 10 clean approvals in a row.
 ---
 
@@ -19,7 +19,7 @@ remind me on the due date"), not one-off.
 
 ## 2. Anticipate (scheduled runs)
 When a new email or message matches a playbook's trigger, **propose it before doing anything**:
-"🧠 G-n: <who> sent <what>. Last time you had me <action>. Do the same? ✅ / ✏️ / ❌". Batch proposals into the
+"🧠 J-n: <who> sent <what>. Last time you had me <action>. Do the same? ✅ / ✏️ / ❌". Batch proposals into the
 run's message. Never act before the answer.
 
 ## 3. Learn from the answer

@@ -1,5 +1,5 @@
 ---
-name: gideon-meetings
+name: jarvis-meetings
 description: Optional meeting / stand-up coordination. Before a recurring meeting the owner chose, asks the owner whether it's on, at a new time, or cancelled; on the answer, sends the matching reminder to attendees (after approval rules) and a short prep note to the owner. Never messages attendees before the owner confirms.
 ---
 
@@ -10,7 +10,7 @@ Which meetings, the ask time, the channel for attendees and the message template
 
 ## 1. Ask the owner (the run nearest the chosen ask time)
 If a chosen meeting is on today's calendar and it hasn't been asked today, send one message:
-"📅 G-n: <meeting> today at <time>. ✅ as usual / 🕒 <new time> / ❌ cancelled?"
+"📅 J-n: <meeting> today at <time>. ✅ as usual / 🕒 <new time> / ❌ cancelled?"
 Record that it was asked (State `queued_for_briefing` or a promise is not needed; one ask per day).
 
 ## 2. Act on the answer (chat run)

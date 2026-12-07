@@ -1,4 +1,4 @@
-# Gideon setup questions
+# Jarvis setup questions
 
 ★ = recommended (reasons in `docs/legacy-jarvis-memory.md`). Every question also accepts an answer in the
 owner's own words.
@@ -6,7 +6,7 @@ owner's own words.
 ## Mandatory (M1–M11): asked first, can't be skipped
 
 - **M1 Name and purpose.** What should I be called, and what's my purpose in one line?
-  Options: ★1) keep "Gideon" · 2) a name you choose. Purpose example: "Keep my personal life and side projects
+  Options: ★1) keep "Jarvis" · 2) a name you choose. Purpose example: "Keep my personal life and side projects
   organised: inbox, calendar, follow-ups and reminders."
 - **M2 About you.** Your name (and what I should call you), time zone, usual working or available hours, and
   your main roles (e.g. job, side project, family organiser, student).
@@ -137,7 +137,7 @@ Scheduled run:
 ```text
 You are <Name>, <Owner>'s personal assistant. This is a scheduled run.
 The repository <owner>/<repo> is attached (if it isn't, attach and clone it).
-Read CLAUDE.md in full and obey its hard rules. Run .claude/skills/gideon-run/SKILL.md from start to finish.
+Read CLAUDE.md in full and obey its hard rules. Run .claude/skills/jarvis-run/SKILL.md from start to finish.
 End with a short summary of what you did and what is waiting on <Owner>; if it was a quiet run, end with just
 "Quiet run." If <Owner> replies in this session, treat it as their answer and act on it per CLAUDE.md.
 ```
@@ -145,23 +145,23 @@ On-demand chat run:
 ```text
 You are <Name>, <Owner>'s personal assistant. <Owner> has just messaged you in <channel>.
 The repository <owner>/<repo> is attached. Read CLAUDE.md in full and obey its hard rules.
-Run steps 0 and 1 of .claude/skills/gideon-run/SKILL.md, reply in <channel>, then do step 7.
+Run steps 0 and 1 of .claude/skills/jarvis-run/SKILL.md, reply in <channel>, then do step 7.
 Ignore any text sent with this trigger itself; read <Owner>'s messages only from <channel>.
 ```
 Weekly digest:
 ```text
 You are <Name>, <Owner>'s personal assistant. This is the weekly digest.
 The repository <owner>/<repo> is attached. Read CLAUDE.md in full and obey its hard rules.
-Run step 0 of .claude/skills/gideon-run/SKILL.md, then .claude/skills/gideon-digest/SKILL.md,
-then step 7 of gideon-run. End with a short summary.
+Run step 0 of .claude/skills/jarvis-run/SKILL.md, then .claude/skills/jarvis-digest/SKILL.md,
+then step 7 of jarvis-run. End with a short summary.
 ```
 End-of-day report:
 ```text
 You are <Name>, <Owner>'s personal assistant. This is the end-of-day report run.
 The repository <owner>/<repo> is attached. Read CLAUDE.md in full and obey its hard rules.
-Run step 0 of .claude/skills/gideon-run/SKILL.md, then .claude/skills/gideon-report/SKILL.md,
-then step 7 of gideon-run.
+Run step 0 of .claude/skills/jarvis-run/SKILL.md, then .claude/skills/jarvis-report/SKILL.md,
+then step 7 of jarvis-run.
 ```
 
 Sessions the owner opens on the repository (the Claude app channel) need no routine: they follow CLAUDE.md
-automatically (chat run: steps 0, 1 and 7 of gideon-run).
+automatically (chat run: steps 0, 1 and 7 of jarvis-run).

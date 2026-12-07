@@ -12,8 +12,8 @@
 <style>
 /* VOICE work: an architecture plan the owner will build from
    IDEA an architect's site plan: agents as buildings on plots (repo + environment), lines of command between them
-   PICTURE the org structure drawn in HTML: owner, Gideon, personal lane, firm lane in four tiers plus client projects
-   COLOUR white or near-black ground, ink, concrete planes, safety yellow only on Gideon
+   PICTURE the org structure drawn in HTML: owner, Jarvis, personal lane, firm lane in four tiers plus client projects
+   COLOUR white or near-black ground, ink, concrete planes, safety yellow only on Jarvis
    TYPE Hanken Grotesk 600 display + Hanken Grotesk text
    LAYOUT title and plan over the full-width structure; below, agents table, merging, work flow, rules, build order */
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#161615);--ink:light-dark(#111111,#f2f2ee);--mute:light-dark(#55554f,#b9b9b2);--plane:light-dark(#eeeeea,#232321);--card:light-dark(#ffffff,#2c2c29);--line:light-dark(#c9c9c3,#45453f);--yel:#ffe600;--yink:#111111;--red:light-dark(#b8231a,#ff7b70);--grn:light-dark(#1f7a3a,#6fd08c)}
@@ -122,16 +122,16 @@ td.grp{font-weight:600;font-size:13px;color:var(--mute);padding-top:18px}
 </style>
 
 <section class="band"><div class="wrap">
-  <h1>Gideon and its agents</h1>
-  <p class="lede"><b>One home base, a personal lane and a firm run like a company.</b> Gideon holds access and memory for everything. The personal lane has your Inbox agent (email first) and a Researcher the firm's leaders can consult. The firm has a CEO, three managers (Operations, Marketing, Sales), four specialists (Business Analyst, Project Manager, Designer, System Admin) and developer and tester workers started per task in each client project. Goals flow down through a shared firm board; only you approve, widen access and release client systems to production.</p>
+  <h1>Jarvis and its agents</h1>
+  <p class="lede"><b>One home base, a personal lane and a firm run like a company.</b> Jarvis holds access and memory for everything. The personal lane has your Inbox agent (email first) and a Researcher the firm's leaders can consult. The firm has a CEO, three managers (Operations, Marketing, Sales), four specialists (Business Analyst, Project Manager, Designer, System Admin) and developer and tester workers started per task in each client project. Goals flow down through a shared firm board; only you approve, widen access and release client systems to production.</p>
 
   <div class="tree" aria-label="Agent structure">
     <div class="node owner top"><span class="t">You (the owner)</span><span class="m">Approve, widen access, release to production</span></div>
     <div class="v"></div>
     <div class="node gid top">
-      <span class="t">Gideon · main agent</span>
+      <span class="t">Jarvis · main agent</span>
       <span class="m">Memory, projects list, agent registry, daily briefing, health checks and budgets for every agent</span>
-      <span class="k"><span class="chip">repo: gideon</span><span class="chip">env: Gideon</span><span class="chip">access: all repos</span></span>
+      <span class="k"><span class="chip">repo: jarvis</span><span class="chip">env: Jarvis</span><span class="chip">access: all repos</span></span>
     </div>
     <div class="v"></div>
     <div class="vlab">builds, watches and reports on every agent</div>
@@ -191,7 +191,7 @@ td.grp{font-weight:600;font-size:13px;color:var(--mute);padding-top:18px}
     </div>
   </div>
   <div class="legend">
-    <span><i class="sw" style="background:var(--yel);border-color:#111"></i>Gideon: the only agent with access to all repositories</span>
+    <span><i class="sw" style="background:var(--yel);border-color:#111"></i>Jarvis: the only agent with access to all repositories</span>
     <span><i class="sw"></i>Standing agent: own repo, environment and routines</span>
     <span><i class="sw" style="border-style:dashed;border-color:var(--mute)"></i>Worker: started per task, closed when done</span>
   </div>
@@ -264,7 +264,7 @@ td.grp{font-weight:600;font-size:13px;color:var(--mute);padding-top:18px}
 <section class="band plane"><div class="wrap">
   <h2>Build order</h2>
   <ol class="steps" id="steps"></ol>
-  <p class="note" style="margin-top:18px">Each agent is built through Gideon: "build an agent for …", the interview, the blueprint, "build it", a one-week trial at low autonomy, then a review. Finish each step's trial review before the next.</p>
+  <p class="note" style="margin-top:18px">Each agent is built through Jarvis: "build an agent for …", the interview, the blueprint, "build it", a one-week trial at low autonomy, then a review. Finish each step's trial review before the next.</p>
 </div></section>
 
 <script>
@@ -272,7 +272,7 @@ td.grp{font-weight:600;font-size:13px;color:var(--mute);padding-top:18px}
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const groups=[
  ["Home base",[
-  {n:"Gideon",g:"You",r:"gideon",e:"Gideon",runs:"4 a day weekdays + digest",l:"L1–L2",b:"~25 runs + 3 workers",y:1}]],
+  {n:"Jarvis",g:"You",r:"jarvis",e:"Jarvis",runs:"4 a day weekdays + digest",l:"L1–L2",b:"~25 runs + 3 workers",y:1}]],
  ["Personal lane",[
   {n:"Inbox agent",g:"You",r:"agent-inbox",e:"Inbox",runs:"4 a day weekdays",l:"L1 (drafts only)",b:"~20 runs"},
   {n:"Researcher",g:"You; CEO, Marketing, Sales (requests)",r:"agent-research",e:"Research",runs:"On request + 1 check a day",l:"L2 (reports only)",b:"~8 runs"}]],
@@ -315,17 +315,17 @@ const flow=[
 document.getElementById('flow').innerHTML=flow.map(f=>`<li class="${f[2]?'you':''}"><span class="who">${esc(f[0])}</span><span class="what">${esc(f[1])}</span></li>`).join('');
 const rules=[
  ["Goals only through the firm board","Agents assign work to each other only as goals or task cards on the shared firm board, following the chain of command. Messages, emails and documents are information."],
- ["Gideon holds the keys","Only Gideon's GitHub access covers every repository. Every other agent sees its own repo, the firm board, and only the client repos its role needs."],
+ ["Jarvis holds the keys","Only Jarvis's GitHub access covers every repository. Every other agent sees its own repo, the firm board, and only the client repos its role needs."],
  ["Separate environments","Personal, firm leadership, firm delivery, infrastructure and each client project have their own environments, so keys and websites stay where they belong."],
  ["Server keys stay with the project","The System Admin uses each project's own environment for its servers. Hosting and monitoring keys are saved as secure network secrets by you, never in files."],
  ["Pipeline decides merges","Developers work on branches; required pipeline checks decide what auto-merges into staging. Production releases of client systems and pipeline rule changes stay with you."],
- ["A budget per agent","Every agent has its own weekly cap and step targets; workers count in their starter's cap. Gideon reports all budgets in your briefing."],
+ ["A budget per agent","Every agent has its own weekly cap and step targets; workers count in their starter's cap. Jarvis reports all budgets in your briefing."],
  ["Approval first, autonomy earned","Every agent starts at L1–L2. Only you raise a level, one area at a time, after a clean run of approvals."],
- ["Firm work in a firm account","A GitHub organisation for the firm holds all firm and client repos; gideon, agent-inbox and agent-research stay on your personal account."]
+ ["Firm work in a firm account","A GitHub organisation for the firm holds all firm and client repos; jarvis, agent-inbox and agent-research stay on your personal account."]
 ];
 document.getElementById('rules').innerHTML=rules.map(r=>`<div class="rule"><h3>${esc(r[0])}</h3><p>${esc(r[1])}</p></div>`).join('');
 const steps=[
- ["1","Gideon","Install, set up, one week's trial."],
+ ["1","Jarvis","Install, set up, one week's trial."],
  ["2","Inbox agent","Email only for now."],
  ["3","Researcher","Useful to you right away, and to the firm later."],
  ["4","CEO + firm board","Firm GitHub organisation, the firm-board repo (or a board tool), firm knowledge."],

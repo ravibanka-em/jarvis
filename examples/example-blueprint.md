@@ -3,7 +3,7 @@
 This is what `docs/my-blueprint.md` looks like after setup, for a fictional user. Yours will reflect your own
 answers.
 
-**Assistant:** Nova (renamed from Gideon) · *Keep my freelance work and home life organised: inbox, calendar,
+**Assistant:** Nova (renamed from Jarvis) · *Keep my freelance work and home life organised: inbox, calendar,
 follow-ups and bills.*
 
 **Owner:** Alex Rivera ("Alex") · Europe/Lisbon · Mon–Fri 09:00–18:00 · freelance UX designer, parent of two,

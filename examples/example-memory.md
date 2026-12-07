@@ -35,7 +35,7 @@ Clean approvals in a row: 7 · Times used: 9 · Status: Learning
 
 ## `memory/run-log.md` (excerpt)
 ```text
-2027-03-14 08:30 | run | 18 | done | briefing sent; 2 drafts (G-41, G-42); 1 follow-up proposed (G-43) | - | G-41..43
+2027-03-14 08:30 | run | 18 | done | briefing sent; 2 drafts (J-41, J-42); 1 follow-up proposed (J-43) | - | J-41..43
 2027-03-14 13:00 | run | 7 | quiet | nothing new | - | -
-2027-03-14 14:12 | chat | 9 | done | G-41 ✅ sent; G-43 ✏️ sent | 1 message | G-41, G-43
+2027-03-14 14:12 | chat | 9 | done | J-41 ✅ sent; J-43 ✏️ sent | 1 message | J-41, J-43
 ```

@@ -1,5 +1,5 @@
 ---
-name: gideon-digest
+name: jarvis-digest
 description: Weekly digest. Learns from the week (compares drafts with what the owner actually sent, proposes rules), suggests autonomy changes and playbook promotions, reviews token use against the plan, checks sub-agents and trial reviews, and rebuilds the compact rules file. Sends one digest to the owner with refs to approve.
 ---
 
@@ -27,11 +27,11 @@ description: Weekly digest. Learns from the week (compares drafts with what the 
    for the owner's review) against `delegation.max_workers_per_week`.
    **Teams:** for each team board, items open or unanswered more than 3 working days, unresolved
    `decision-needed` items, escalations that reached the owner, and agents that stopped reading the board
-   (`gideon-agent-builder` section 6).
+   (`jarvis-agent-builder` section 6).
    **Sub-agents:** each agent's week (runs, failures, budget), trial reviews that are due, suggested changes.
-   At most **one** suggestion per week for a new agent, only with evidence (see `gideon-agent-builder` step 0).
+   At most **one** suggestion per week for a new agent, only with evidence (see `jarvis-agent-builder` step 0).
 9. **Rebuild `memory/rules.md`:** one short line per Active rule under its heading, each with its ID; remove
    retired rules; move any long wording to `rules-detail.md`.
 10. **Send one digest** to the owner: the week in numbers, each proposed rule / level change / promotion /
-   suggestion with a `G-n` ref to approve or reject, the token review, and sub-agent notes.
-11. Rules become Active and levels change only after the owner approves (handled in `gideon-run` step 1).
+   suggestion with a `J-n` ref to approve or reject, the token review, and sub-agent notes.
+11. Rules become Active and levels change only after the owner approves (handled in `jarvis-run` step 1).

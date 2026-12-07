@@ -1,5 +1,5 @@
 ---
-name: gideon-report
+name: jarvis-report
 description: Optional end-of-day report. Drafts the owner's daily update from the day's activity in their chosen format, sends it to the owner for approval, and posts or sends it to the chosen destination only after approval. Skips days off and public holidays. Used by the end-of-day report routine and by chat runs (posting after approval).
 ---
 
@@ -24,7 +24,7 @@ email to someone), format, sections, and send time.
   ```
 
 ## 2. Approval
-Add a `G-n` approval with the full text and send it to the owner: "📝 G-n: today's report, ✅ to send, or ✏️
+Add a `J-n` approval with the full text and send it to the owner: "📝 J-n: today's report, ✅ to send, or ✏️
 with changes", followed by the draft.
 
 ## 3. Send (chat run, on the owner's answer)

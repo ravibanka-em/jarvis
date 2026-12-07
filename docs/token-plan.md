@@ -1,6 +1,6 @@
-# Gideon's token plan
+# Jarvis's token plan
 
-Every time Gideon runs, it uses part of your Claude plan's usage. You decide how much in setup (required
+Every time Jarvis runs, it uses part of your Claude plan's usage. You decide how much in setup (required
 question M10, plus choices D22–D30), and nothing scheduled runs until you have.
 
 ## Why runs cost what they cost
@@ -27,13 +27,13 @@ instructions, the tool list, and every email, message or file read. So:
 | Model per routine (D29) | Capable for drafting, lighter for routine runs (trial) | Lighter models weigh less on your plan |
 | Measuring (D30) | Weekly report | Runs and steps vs your plan |
 
-## What it learned from Jarvis
-Measured on Jarvis's own runs: going from hourly runs around the clock with a large state file to 4 runs on
+## What it learned from the original Jarvis
+Measured on the original Jarvis's own runs: going from hourly runs around the clock with a large state file to 4 runs on
 working days with a tiny state file cut scheduled-run usage by about 80–90% (from roughly 440–700M to ~80M
 tokens a week). The other controls above were added after that. See `legacy-jarvis-memory.md`, "Lessons on
 token use".
 
 ## Honest limit
-Gideon can't see its exact token count from inside a run. It controls usage through what it can see and
+Jarvis can't see its exact token count from inside a run. It controls usage through what it can see and
 enforce: the number of runs, steps per run and how much it reads. Your Claude account's usage page shows the
 real totals; the weekly digest reminds you to check it.

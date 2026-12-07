@@ -1,4 +1,4 @@
-> Background for Gideon's recommended (★) answers. Gideon is based on Jarvis, a personal assistant first built for one person's work. The question IDs in sections 1–2 follow the agent-builder numbering; Gideon's own setup numbering is in `.claude/skills/gideon-setup/questions.md`.
+> Background for this starter's recommended (★) answers. This starter is the generic, open version of the **original Jarvis**, a work assistant first built for one person's job; "Jarvis" below means that original. The question IDs in sections 1–2 follow the agent-builder numbering; Jarvis's own setup numbering is in `.claude/skills/jarvis-setup/questions.md`.
 
 # Legacy Jarvis memory: defaults and lessons for new agents
 
