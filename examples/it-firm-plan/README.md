@@ -12,12 +12,14 @@ You (the owner)
 └── Jarvis · main agent (repo: jarvis · env: Jarvis · access to all repos)
     ├── Personal lane
     │   ├── Inbox agent        (agent-inbox · env Inbox)        email now, WhatsApp later
-    │   └── Researcher         (agent-research · env Research)  consulted by CEO, Marketing, Sales
+    │   ├── Researcher         (agent-research · env Research)  consulted by CEO, Marketing, Sales, Finance
+    │   └── Teacher            (agent-teacher · env Teach)      software, mobile, IT and technology lessons
     └── Firm lane (firm GitHub organisation, shared team board: firm-board)
         └── CEO agent                     (firm-ceo · env Firm-Leadership)
             ├── Operations Manager        (firm-ops · env Firm-Leadership)
             ├── Marketing Manager         (firm-marketing · env Firm-Leadership)
-            └── Sales Manager             (firm-sales · env Firm-Leadership)
+            ├── Sales Manager             (firm-sales · env Firm-Leadership)
+            └── Finance Manager           (firm-finance · env Firm-Finance)   accounts, billing, bookkeeping
                   ↓ goals from any of the three managers
                 ├── Business Analyst      (firm-ba · env Firm-Delivery)    starts developer and tester workers
                 ├── Project Manager       (firm-pm · env Firm-Delivery)    starts workers, turns on auto-merge
@@ -30,7 +32,11 @@ You (the owner)
 ## Chain of command (two-way)
 
 - The owner approves anything on each agent's always-approve list.
-- CEO → Operations, Marketing, Sales: goals through the team board, within limits the owner sets.
+- **Jarvis** is on the board as role `jarvis`: it can ask any agent questions or for status and relay the
+  owner's own instructions; every agent keeps a one-page `memory/status.md` Jarvis reads for instant updates.
+- **Every agent is built from the Jarvis starter**, with the same setup, learning, rules and token controls;
+  workers improve through their role playbooks.
+- CEO → Operations, Marketing, Sales, Finance: goals through the team board, within limits the owner sets.
 - Operations, Marketing, Sales → Business Analyst, Project Manager, Designer, System Admin: goals through the
   board. Clashing goals → the specialist raises a `decision-needed` item; the CEO agent (or the owner) decides.
 - Business Analyst, Project Manager → developer and tester workers: task cards inside each client project.
@@ -64,8 +70,8 @@ a firm GitHub organisation.
 
 ## Build order
 
-1. Jarvis → 2. Inbox agent (email) → 3. Researcher → 4. CEO + team board → 5. Operations, Marketing, Sales (one
-at a time) → 6. Business Analyst, Project Manager, Designer, System Admin → 7. first client project through the
+1. Jarvis → 2. Inbox agent (email) → 3. Researcher, Teacher → 4. CEO + team board → 5. Operations, Marketing,
+Sales, Finance (one at a time) → 6. Business Analyst, Project Manager, Designer, System Admin → 7. first client project through the
 full flow. Each agent: interview, blueprint, "build it", one-week trial, review, then the next.
 
 Step-by-step build guides for every agent in this plan: [docs/agents/](../../docs/agents/README.md).

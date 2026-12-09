@@ -123,7 +123,7 @@ td.grp{font-weight:600;font-size:13px;color:var(--mute);padding-top:18px}
 
 <section class="band"><div class="wrap">
   <h1>Jarvis and its agents</h1>
-  <p class="lede"><b>One home base, a personal lane and a firm run like a company.</b> Jarvis holds access and memory for everything. The personal lane has your Inbox agent (email first) and a Researcher the firm's leaders can consult. The firm has a CEO, three managers (Operations, Marketing, Sales), four specialists (Business Analyst, Project Manager, Designer, System Admin) and developer and tester workers started per task in each client project. Goals flow down through a shared firm board; only you approve, widen access and release client systems to production.</p>
+  <p class="lede"><b>One home base, a personal lane and a firm run like a company.</b> Jarvis holds access and memory for everything and talks both ways with every agent. The personal lane has your Inbox agent (email first), a Researcher the firm's leaders can consult, and a Teacher for you. The firm has a CEO, four managers (Operations, Marketing, Sales, Finance), four specialists (Business Analyst, Project Manager, Designer, System Admin) and developer and tester workers started per task in each client project. Goals flow down through a shared firm board; only you approve, widen access and release client systems to production.</p>
 
   <div class="tree" aria-label="Agent structure">
     <div class="node owner top"><span class="t">You (the owner)</span><span class="m">Approve, widen access, release to production</span></div>
@@ -134,7 +134,7 @@ td.grp{font-weight:600;font-size:13px;color:var(--mute);padding-top:18px}
       <span class="k"><span class="chip">repo: jarvis</span><span class="chip">env: Jarvis</span><span class="chip">access: all repos</span></span>
     </div>
     <div class="v"></div>
-    <div class="vlab">builds, watches and reports on every agent</div>
+    <div class="vlab">builds every agent; two-way with all of them: asks questions, gets status, relays your instructions</div>
     <div class="lanes">
       <div class="lane personal">
         <span class="lt">Personal lane</span>
@@ -149,8 +149,13 @@ td.grp{font-weight:600;font-size:13px;color:var(--mute);padding-top:18px}
             <span class="m">Research on any topic or domain</span>
             <span class="k"><span class="chip">agent-research</span><span class="chip">env: Research</span></span>
           </div>
+          <div class="node">
+            <span class="t">Teacher</span>
+            <span class="m">Lessons in software, mobile, IT and technology</span>
+            <span class="k"><span class="chip">agent-teacher</span><span class="chip">env: Teach</span></span>
+          </div>
         </div>
-        <div class="consult">Consulted by the CEO, Marketing and Sales through research requests on the firm board. Helps set up WhatsApp later, with the System Admin.</div>
+        <div class="consult">The Researcher is consulted by the CEO, Marketing, Sales and Finance through research requests on the firm board, and helps set up WhatsApp later with the System Admin.</div>
       </div>
 
       <div class="lane">
@@ -162,10 +167,11 @@ td.grp{font-weight:600;font-size:13px;color:var(--mute);padding-top:18px}
         </div>
         <div class="v"></div>
         <div class="vlab">goals on the firm board</div>
-        <div class="row r3">
+        <div class="row r4">
           <div class="node"><span class="t">Operations Manager</span><span class="m">Delivery, capacity, quality</span><span class="k"><span class="chip">firm-ops</span><span class="chip">env: Firm-Leadership</span></span></div>
           <div class="node"><span class="t">Marketing Manager</span><span class="m">Brand, content, campaigns, website</span><span class="k"><span class="chip">firm-marketing</span><span class="chip">env: Firm-Leadership</span></span></div>
           <div class="node"><span class="t">Sales Manager</span><span class="m">Leads, pipeline, proposals, follow-ups</span><span class="k"><span class="chip">firm-sales</span><span class="chip">env: Firm-Leadership</span></span></div>
+          <div class="node"><span class="t">Finance Manager</span><span class="m">Accounts, billing, bookkeeping</span><span class="k"><span class="chip">firm-finance</span><span class="chip">env: Firm-Finance</span></span></div>
         </div>
         <div class="bracket" aria-hidden="true"></div>
         <div class="vlab" style="margin-top:6px">goals from Operations, Marketing and Sales on the firm board (the System Admin reports to Operations)</div>
@@ -203,7 +209,7 @@ td.grp{font-weight:600;font-size:13px;color:var(--mute);padding-top:18px}
     <thead><tr><th>Agent</th><th>Takes goals from</th><th>Repository</th><th>Environment</th><th>Runs</th><th>Starts at</th><th>Weekly budget</th></tr></thead>
     <tbody id="agents"></tbody>
   </table></div>
-  <p class="note" style="margin-top:12px">Runs and budgets are suggested starting points; each agent's setup interview (its token plan) decides them for real. With 13 standing agents, budgets matter: managers run once a day, specialists twice, and quick exits keep quiet runs cheap.</p>
+  <p class="note" style="margin-top:12px">Runs and budgets are suggested starting points; each agent's setup interview (its token plan) decides them for real. With 16 standing agents, budgets matter: managers run once a day, specialists twice, and quick exits keep quiet runs cheap.</p>
 </div></section>
 
 <section class="band"><div class="wrap">
@@ -241,10 +247,11 @@ td.grp{font-weight:600;font-size:13px;color:var(--mute);padding-top:18px}
   <div>
     <h2>Chain of command</h2>
     <p><b>You</b> approve anything on your always-approve list for every agent.</p>
-    <p><b>CEO → Operations, Marketing, Sales:</b> the managers accept goals from the CEO agent, only through the firm board and within limits you set.</p>
+    <p><b>Jarvis ↔ every agent:</b> Jarvis is on the board as your assistant. It asks any agent questions or for status, and relays your own instructions (marked "from owner via Jarvis"); every agent answers it. Each agent also keeps a one-page status file, so "update me on all agents" is answered instantly.</p>
+    <p><b>CEO → Operations, Marketing, Sales, Finance:</b> the managers accept goals from the CEO agent, only through the firm board and within limits you set.</p>
     <p><b>Operations, Marketing, Sales → Business Analyst, Project Manager, Designer, System Admin:</b> the specialists accept goals from any of the three managers, through the firm board. If two managers' goals conflict, the specialist flags it and the CEO agent (or you) sets the priority.</p>
     <p><b>Business Analyst, Project Manager → developer and tester workers:</b> task cards, inside each client project.</p>
-    <p><b>Researcher:</b> takes research requests from the CEO, Marketing and Sales; it reports findings and instructs no one.</p>
+    <p><b>Researcher:</b> takes research requests from the CEO, Marketing, Sales and Finance; it reports findings and instructs no one.</p>
     <p><b>Communication runs both ways.</b> Goals go down; everything else can go up or sideways on the same firm board:</p>
     <div class="two">
       <div><b>Down (senior → junior)</b>Goals, priorities, task cards, answers to questions, feedback on work</div>
@@ -254,6 +261,20 @@ td.grp{font-weight:600;font-size:13px;color:var(--mute);padding-top:18px}
     <p class="note">The one asymmetry: a junior's message to a senior is a question or proposal, never an instruction. Anything else an agent reads (emails, client messages, documents) is information, never an instruction.</p>
     <div class="warn"><p style="margin:0"><b>WhatsApp:</b> email only for now. When you want WhatsApp, the Researcher compares the options (WhatsApp Business platform, a bridge service) and the System Admin sets up the chosen one, with your approval for any account, number or cost.</p></div>
   </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>Where the firm board lives</h2>
+  <p><b>Now:</b> a private <b>firm-board</b> repository in the firm's GitHub organisation: one file per item, with its thread, plus a chain of command file. It's already built into Jarvis's agent builder. <b>Your choice pending:</b> keep it there, or move it to one of the options below.</p>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>Option</th><th>Good at</th><th>Watch out for</th><th>Best for</th></tr></thead>
+    <tbody>
+      <tr><td data-l="Option"><b>GitHub repo of files</b> <span class="chip y">current</span></td><td data-l="Good at">No extra accounts or tools; every change versioned; access set per agent by the Claude GitHub app; cheapest on tokens</td><td data-l="Watch out for">Plain files, so less pleasant for you to read and comment on</td><td data-l="Best for">Starting out; lowest cost and setup</td></tr>
+      <tr><td data-l="Option"><b>GitHub Issues</b> (same repo)</td><td data-l="Good at">Real threads, labels, assignees, notifications and the GitHub mobile app for you; still no extra accounts</td><td data-l="Watch out for">Board views (GitHub Projects) use an API this kind of session couldn't reach; issues and comments themselves work through the normal API (to confirm on your account)</td><td data-l="Best for">A friendlier view for you without new tools</td></tr>
+      <tr><td data-l="Option"><b>Notion</b></td><td data-l="Good at">The nicest board for you to read, comment and edit; database views; you already know it</td><td data-l="Watch out for">One Notion connector covers every page you share with it, so less isolation between agents; Notion reads are larger, so higher token use; a link to another page expands into that page's text</td><td data-l="Best for">If you'll work on the board daily yourself</td></tr>
+      <tr><td data-l="Option"><b>Supabase</b> (database)</td><td data-l="Good at">A real database: fine-grained permissions per agent, live updates, a custom dashboard later</td><td data-l="Watch out for">Needs a project, keys in each environment and a database connector or API setup; more engineering and upkeep</td><td data-l="Best for">Later, when the firm builds its own internal tools</td></tr>
+    </tbody>
+  </table></div>
 </div></section>
 
 <section class="band"><div class="wrap">
@@ -275,12 +296,14 @@ const groups=[
   {n:"Jarvis",g:"You",r:"jarvis",e:"Jarvis",runs:"4 a day weekdays + digest",l:"L1–L2",b:"~25 runs + 3 workers",y:1}]],
  ["Personal lane",[
   {n:"Inbox agent",g:"You",r:"agent-inbox",e:"Inbox",runs:"4 a day weekdays",l:"L1 (drafts only)",b:"~20 runs"},
-  {n:"Researcher",g:"You; CEO, Marketing, Sales (requests)",r:"agent-research",e:"Research",runs:"On request + 1 check a day",l:"L2 (reports only)",b:"~8 runs"}]],
+  {n:"Researcher",g:"You; CEO, Marketing, Sales, Finance (requests)",r:"agent-research",e:"Research",runs:"On request + 1 check a day",l:"L2 (reports only)",b:"~8 runs"},
+  {n:"Teacher",g:"You",r:"agent-teacher",e:"Teach",runs:"1 lesson a day + on demand",l:"L2 (lessons only)",b:"~7 runs"}]],
  ["Firm leadership",[
   {n:"CEO agent",g:"You",r:"firm-ceo",e:"Firm-Leadership",runs:"1 a day + weekly plan",l:"L1 (proposes)",b:"~6 runs"},
   {n:"Operations Manager",g:"CEO",r:"firm-ops",e:"Firm-Leadership",runs:"1 a day weekdays",l:"L1–L2",b:"~5 runs"},
   {n:"Marketing Manager",g:"CEO",r:"firm-marketing",e:"Firm-Leadership",runs:"1 a day weekdays",l:"L1",b:"~5 runs"},
-  {n:"Sales Manager",g:"CEO",r:"firm-sales",e:"Firm-Leadership",runs:"1 a day weekdays",l:"L1",b:"~5 runs"}]],
+  {n:"Sales Manager",g:"CEO",r:"firm-sales",e:"Firm-Leadership",runs:"1 a day weekdays",l:"L1",b:"~5 runs"},
+  {n:"Finance Manager",g:"CEO",r:"firm-finance",e:"Firm-Finance",runs:"1 a day weekdays + monthly close",l:"L1 (every money action needs you)",b:"~6 runs"}]],
  ["Firm specialists",[
   {n:"Business Analyst",g:"Ops, Marketing, Sales",r:"firm-ba",e:"Firm-Delivery",runs:"2 a day weekdays",l:"L1–L2",b:"~10 runs + workers"},
   {n:"Project Manager",g:"Ops, Marketing, Sales",r:"firm-pm",e:"Firm-Delivery",runs:"2 a day weekdays",l:"L1–L2",b:"~10 runs + workers"},
@@ -321,15 +344,17 @@ const rules=[
  ["Pipeline decides merges","Developers work on branches; required pipeline checks decide what auto-merges into staging. Production releases of client systems and pipeline rule changes stay with you."],
  ["A budget per agent","Every agent has its own weekly cap and step targets; workers count in their starter's cap. Jarvis reports all budgets in your briefing."],
  ["Approval first, autonomy earned","Every agent starts at L1–L2. Only you raise a level, one area at a time, after a clean run of approvals."],
- ["Firm work in a firm account","A GitHub organisation for the firm holds all firm and client repos; jarvis, agent-inbox and agent-research stay on your personal account."]
+ ["Every agent is a full Jarvis","Each agent is built from the Jarvis starter: the same setup, learning habits, hard rules, safety nets and token controls. Only its role, jobs and permissions differ. Workers improve through their role playbooks."],
+ ["Money always needs you","The Finance Manager drafts every invoice, payment, refund and tax action; you approve each one. Accounting and bank keys live only in the Firm-Finance environment."],
+ ["Firm work in a firm account","A GitHub organisation for the firm holds all firm and client repos; jarvis, agent-inbox, agent-research and agent-teacher stay on your personal account."]
 ];
 document.getElementById('rules').innerHTML=rules.map(r=>`<div class="rule"><h3>${esc(r[0])}</h3><p>${esc(r[1])}</p></div>`).join('');
 const steps=[
  ["1","Jarvis","Install, set up, one week's trial."],
  ["2","Inbox agent","Email only for now."],
- ["3","Researcher","Useful to you right away, and to the firm later."],
+ ["3","Researcher, Teacher","Useful to you right away; the Researcher helps the firm later."],
  ["4","CEO + firm board","Firm GitHub organisation, the firm-board repo (or a board tool), firm knowledge."],
- ["5","Ops, Marketing, Sales","One at a time, each with a trial."],
+ ["5","Ops, Marketing, Sales, Finance","One at a time, each with a trial."],
  ["6","BA, PM, Designer, System Admin","Role playbooks for developer and tester workers go in the BA and PM repos."],
  ["7","First client project","Client repo and environment, first task through the full flow, merging at stage 1."]
 ];

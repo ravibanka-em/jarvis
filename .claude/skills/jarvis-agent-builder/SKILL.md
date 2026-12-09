@@ -202,15 +202,39 @@ it".**
 
 Set Status Building. Tell the owner about each milestone in one short message.
 
-### 3a. Repo
-Create it: `gh repo create <owner>/<name> --private`. If that's refused, ask the owner to create an empty
-private repo with that name, then attach/clone it. Scaffold it from the templates at the end of this file:
-- `CLAUDE.md`: the agent's operating manual (template T1), filled from the blueprint.
-- `config/<name>.yaml`: every identifier (template T2).
-- `.claude/skills/<name>-run/SKILL.md`: the main scheduled run (template T3).
-- One more skill per job that needs a detailed procedure (e.g. `<name>-daily-report`).
-- `README.md`: two paragraphs on what it is and where things live.
+### 3a. Repo: ★ built from the Jarvis starter (same abilities as Jarvis)
+Ask the owner to create the empty private repository under the right GitHub owner (or create it with
+`gh repo create <owner>/<name> --private` if allowed), then attach and clone it.
+
+**★ Default: every agent is a full copy of this starter, specialised by its setup.** Copy into the new
+repository everything from this (Jarvis) repository **except the owner's personal data**:
+- `CLAUDE.md`, `config/assistant.yaml` (reset to its starter defaults), `memory/` (the empty templates from the
+  starter, not Jarvis's own memory), `docs/` (without `my-blueprint.md` and `routines/` contents), and the skills:
+  `jarvis-setup`, `jarvis-run`, `jarvis-digest`, `jarvis-playbooks`, `jarvis-self-update`, plus `jarvis-report`
+  and `jarvis-meetings` if its jobs need them.
+- `jarvis-delegate` only if the agent works in other repositories (e.g. the Business Analyst and Project Manager
+  start workers in client projects; the System Admin sets up project servers).
+- `jarvis-agent-builder` only if the owner explicitly allows this agent to build agents of its own (★ no).
+- Set `starter_repo` in its config to the starter, so it can take starter updates like Jarvis.
+Then **fill its setup from this interview instead of asking the owner again**: write `config/assistant.yaml`
+(name, purpose, owner, jobs, instruction-givers, memory, connections, channel, routines, always-approve list,
+token plan, decisions), `memory/responsibilities.md`, `memory/rules.md`, and the team settings from D31. Set
+`setup_complete: true` and `go_live: false`, exactly as Jarvis's own setup does. The agent then has the same
+setup, learning loop (rules from edits, playbooks, weekly digest, autonomy ladder), hard rules, safety nets,
+overlapping-runs handling and token controls as Jarvis: only its role, jobs and permissions differ.
+
+**Fallback:** if the owner wants a much smaller agent, scaffold it from templates T1–T5 at the end of this file
+instead.
+
 Commit and push to `main`.
+
+### 3a-2. Workers (developer, tester and other per-task roles)
+Workers are short-lived sessions, so they can't keep memory or learn by themselves. Give them parity through
+their **role playbook** (`roles/<role>.md` in the starting agent's repository), which must contain: the same hard
+rules as every agent (instructions only from the starting agent's task card; drafts/pull requests, never direct
+pushes to protected branches; no secrets in files; small reads; step limit), the task-card format, the report
+format, and a **"Lessons" section**. Each worker ends its report with any lesson learned; the starting agent
+adds approved lessons to the playbook in its weekly digest, so the role improves over time.
 
 ### 3b. Memory (★ files in the agent's repo; or Notion / another store)
 **Files (default):** create `memory/` in the agent's repo with the same files Jarvis uses (state.json,
@@ -294,6 +318,8 @@ things live) and update it whenever the agent changes.
 ## 5. Managing sub-agents (Jarvis's job after the build)
 - **Projects list:** every built agent is in `memory/projects.md` (kind "sub-agent"), added at registration
   (step 3f), so Jarvis can read its Run Log and, with approval, work in it (`jarvis-delegate`).
+- **Status:** every agent keeps `memory/status.md` (a one-page summary of what it's doing, waiting on and
+  worried about), rewritten each run. Jarvis reads these for on-demand updates (`jarvis-run` step 1).
 - **Registry:** keep each agent's entry in `memory/agents.md` current: status, repo, memory, routines, model per
   routine, token budget, trial and review dates, last health check.
 - **Health check** (first run of each day, if setup D18 chose monitoring): read each Live/Trial agent's latest

@@ -59,7 +59,7 @@ organisation (step 2), so this agent's routines can read and write it. Do this o
 | M8 Schedule | 1 run a day on working days |
 | M9 Always ask | ★ list, plus: anything sent to a client or published |
 | M10 Token plan | ~5 runs/week |
-| D31 Team | Yes, board `firm-board`; role `marketing-manager`, reports to ceo, accepts goals from ceo, may message ops-manager, sales-manager, business-analyst, project-manager, designer, system-admin, researcher |
+| D31 Team | Yes, board `firm-board`; role `marketing-manager`, reports to ceo, accepts goals from ceo, may message ops-manager, sales-manager, finance-manager, business-analyst, project-manager, designer, system-admin, researcher |
 
 4. Read the blueprint, ask for changes, then say **"build it"**. Jarvis fills the repository, sets up the
    agent's memory, adds it to its agent registry and projects list (and adds it to the firm board's `chain.yaml`), and gives you the routine steps.

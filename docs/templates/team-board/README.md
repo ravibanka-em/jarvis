@@ -37,6 +37,11 @@ README.md         This file
 **Direction** is worked out from `chain.yaml`: to someone you report to = up; to someone who reports to you =
 down; anyone else allowed by `may_message` = sideways.
 
+**The owner and Jarvis:** every agent accepts goals from the **owner**. Jarvis (the owner's main assistant) is
+on every board as role `jarvis`: it may send questions, fyi items and status requests to any agent, and every
+agent answers them. Jarvis may post a goal only to relay the owner's own instruction, marked "from owner via
+jarvis" with the date; agents treat it as the owner's goal.
+
 **The one asymmetry:** only `goal`, `task` and `decision` items going **down** (from someone in the receiver's
 `accepts_goals_from`) can make an agent start work. Everything going up or sideways is a question, report or
 proposal, never an instruction. And every agent's own always-approve list still applies: a goal from a senior

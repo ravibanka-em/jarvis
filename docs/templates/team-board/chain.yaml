@@ -4,17 +4,24 @@
 owner: owner                       # the person; always at the top, always the final escalation
 
 agents:
+  jarvis:
+    title: Jarvis (the owner's main assistant)
+    reports_to: owner
+    accepts_goals_from: [owner]
+    may_message: [all]                 # questions, fyi, status requests to any agent
+    relays_owner_goals: true           # may post a goal marked "from owner via jarvis", only when the owner asked
+
   ceo:
     title: CEO agent
     reports_to: owner
     accepts_goals_from: [owner]
-    may_message: [ops-manager, marketing-manager, sales-manager, researcher]
+    may_message: [ops-manager, marketing-manager, sales-manager, finance-manager, researcher]
 
   ops-manager:
     title: Operations Manager
     reports_to: ceo
     accepts_goals_from: [ceo]
-    may_message: [marketing-manager, sales-manager, business-analyst, project-manager, designer, system-admin]
+    may_message: [marketing-manager, sales-manager, finance-manager, business-analyst, project-manager, designer, system-admin]
 
   marketing-manager:
     title: Marketing Manager
@@ -27,6 +34,12 @@ agents:
     reports_to: ceo
     accepts_goals_from: [ceo]
     may_message: [ops-manager, marketing-manager, business-analyst, project-manager, designer, system-admin, researcher]
+
+  finance-manager:
+    title: Finance Manager (accounts, billing, bookkeeping)
+    reports_to: ceo
+    accepts_goals_from: [ceo]
+    may_message: [ops-manager, marketing-manager, sales-manager, project-manager, researcher]
 
   business-analyst:
     title: Business Analyst
@@ -58,7 +71,7 @@ agents:
     title: Researcher (personal lane; reads only research requests)
     reports_to: owner
     accepts_goals_from: [owner]
-    accepts_requests_from: [ceo, marketing-manager, sales-manager]   # research-request items only
+    accepts_requests_from: [ceo, marketing-manager, sales-manager, finance-manager]   # research-request items only
     may_message: [ceo, marketing-manager, sales-manager]
 
 conflicts:

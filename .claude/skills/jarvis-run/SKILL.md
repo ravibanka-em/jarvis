@@ -83,12 +83,23 @@ is new, close after 5a. **If nothing is new or due:** append a Run Log row ("Qui
      Record repeatable ones as playbooks (`jarvis-playbooks`).
    - **"Routines done", "go live", "set yourself up", answers to setup questions** → `jarvis-setup` (sections
      3–5). **"Build an agent…", "pause/resume/retire <agent>", answers to agent-build questions** →
-     `jarvis-agent-builder`. **Work in another repository** ("fix … in project-a", "check agent-x's log") or
+     `jarvis-agent-builder`. **"Update me on …" / "status of all agents" / "what is <agent> doing"** → step 1b.
+     **Work in another repository** ("fix … in project-a", "check agent-x's log") or
      **"add project …"** → `jarvis-delegate`. **"Change my settings"** → `jarvis-setup` "Changing settings later". **"Merge it" / "update
      yourself"** → `jarvis-self-update`. **"Pause" / "stop"** → set `paused`, confirm, stop.
    - Anything starting with **URGENT** → handle first.
    - Reply to each with a proper answer or 👍. No automatic "Noted".
 3. Set `last_reply_marker` to the newest message handled and remove this run's claim.
+
+## 1b. Updates from other agents (on request)
+1. For each agent asked about (or all in `memory/agents.md`): read its `memory/status.md` (one small read each,
+   by attaching its repository read-only via `jarvis-delegate` 1a, or from its store), and, for team agents, its
+   open items on the team board (`index.md` lines only).
+2. Answer in one message: per agent, 2–4 lines (working on, waiting on, needs you, problems), then a short
+   overall line. Point out anything stale (status older than two of its scheduled runs).
+3. If the owner wants more than the status shows, ask that agent: on the team board, a `question` item from
+   role `jarvis` to it (it answers on its next run); for agents not on a board, a worker session on its
+   repository asking the question (`jarvis-delegate` 1b, with the owner's OK). Report the answer when it arrives.
 
 ## 1a. Overlapping runs
 Each owner message is handled by **one run only**. After reading State: drop messages covered by
@@ -165,6 +176,8 @@ At most one per hour for the same items; none during calendar meetings unless ur
 - **Verify delivery** of every message to the owner; retry once; if it still fails, add it to
   `delivery_failures`.
 - **No silent hand-offs:** anything left for later goes in `promises` with a due time.
+- **Status:** rewrite `memory/status.md` (one page: working on, waiting on, needs the owner, worried about,
+  this week's runs and steps).
 - **Write together:** `decisions-log.md` rows for every outward action, one `run-log.md` row (type, start, steps
   used, outcome, one-line summary, messages handled, refs; if over the step target, one line why), State.
 - Commit and push memory (CLAUDE.md section 6).

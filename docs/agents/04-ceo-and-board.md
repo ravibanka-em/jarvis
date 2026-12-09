@@ -65,7 +65,7 @@ See **The firm board** at the end of this guide (do it before step 5).
 | M8 Schedule | 1 run a day on working days + weekly plan on Mondays |
 | M9 Always ask | ★ list, plus: prices, proposals, hiring, spending, anything sent to a client |
 | M10 Token plan | ~6 runs/week |
-| D31 Team | Yes: **create the board now** (`firm-board`); role `ceo`, reports to owner, accepts goals from owner, may message ops-manager, marketing-manager, sales-manager, researcher |
+| D31 Team | Yes: **create the board now** (`firm-board`); role `ceo`, reports to owner, accepts goals from owner, may message ops-manager, marketing-manager, sales-manager, finance-manager, researcher |
 
 4. Read the blueprint, ask for changes, then say **"build it"**. Jarvis fills the repository, sets up the
    agent's memory, adds it to its agent registry and projects list (and adds it to the firm board's `chain.yaml`), and gives you the routine steps.

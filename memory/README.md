@@ -15,6 +15,7 @@ your copy of the repo and versioned, so you can see every change Jarvis made and
 | `approvals.md` | Every `J-n` request and your answer | Pending ones |
 | `open-loops.md` | Things waited on, and reminders for you | Due ones |
 | `decisions-log.md` | Every outward action | Append only; filtered by date when needed |
+| `status.md` | One-page current status, rewritten each run (read by a managing assistant) | End of each run |
 | `run-log.md` | One row per run (steps, outcome, summary) | Append only; never read whole |
 | `agents.md` | Sub-agents Jarvis built and manages | When managing agents |
 | `projects.md` | Other repositories Jarvis may work in, and how | When working in another repository |

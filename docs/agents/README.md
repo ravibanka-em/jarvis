@@ -15,11 +15,13 @@ organisation.** Jarvis is personal, even though it manages the firm's agents too
 | `jarvis` | **Personal account** | `Jarvis` | [01-jarvis.md](01-jarvis.md) |
 | `agent-inbox` | **Personal account** | `Inbox` | [02-inbox.md](02-inbox.md) |
 | `agent-research` | **Personal account** | `Research` | [03-researcher.md](03-researcher.md) |
+| `agent-teacher` | **Personal account** | `Teach` | [03b-teacher.md](03b-teacher.md) |
 | `firm-board` | **Firm organisation** | (none; read by the firm agents) | [04-ceo-and-board.md](04-ceo-and-board.md) |
 | `firm-ceo` | **Firm organisation** | `Firm-Leadership` | [04-ceo-and-board.md](04-ceo-and-board.md) |
 | `firm-ops` | **Firm organisation** | `Firm-Leadership` | [05-operations-manager.md](05-operations-manager.md) |
 | `firm-marketing` | **Firm organisation** | `Firm-Leadership` | [06-marketing-manager.md](06-marketing-manager.md) |
 | `firm-sales` | **Firm organisation** | `Firm-Leadership` | [07-sales-manager.md](07-sales-manager.md) |
+| `firm-finance` | **Firm organisation** | `Firm-Finance` (kept separate: accounting keys) | [07b-finance-manager.md](07b-finance-manager.md) |
 | `firm-ba` | **Firm organisation** | `Firm-Delivery` | [08-business-analyst.md](08-business-analyst.md) |
 | `firm-pm` | **Firm organisation** | `Firm-Delivery` | [09-project-manager.md](09-project-manager.md) |
 | `firm-design` | **Firm organisation** | `Firm-Delivery` | [10-designer.md](10-designer.md) |
@@ -48,15 +50,28 @@ repositories may need a paid organisation plan later; the System Admin will tell
 |---|---|---|
 | 1 | Jarvis | [01-jarvis.md](01-jarvis.md) |
 | 2 | Inbox agent (email only for now) | [02-inbox.md](02-inbox.md) |
-| 3 | Researcher | [03-researcher.md](03-researcher.md) |
+| 3 | Researcher, then Teacher | [03-researcher.md](03-researcher.md) · [03b-teacher.md](03b-teacher.md) |
 | 4 | Firm organisation, CEO agent and firm board | [04-ceo-and-board.md](04-ceo-and-board.md) |
-| 5 | Operations, Marketing and Sales managers (one at a time) | [05](05-operations-manager.md) · [06](06-marketing-manager.md) · [07](07-sales-manager.md) |
+| 5 | Operations, Marketing, Sales and Finance managers (one at a time) | [05](05-operations-manager.md) · [06](06-marketing-manager.md) · [07](07-sales-manager.md) · [07b](07b-finance-manager.md) |
 | 6 | Business Analyst, Project Manager, Designer, System Admin | [08](08-business-analyst.md) · [09](09-project-manager.md) · [10](10-designer.md) · [11](11-system-admin.md) |
 | 7 | First client project with developer and tester workers | [12-client-projects-and-workers.md](12-client-projects-and-workers.md) |
 
 Each agent: create its repository (right owner) → give Claude access → environment → build it with Jarvis
 ("build an agent for …") → routines → dry runs → "go live" → one-week trial → review. **Finish one agent's trial
 review before starting the next.**
+
+## Every agent is a full copy of Jarvis
+Jarvis's agent builder creates each agent **from the Jarvis starter itself**: the same setup, learning habits
+(rules from your edits, playbooks, weekly digest, autonomy ladder), hard rules, safety nets and token controls.
+Only its role, jobs and permissions differ, set by the interview. Workers (developers, testers) are short-lived,
+so their "learning" lives in their role playbooks, which their starting agents improve from each worker's
+lessons.
+
+## Talking to all your agents through Jarvis
+Every agent rewrites a one-page `memory/status.md` at the end of each run. Ask Jarvis **"update me on all
+agents"** or **"what is the Sales Manager doing?"** and it reads those pages (and the firm board) and answers in
+one message. For deeper questions it asks the agent on the board (role `jarvis`) or starts a short session on
+its repository, with your OK.
 
 ## Every guide follows the same shape
 1. Create the repository yourself, under the right owner, private and empty.
