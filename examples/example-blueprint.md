@@ -35,7 +35,7 @@ Claude app (run summaries + push notifications). No on-demand chat routine.
 ## Routines
 | Routine | Schedule | Model | Connections |
 |---|---|---|---|
-| Nova run | Mon–Fri 08:30, 13:00, 17:00 (Lisbon) | lighter (trial) | email, calendar, notes |
+| Nova run | Mon–Fri 08:30, 13:00, 17:00 (Lisbon) | Balanced (Sonnet), trial | email, calendar, notes |
 | Nova end-of-day report | Mon–Fri 18:00 | capable | email, calendar |
 | Nova weekly digest | Fri 17:30 | capable | email, calendar |
 

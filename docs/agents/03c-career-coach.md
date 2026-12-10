@@ -64,6 +64,8 @@ covers all personal agents.
 | M9 Always ask | ★ list, plus: applying, messaging recruiters or employers, sharing my resume, anything public |
 | M10 Token plan | ~4 runs/week (raise during a job search) |
 | D31 Team | Personal board: role `career-coach`, reports to owner, may message jarvis, researcher, teacher (e.g. market research, a learning plan for a skill gap) |
+| D29 Model per routine | ★ The suggested models below (one-week trial) |
+| D30 Weekly token optimisation | ★ By Jarvis, from its Run Log |
 
 4. Read the blueprint, ask for changes, then say **"build it"**. Jarvis fills the repository, sets up the
    agent's memory, adds it to its agent registry and projects list (and adds it to the personal board's `chain.yaml`), and gives you the routine steps.
@@ -75,10 +77,33 @@ only the listed connectors (untick the rest).
 
 | Routine | Schedule (your time zone) | Model | Connectors |
 |---|---|---|---|
-| Career check-in | Monday 18:00 | Capable | None (or personal email, notes) |
+| Career check-in | Monday 18:00 | Most capable (Opus) | None (or personal email, notes) |
 
 Then say **"routines done"** in your Jarvis session. It checks them and asks you to press **Run now** once on each
 (dry runs: nothing is sent until go-live).
+
+## Suggested model
+Worked out with [the model guide](../model-guide.md) (four questions per routine: risk, judgement, writing,
+volume), to use the fewest tokens without lowering the quality of the work. Pick these in each routine's model
+picker. Each starts as a one-week trial; the weekly token review moves a routine up one tier at once if quality
+slips, and tries a cheaper tier only after 3 clean weeks (never for risky work).
+
+| Routine or worker | Suggested model |
+|---|---|
+| Career check-in | Most capable (Opus) |
+
+**Why:** Career advice is high-stakes judgement for you, at most a few runs a week → Most capable.
+
+**Weekly token review (D30):** ★ Jarvis does the review for it from its Run Log (a small agent with few runs, so a weekly digest of its own isn't worth the tokens). Jarvis collates it with every other agent's review in one weekly token
+report and proposes changes for your approval.
+
+## Talking to it
+- **Directly:** open a session on **<you>/agent-career** (claude.ai/code or the Claude app, environment
+  **Career**) and talk to it. It treats that as your instruction, saves it in its memory and updates its status
+  page, so Jarvis stays informed. Best for work that is only this agent's: it's the cheapest route.
+- **Through Jarvis:** for status across agents ("update me on all agents"), work that involves several agents,
+  or when you're not sure who should do it. Jarvis passes it on as a goal or question (on the board, for board
+  agents), and the agent picks it up on its next run.
 
 ## 7. Trial and go-live
 1. Watch the dry runs; when they look right, open a session on **<you>/agent-career** and say **"go live"**.

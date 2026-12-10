@@ -228,9 +228,17 @@ td.grp{font-weight:600;font-size:13px;color:var(--mute);padding-top:18px}
 <section class="band plane"><div class="wrap">
   <h2>Each agent: where it lives and what it may do</h2>
   <div class="scroll"><table class="stack">
-    <thead><tr><th>Agent</th><th>Takes goals from</th><th>Repository</th><th>Environment</th><th>Runs</th><th>Starts at</th><th>Weekly budget</th></tr></thead>
+    <thead><tr><th>Agent</th><th>Takes goals from</th><th>Repository</th><th>Environment</th><th>Runs</th><th>Starts at</th><th>Weekly budget</th><th>Suggested model</th><th>Token review</th></tr></thead>
     <tbody id="agents"></tbody>
   </table></div>
+  <div class="two" style="margin-top:16px">
+    <div><b>How models are suggested</b>Four questions per routine (risk, judgement depth, writing, volume). Opus only where a subtle mistake is costly and runs are few; Sonnet for most work; Haiku for mechanical runs. Each starts as a one-week trial: any quality slip moves it up a tier at once, and a cheaper tier is tried only after 3 clean weeks, never for risky work. Full guide: <code>docs/model-guide.md</code>.</div>
+    <div><b>Weekly token optimisation</b>A build decision for every agent: it reviews its own runs, steps, models and quality signals each week (self), or Jarvis does it from its Run Log (small agents). Jarvis collates every agent into one weekly token report and proposes changes per agent, and fixes for all, for your approval.</div>
+  </div>
+  <div class="two">
+    <div><b>Talking to an agent directly</b>Open a session on its repository and talk to it. It saves your instruction and updates its status page, so Jarvis stays informed. Cheapest for work that is only that agent's.</div>
+    <div><b>Talking through Jarvis</b>Roughly two to three times the steps (Jarvis's run, a board item, the agent's run, the relay back) and slower. Worth it for status of all agents, work across agents, or when you're not sure who should do it.</div>
+  </div>
   <p class="note" style="margin-top:12px">Runs and budgets are suggested starting points; each agent's setup interview (its token plan) decides them for real. With 18 standing agents, budgets matter: managers run once a day, specialists twice, and quick exits keep quiet runs cheap.</p>
 </div></section>
 
@@ -327,27 +335,27 @@ td.grp{font-weight:600;font-size:13px;color:var(--mute);padding-top:18px}
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const groups=[
  ["Home base",[
-  {n:"Jarvis",g:"You",r:"jarvis",e:"Jarvis",runs:"4 a day weekdays + digest",l:"L1–L2",b:"~25 runs + 3 workers",y:1}]],
+  {n:"Jarvis",m:"Sonnet; Opus for the weekly digest and agent builds",tr:"self + collates all",g:"You",r:"jarvis",e:"Jarvis",runs:"4 a day weekdays + digest",l:"L1–L2",b:"~25 runs + 3 workers",y:1}]],
  ["Personal lane",[
-  {n:"Friday",g:"You (and Jarvis relaying you)",r:"agent-friday",e:"Friday",runs:"4 a day weekdays (email) + 2 a day every day (reminders)",l:"L1 (drafts; sending and bookings need you)",b:"~30 runs"},
-  {n:"Researcher",g:"You; CEO, Marketing, Sales, Finance (requests)",r:"agent-research",e:"Research",runs:"On request + 1 check a day",l:"L2 (reports only)",b:"~8 runs"},
-  {n:"Teacher",g:"You",r:"agent-teacher",e:"Teach",runs:"1 lesson a day + on demand",l:"L2 (lessons only)",b:"~7 runs"},
-  {n:"Career Coach & Counselor",g:"You",r:"agent-career",e:"Career",runs:"1 a week + on demand (daily in a job search)",l:"L1 (drafts; applying needs you)",b:"~4 runs"}]],
+  {n:"Friday",m:"Sonnet for email; Haiku for reminders",tr:"self",g:"You (and Jarvis relaying you)",r:"agent-friday",e:"Friday",runs:"4 a day weekdays (email) + 2 a day every day (reminders)",l:"L1 (drafts; sending and bookings need you)",b:"~30 runs"},
+  {n:"Researcher",m:"Opus",tr:"self",g:"You; CEO, Marketing, Sales, Finance (requests)",r:"agent-research",e:"Research",runs:"On request + 1 check a day",l:"L2 (reports only)",b:"~8 runs"},
+  {n:"Teacher",m:"Sonnet",tr:"by Jarvis",g:"You",r:"agent-teacher",e:"Teach",runs:"1 lesson a day + on demand",l:"L2 (lessons only)",b:"~7 runs"},
+  {n:"Career Coach & Counselor",m:"Opus",tr:"by Jarvis",g:"You",r:"agent-career",e:"Career",runs:"1 a week + on demand (daily in a job search)",l:"L1 (drafts; applying needs you)",b:"~4 runs"}]],
  ["Firm leadership",[
-  {n:"CEO agent",g:"You",r:"firm-ceo",e:"Firm-Leadership",runs:"1 a day + weekly plan",l:"L1 (proposes only; you approve everything)",b:"~6 runs"},
-  {n:"Operations Manager",g:"CEO",r:"firm-ops",e:"Firm-Leadership",runs:"1 a day weekdays",l:"L1–L2",b:"~5 runs"},
-  {n:"Marketing Manager",g:"CEO",r:"firm-marketing",e:"Firm-Leadership",runs:"1 a day weekdays",l:"L1",b:"~5 runs"},
-  {n:"Sales Manager",g:"CEO",r:"firm-sales",e:"Firm-Leadership",runs:"1 a day weekdays",l:"L1",b:"~5 runs"},
-  {n:"Finance Manager",g:"CEO",r:"firm-finance",e:"Firm-Finance",runs:"1 a day weekdays + monthly close",l:"L1 (every money action needs you)",b:"~6 runs"}]],
+  {n:"CEO agent",m:"Opus",tr:"self",g:"You",r:"firm-ceo",e:"Firm-Leadership",runs:"1 a day + weekly plan",l:"L1 (proposes only; you approve everything)",b:"~6 runs"},
+  {n:"Operations Manager",m:"Sonnet",tr:"self",g:"CEO",r:"firm-ops",e:"Firm-Leadership",runs:"1 a day weekdays",l:"L1–L2",b:"~5 runs"},
+  {n:"Marketing Manager",m:"Sonnet",tr:"self",g:"CEO",r:"firm-marketing",e:"Firm-Leadership",runs:"1 a day weekdays",l:"L1",b:"~5 runs"},
+  {n:"Sales Manager",m:"Sonnet; Opus for proposals and pricing",tr:"self",g:"CEO",r:"firm-sales",e:"Firm-Leadership",runs:"1 a day weekdays",l:"L1",b:"~5 runs"},
+  {n:"Finance Manager",m:"Opus",tr:"self",g:"CEO",r:"firm-finance",e:"Firm-Finance",runs:"1 a day weekdays + monthly close",l:"L1 (every money action needs you)",b:"~6 runs"}]],
  ["Firm specialists",[
-  {n:"Business Analyst",g:"Ops, Marketing, Sales",r:"firm-ba",e:"Firm-Delivery",runs:"2 a day weekdays",l:"L1–L2",b:"~10 runs + workers"},
-  {n:"Cybersecurity Manager",g:"Ops, Marketing, Sales",r:"firm-security",e:"Security",runs:"2 a day weekdays",l:"L1 (blocks merges via checks)",b:"~10 runs + reviewers"},
-  {n:"Project Manager",g:"Ops, Marketing, Sales",r:"firm-pm",e:"Firm-Delivery",runs:"2 a day weekdays",l:"L1–L2",b:"~10 runs + workers"},
-  {n:"Designer",g:"Ops, Marketing, Sales",r:"firm-design",e:"Firm-Delivery",runs:"1 a day weekdays",l:"L1",b:"~5 runs"},
-  {n:"System Admin",g:"Ops (reports to); Marketing, Sales",r:"firm-sysadmin",e:"Infra",runs:"2 a day + reads monitoring alerts",l:"L1 (changes need approval)",b:"~10 runs"}]],
+  {n:"Business Analyst",m:"Opus",tr:"self",g:"Ops, Marketing, Sales",r:"firm-ba",e:"Firm-Delivery",runs:"2 a day weekdays",l:"L1–L2",b:"~10 runs + workers"},
+  {n:"Cybersecurity Manager",m:"Opus, reviewers too",tr:"self",g:"Ops, Marketing, Sales",r:"firm-security",e:"Security",runs:"2 a day weekdays",l:"L1 (blocks merges via checks)",b:"~10 runs + reviewers"},
+  {n:"Project Manager",m:"Sonnet",tr:"self",g:"Ops, Marketing, Sales",r:"firm-pm",e:"Firm-Delivery",runs:"2 a day weekdays",l:"L1–L2",b:"~10 runs + workers"},
+  {n:"Designer",m:"Sonnet",tr:"by Jarvis",g:"Ops, Marketing, Sales",r:"firm-design",e:"Firm-Delivery",runs:"1 a day weekdays",l:"L1",b:"~5 runs"},
+  {n:"System Admin",m:"Sonnet; Opus for infrastructure changes",tr:"self",g:"Ops (reports to); Marketing, Sales",r:"firm-sysadmin",e:"Infra",runs:"2 a day + reads monitoring alerts",l:"L1 (changes need approval)",b:"~10 runs"}]],
  ["Per client project",[
-  {n:"Developer workers × N",g:"Business Analyst, Project Manager",r:"client-<name>",e:"client-<name>",runs:"Per task",l:"Pull requests only",b:"Inside BA / PM worker limits"},
-  {n:"Tester workers × N",g:"Business Analyst, Project Manager",r:"client-<name>",e:"client-<name>",runs:"Per pull request",l:"Test and review only",b:"Inside BA / PM worker limits"}]]
+  {n:"Developer workers × N",m:"Sonnet; Opus after two failed attempts",tr:"–",g:"Business Analyst, Project Manager",r:"client-<name>",e:"client-<name>",runs:"Per task",l:"Pull requests only",b:"Inside BA / PM worker limits"},
+  {n:"Tester workers × N",m:"Sonnet",tr:"–",g:"Business Analyst, Project Manager",r:"client-<name>",e:"client-<name>",runs:"Per pull request",l:"Test and review only",b:"Inside BA / PM worker limits"}]]
 ];
 
 const roles=[
@@ -369,14 +377,16 @@ const roles=[
  ["Developer and tester workers","Code and tests per task card, through pull requests","ok",""]
 ];
 document.getElementById('roles').innerHTML=roles.map(r=>`<tr><td data-l="Agent"><b>${esc(r[0])}</b></td><td data-l="Basic role">${esc(r[1])}</td><td data-l="Status">${r[2]==='ok'?'<span class="ok">Defined</span>':'<span class="need">Needs your input:</span> '+esc(r[3])}</td></tr>`).join('');
-document.getElementById('agents').innerHTML=groups.map(([gname,list])=>`<tr><td class="grp" colspan="7">${esc(gname)}</td></tr>`+list.map(a=>`<tr>
+document.getElementById('agents').innerHTML=groups.map(([gname,list])=>`<tr><td class="grp" colspan="9">${esc(gname)}</td></tr>`+list.map(a=>`<tr>
  <td data-l="Agent"><b>${esc(a.n)}</b>${a.y?' <span class="chip y">main</span>':''}</td>
  <td data-l="Takes goals from">${esc(a.g)}</td>
  <td data-l="Repository"><span class="chip">${esc(a.r)}</span></td>
  <td data-l="Environment"><span class="chip">${esc(a.e)}</span></td>
  <td data-l="Runs">${esc(a.runs)}</td>
  <td data-l="Starts at">${esc(a.l)}</td>
- <td data-l="Weekly budget">${esc(a.b)}</td></tr>`).join('')).join('');
+ <td data-l="Weekly budget">${esc(a.b)}</td>
+ <td data-l="Suggested model">${esc(a.m)}</td>
+ <td data-l="Token review">${esc(a.tr)}</td></tr>`).join('')).join('');
 const flow=[
  ["Sales Manager","Finds a lead; asks the Researcher about the client's market",0],
  ["CEO agent","Recommends going after it; the plan and proposal come to you",0],

@@ -16,11 +16,24 @@ description: Weekly digest. Learns from the week (compares drafts with what the 
    level. If it had rejections or heavy edits, propose lowering it. Only the owner decides.
 5. **Playbooks:** list any playbook with 10+ clean approvals in a row and suggest promoting it to a
    responsibility. Anything involving the people or areas the owner marked "always ask" still always asks.
-6. **Token review:** scheduled runs this week vs `token_plan.weekly_run_cap`; average steps per run type vs the
-   step targets; runs well over target and their stated reasons. Propose one or two fixes if a cause repeats.
-   Remind the owner to glance at their Claude usage page, which shows the real totals. If
-   `model_trial_review_date` has arrived (or falls before next week's digest), compare draft quality and
-   accuracy between routines and recommend keep / extend / revert.
+6. **Token review** (if `token_plan.weekly_review` isn't `none`): this week's scheduled runs vs
+   `token_plan.weekly_run_cap`; steps per run type vs the step targets; share of quiet runs; runs well over
+   target and their stated reasons; model per routine with its **quality signals** (the owner's edits and
+   rejections, missed items, corrected facts, failed checks, re-runs). Write it to `memory/token-review.md`
+   (this week on top; keep 4 weeks) and propose at most two fixes with J-refs: schedule, cap, step targets,
+   reads, connections, or a model tier per `docs/model-guide.md` (any quality failure on a cheaper tier → one
+   tier up; after 3 clean weeks, at most one trial week one tier lower, never for a risky routine). Never change
+   your own budget or model. Remind the owner to glance at their Claude usage page, which shows the real
+   totals. If `model_trial_review_date` has arrived (or falls before next week's digest), recommend keep /
+   extend / revert for each trial.
+6b. **Token report across agents** (Jarvis only, if `memory/agents.md` has Live or Trial agents and
+   `token_plan.weekly_review` is `self-and-collate`): read each agent's latest `memory/token-review.md` (top
+   section only), or build it from its Run Log rows for agents whose D30 is "by Jarvis". Write
+   `memory/token-report.md` (one table, newest week on top, 4 weeks kept): agent · runs vs cap · steps per run
+   type vs targets · quiet % · over-target runs · models · quality signals · proposed change; then a total row.
+   In the digest: the table's headline (total runs and the 3 biggest users), one J-ref per proposed agent
+   change, and one J-ref for any fix that would help all agents. On ✅, apply as in `jarvis-agent-builder`
+   section 5 ("Token report"). Agents whose review is missing or older than a week are listed as a problem.
 7. **Trial:** if `trial_review_date` has arrived, review the trial (what was done, approvals vs edits,
    problems) and ask the owner: go to normal levels, extend, or change something.
 8. **Projects and worker sessions:** this week's worker sessions (project, task, result, pull requests waiting

@@ -61,7 +61,7 @@ token_plan:                    # M10 (mandatory): nothing scheduled runs until t
   compact_rules: true          # D27
   small_reads: true            # D28
   models: {}                   # D29: routine -> model; filled in by setup
-  measure_weekly: true         # D30
+  weekly_review: self-and-collate  # D30: self-and-collate (★ Jarvis) | self (★ other agents) | by-jarvis | none
 
 communication:                 # decisions D13-D17
   briefing: ""                 # e.g. "08:00 daily; weekly summary on Mondays"

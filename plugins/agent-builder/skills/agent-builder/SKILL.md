@@ -164,11 +164,22 @@ what the agent costs to run (see "Lessons on token use" in `legacy-jarvis-memory
 - **D28 Small reads:** ★1) yes: classify mail from search results and open full threads only when action is
   needed; message lists from the last-seen time with a limit (~20); only the fields needed from boards;
   today's calendar only; history logs at most a few rows · 2) no limits · own words.
-- **D29 Model per routine:** ★1) the most capable model for drafting and judgement runs (chat, reports,
-  digest) and a lighter model for routine scheduled runs, as a one-week trial reviewed by the weekly digest ·
-  2) the most capable model everywhere · 3) the lighter model everywhere · own words.
-- **D30 Measuring token use:** ★1) after the first week, compare run records (tokens and steps per run) with
-  the targets and report in the weekly digest · 2) no tracking · own words.
+- **D29 Model per routine:** ★1) the **suggested model** per routine, aiming for the fewest tokens without
+  lowering quality. For what each routine mostly does, answer four questions: **risk** (can a subtle mistake
+  cost money, tax/legal trouble, security, a client, or reach someone under the builder's name?), **judgement**
+  (planning, synthesis, design, code or security review?), **writing** (substantial text people read?),
+  **volume** (more than ~15 runs a week?). Rule: risk or judgement and low volume → most capable (e.g. Opus);
+  risk or judgement and high volume → balanced (e.g. Sonnet), with the risky part moved to a low-volume routine
+  or on-demand session on the most capable model; writing only → balanced; none → fast (e.g. Haiku; balanced if
+  the routine picker doesn't offer it). Show the builder a table (routine · answers · tier · reason). One-week
+  trial; any quality failure on a cheaper tier → one tier up; a cheaper tier only by a trial week after 3 clean
+  weeks, never for risky routines · 2) the most capable model everywhere · 3) the lighter model everywhere ·
+  own words.
+- **D30 Weekly token optimisation:** ★1) the agent reviews its own token use every week in its digest (runs vs
+  cap, steps per run type vs targets, quiet runs, over-target runs and causes, models and quality signals:
+  edits, rejections, misses), keeps the last 4 weeks in its memory and proposes fixes to the builder; it never
+  changes its own budget or model · 2) a supervising agent (if D18 chose one) does the review from the agent's
+  Run Log and collates it with its other agents' reviews · 3) no review (not recommended) · own words.
 
 ## 2. Blueprint
 

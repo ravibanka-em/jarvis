@@ -24,14 +24,23 @@ instructions, the tool list, and every email, message or file read. So:
 | Short instructions (D26) | On | Instructions are re-sent on every step |
 | Compact rules (D27) | On | One short line per rule |
 | Small reads (D28) | On | Lists first; open only what needs action |
-| Model per routine (D29) | Capable for drafting, lighter for routine runs (trial) | Lighter models weigh less on your plan |
-| Measuring (D30) | Weekly report | Runs and steps vs your plan |
+| Model per routine (D29) | The suggested model per routine from [model-guide.md](model-guide.md) (trial) | Fewest tokens without lowering quality |
+| Weekly token optimisation (D30) | Each agent reviews itself; Jarvis collates all agents in one report | Fixes proposed weekly; you approve each |
 
 ## What it learned from the original Jarvis
 Measured on the original Jarvis's own runs: going from hourly runs around the clock with a large state file to 4 runs on
 working days with a tiny state file cut scheduled-run usage by about 80–90% (from roughly 440–700M to ~80M
 tokens a week). The other controls above were added after that. See `legacy-jarvis-memory.md`, "Lessons on
 token use".
+
+## The weekly token review
+Every agent's weekly digest checks its own use (runs vs cap, steps per run type, quiet runs, over-target runs,
+models and quality signals) and writes `memory/token-review.md`. Small agents can leave this to Jarvis instead
+(D30 "by Jarvis"). Jarvis collates all of them into one table, `memory/token-report.md`, and its digest proposes
+changes for each agent, plus fixes that would help every agent, each with an approval ref. You approve; Jarvis
+applies them in each agent's repository and sends you the commit link. Model changes follow
+[model-guide.md](model-guide.md): a cheaper model only by a trial week, and straight back up on any quality
+failure.
 
 ## Honest limit
 Jarvis can't see its exact token count from inside a run. It controls usage through what it can see and

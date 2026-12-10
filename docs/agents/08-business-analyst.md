@@ -65,6 +65,8 @@ organisation (step 2), so this agent's routines can read and write it. Do this o
 | M10 Token plan | ~10 runs/week + up to 5 workers/week |
 | D31 Team | Yes, board `firm-board`; role `business-analyst`, reports to ops-manager, accepts goals from ops-manager, marketing-manager, sales-manager; starts workers: developer, tester |
 | D32 Worker sessions | Allowed, each with a task card from the board |
+| D29 Model per routine | ★ The suggested models below (one-week trial) |
+| D30 Weekly token optimisation | ★ Self-review every week |
 
 4. Read the blueprint, ask for changes, then say **"build it"**. Jarvis fills the repository, sets up the
    agent's memory, adds it to its agent registry and projects list (and adds it to the firm board's `chain.yaml`), and gives you the routine steps.
@@ -76,10 +78,35 @@ only the listed connectors (untick the rest).
 
 | Routine | Schedule (your time zone) | Model | Connectors |
 |---|---|---|---|
-| Business Analyst run | Mon–Fri, two times offset from the managers' runs (e.g. 11:30 and 15:30) | Capable | As in M6 |
+| Business Analyst run | Mon–Fri, two times offset from the managers' runs (e.g. 11:30 and 15:30) | Most capable (Opus) | As in M6 |
 
 Then say **"routines done"** in your Jarvis session. It checks them and asks you to press **Run now** once on each
 (dry runs: nothing is sent until go-live).
+
+## Suggested model
+Worked out with [the model guide](../model-guide.md) (four questions per routine: risk, judgement, writing,
+volume), to use the fewest tokens without lowering the quality of the work. Pick these in each routine's model
+picker. Each starts as a one-week trial; the weekly token review moves a routine up one tier at once if quality
+slips, and tries a cheaper tier only after 3 clean weeks (never for risky work).
+
+| Routine or worker | Suggested model |
+|---|---|
+| Business Analyst run | Most capable (Opus) |
+| Developer workers it starts | Balanced (Sonnet) |
+| Tester workers it starts | Balanced (Sonnet) |
+
+**Why:** Requirements and acceptance criteria drive everything built after them, about 10 runs a week → Most capable. Its workers write code and tests → Balanced (a developer moves to Most capable after two failed attempts or for architecture tasks).
+
+**Weekly token review (D30):** ★ the agent reviews its own token use every week and writes `memory/token-review.md`. Jarvis collates it with every other agent's review in one weekly token
+report and proposes changes for your approval.
+
+## Talking to it
+- **Directly:** open a session on **<org>/firm-ba** (claude.ai/code or the Claude app, environment
+  **Firm-Delivery**) and talk to it. It treats that as your instruction, saves it in its memory and updates its status
+  page, so Jarvis stays informed. Best for work that is only this agent's: it's the cheapest route.
+- **Through Jarvis:** for status across agents ("update me on all agents"), work that involves several agents,
+  or when you're not sure who should do it. Jarvis passes it on as a goal or question (on the board, for board
+  agents), and the agent picks it up on its next run.
 
 ## 7. Trial and go-live
 1. Watch the dry runs; when they look right, open a session on **<org>/firm-ba** and say **"go live"**.

@@ -113,12 +113,18 @@ owner's own words.
   every time.
 - **D28 Small reads:** ★1) list first, open only what needs action; limits on message lists; only needed
   fields · 2) no limits.
-- **D29 Model per routine:** ★1) the most capable model for drafting and judgement (chat, reports, digest), a
-  lighter model for routine scheduled runs, as a one-week trial · 2) most capable everywhere · 3) lighter
-  everywhere · own. Use the names in the routine page's model picker (e.g. "Opus" = most capable, "Sonnet" =
-  lighter at the time of writing); record the exact names in the config.
-- **D30 Measuring:** ★1) weekly digest reports runs and steps against the plan, and reminds you to check your
-  Claude usage page · 2) no tracking.
+- **D29 Model per routine:** ★1) the suggested model for each routine from `docs/model-guide.md` (four
+  questions per routine: risk, judgement, writing, volume; I show you the answers), as a one-week trial with
+  quality checked in the weekly token review (for me: Balanced for scheduled and chat runs, Most capable for the
+  weekly digest) · 2) most capable everywhere · 3) lighter everywhere · own. Use the names in the routine page's
+  model picker (Opus = most capable, Sonnet = balanced, Haiku = fast at the time of writing); record the exact
+  names in the config.
+- **D30 Weekly token optimisation:** ★1) every week I review my own token use (runs, steps per run type, quiet
+  runs, over-target runs and their causes, models and quality signals) in the digest, write it to
+  `memory/token-review.md` and propose fixes for your approval; once other agents exist I also **collate every
+  agent's review** into `memory/token-report.md`, propose changes for each agent (and fixes that would help all
+  of them) with approval refs, and apply the ones you approve · 2) review my own use only · 3) no tracking (not
+  recommended). Either way I remind you to check your Claude usage page, which shows the real totals.
 
 **Other repositories and environments (D31–D32).** I live in this repository (my home base). I can also work in
 your other repositories, but only the ones you list here and give the Claude GitHub app access to.

@@ -188,7 +188,7 @@ At most one per hour for the same items; none during calendar meetings unless ur
 - **No silent hand-offs:** anything left for later goes in `promises` with a due time.
 - **Status:** rewrite `memory/status.md` (one page: working on, waiting on, needs the owner, worried about,
   this week's runs and steps).
-- **Write together:** `decisions-log.md` rows for every outward action, one `run-log.md` row (type, start, steps
+- **Write together:** `decisions-log.md` rows for every outward action, one `run-log.md` row (type, start, model, steps
   used, outcome, one-line summary, messages handled, refs; if over the step target, one line why), State.
 - Commit and push memory (CLAUDE.md section 6).
 - Final message in the session: a short summary and what's waiting on the owner.

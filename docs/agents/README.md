@@ -83,6 +83,24 @@ lessons.
   boards; and after a clean run, the weekly digest suggests making a pair standing. Talking isn't authority:
   goals still follow each agent's chain.
 
+## Talking to agents: directly or through Jarvis
+- **Directly:** open a session on the agent's repository (claude.ai/code or the Claude app, in its environment).
+  The agent treats it as your instruction, saves it in its memory and updates its status page, so Jarvis stays
+  informed. **This is the cheapest route** for work that is only that agent's: one session, no relay.
+- **Through Jarvis:** Jarvis's chat run, then a board item, then the agent's next run, then Jarvis relays the
+  answer: roughly two to three times the steps of talking directly, and slower (it waits for the agent's next
+  run). Worth it for status of all agents (cheap: Jarvis reads one-page status files), work involving several
+  agents, or when you're not sure who should do it.
+
+## Models and the weekly token review
+- **Suggested model** for every agent, routine and worker type: [model-guide.md](../model-guide.md). Four
+  questions per routine (risk, judgement, writing, volume) give the tier; each guide shows the result and why.
+  Most capable (Opus) only where a subtle mistake is costly and runs are few; Balanced (Sonnet) for most work;
+  Fast (Haiku) for mechanical runs.
+- **Weekly token optimisation** is a build decision (D30) for every agent: it reviews itself (★ for most agents)
+  or Jarvis reviews it from its Run Log (★ for small agents). Either way **Jarvis collates all agents into one
+  weekly token report** and proposes changes for each, and fixes for all, for your approval.
+
 ## Basic roles now, detailed roles at build time
 Each guide gives the agent's **basic role**. Give the detailed roles, responsibilities and activities when you
 build it (interview question M3), or add them any time later by telling the agent "from now on…".

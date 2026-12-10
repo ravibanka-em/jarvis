@@ -119,7 +119,7 @@ routines from a computer browser (claude.ai/code/routines); the phone app may no
     - **Repository:** your copy;
     - **Environment:** Jarvis (or Default);
     - **Schedule** and **time zone**;
-    - **Model** (as chosen in your token plan);
+    - **Model** (as chosen in your token plan, D29; see [model-guide.md](model-guide.md));
     - **Connectors:** tick only the ones listed for that routine; untick everything else.
 22. Save. When all are created, tell Jarvis **routines done** in your session.
 23. Jarvis checks what it can see and asks you to press **Run now** once on each routine (these are dry runs).
