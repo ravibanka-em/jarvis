@@ -355,6 +355,9 @@ the template's README before building a team agent.
    example agents in `chain.yaml` with an empty `agents:` map, keeping `owner` and `conflicts`.
 2. Add the board to Jarvis's `memory/projects.md` (kind "project", "read only" unless the owner allows more)
    and give the owner the GitHub-app step for it.
+3. Add it to `board_view.boards` in Jarvis's config and publish the first board snapshot page
+   (`jarvis-board-view`); send the owner the link. This private page is how the owner sees the board; never
+   GitHub Pages or any public site.
 
 **Joining the board** (every team agent):
 1. Add the agent to `chain.yaml` from D31 (role id, title, reports_to, accepts_goals_from, may_message,

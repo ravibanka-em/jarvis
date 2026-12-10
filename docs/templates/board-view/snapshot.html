@@ -1,0 +1,219 @@
+<title>Jarvis Board</title>
+<meta name="claude:search" content="A read-only board snapshot of the agents' work, built from the board files after a run. It shows what needs the owner, a Kanban board by status, a filterable table of items with their threads, and each agent's status. Like a Notion or Trello board for a team of AI agents.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a board the owner checks on a phone between meetings
+   IDEA a site office pin-board: cards pinned in status columns, the yellow "needs you" tag is the only loud thing
+   PICTURE the Kanban board itself, live from the snapshot data
+   COLOUR white or near-black ground, ink, concrete planes, safety yellow for "needs you", red for urgent
+   TYPE Hanken Grotesk 600 display + Hanken Grotesk text
+   LAYOUT title and filters across the top, "needs you" strip, board columns, then table and agents; phone stacks columns */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#161615);--ink:light-dark(#111111,#f2f2ee);--mute:light-dark(#55554f,#b9b9b2);--plane:light-dark(#eeeeea,#232321);--card:light-dark(#ffffff,#2c2c29);--line:light-dark(#c9c9c3,#45453f);--yel:#ffe600;--yink:#111111;--red:light-dark(#b8231a,#ff7b70);--grn:light-dark(#1f7a3a,#6fd08c)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(20px,3vw,40px);padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1320px;margin:0 auto}
+.plane{background:var(--plane)}
+h1{font-size:clamp(30px,4vw,44px);line-height:1.05;letter-spacing:-.02em;margin:0;font-weight:600}
+h2{font-size:22px;margin:0 0 12px;font-weight:600;letter-spacing:-.01em}
+.top{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:end;justify-content:space-between}
+.meta{font-size:14px;color:var(--mute);margin-top:6px}
+.sample{display:inline-block;font-size:13px;border:1px solid var(--line);border-radius:10px;padding:0 8px;margin-left:6px}
+.figs{display:flex;flex-wrap:wrap;gap:8px 26px}
+.figs div{font-size:13px;color:var(--mute)}
+.figs b{display:block;font-size:28px;line-height:1.1;color:var(--ink);font-weight:600}
+.figs .y b{background:var(--yel);color:var(--yink);padding:0 8px;border-radius:4px;width:max-content}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;align-items:center}
+.seg{display:inline-flex;border:2px solid var(--ink);border-radius:8px;overflow:hidden}
+.seg button{font:inherit;font-size:14px;border:0;background:var(--card);color:var(--ink);padding:7px 12px;min-height:40px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+select,input[type=search]{font:inherit;font-size:16px;min-height:40px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);padding:6px 10px}
+input[type=search]{width:min(16em,100%)}
+.needs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:10px}
+.need{background:var(--yel);color:var(--yink);border-radius:8px;padding:12px 14px;border:2px solid var(--yink);cursor:pointer;text-align:left;font:inherit}
+.need .r{font-weight:700;font-size:14px}
+.need .t{font-weight:600;display:block;margin:2px 0}
+.need .a{font-size:14px;display:block}
+.cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;align-items:start}
+.col{background:var(--plane);border-radius:10px;padding:10px;border:1px solid var(--line)}
+.col h3{font-size:15px;margin:2px 4px 10px;display:flex;justify-content:space-between}
+.col h3 span{color:var(--mute);font-weight:500}
+.card{display:block;width:100%;text-align:left;font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-left:5px solid var(--line);border-radius:8px;padding:9px 11px;margin-bottom:8px;cursor:pointer}
+.card:hover,.card:focus-visible{border-color:var(--ink)}
+.card.high{border-left-color:var(--ink)}
+.card.urgent{border-left-color:var(--red)}
+.card.you{box-shadow:inset 0 -4px 0 var(--yel)}
+.card .t{font-weight:600;font-size:15px;line-height:1.3;display:block}
+.card .m{font-size:13px;color:var(--mute);display:block;margin-top:4px}
+.chips{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+.chip{font-size:12px;line-height:1.5;padding:0 7px;border-radius:10px;background:var(--plane);border:1px solid var(--line);white-space:nowrap}
+.chip.red{color:var(--red);border-color:var(--red)}
+.chip.y{background:var(--yel);color:var(--yink);border-color:#c9b500}
+.empty{font-size:14px;color:var(--mute);padding:6px 4px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--line)}
+th{font-size:13px;color:var(--mute);font-weight:600}
+tbody tr{cursor:pointer}
+tbody tr:hover{background:var(--plane)}
+.nw{white-space:nowrap}
+.agents{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:12px}
+.agent{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--ink);border-radius:8px;padding:12px 14px;font-size:14px}
+.agent.jarvis{border-top-color:var(--yel)}
+.agent h3{font-size:16px;margin:0;display:flex;justify-content:space-between;gap:8px}
+.agent .st{font-size:13px;font-weight:600}
+.agent .ok{color:var(--grn)}.agent .warn{color:var(--red)}
+.agent dl{display:grid;grid-template-columns:7.6em minmax(0,1fr);gap:3px 10px;margin:8px 0 0}
+.agent dt{color:var(--mute)}.agent dd{margin:0}
+.bar{height:6px;background:var(--plane);border-radius:3px;margin-top:8px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--ink)}
+dialog{border:2px solid var(--ink);border-radius:10px;background:var(--bg);color:var(--ink);padding:0;width:min(680px,calc(100vw - 24px));max-height:calc(100svh - 40px)}
+dialog::backdrop{background:rgb(0 0 0 / .45)}
+.dh{padding:16px 18px 10px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg)}
+.dh h3{font-size:20px;margin:0 36px 4px 0;line-height:1.25}
+.x{position:absolute;right:10px;top:10px;font:inherit;font-size:20px;width:40px;height:40px;border:0;background:none;color:var(--ink);cursor:pointer}
+.facts{display:grid;grid-template-columns:7em minmax(0,1fr);gap:3px 10px;font-size:14px;padding:12px 18px}
+.facts dt{color:var(--mute)}.facts dd{margin:0;overflow-wrap:anywhere}
+.thread{list-style:none;margin:0;padding:4px 18px 18px}
+.thread li{border-left:3px solid var(--line);padding:4px 0 10px 12px;font-size:15px}
+.thread li.owner{border-left-color:var(--yel)}
+.thread .w{font-size:13px;color:var(--mute)}
+.foot{font-size:13px;color:var(--mute)}
+@media(max-width:1000px){.cols{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.cols{grid-template-columns:minmax(0,1fr)}table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:2px 0;text-align:right}.stack td::before{content:attr(data-l);color:var(--mute);font-size:12px;flex:0 0 6em;text-align:left}}
+</style>
+
+<section class="band"><div class="wrap">
+  <div class="top">
+    <div><h1>Jarvis Board</h1><div class="meta" id="meta">Loading…</div></div>
+    <div class="figs" id="figs"></div>
+  </div>
+  <div class="filters">
+    <div class="seg" role="group" aria-label="Board" id="boardSeg"></div>
+    <select id="agentSel" aria-label="Agent"></select>
+    <select id="typeSel" aria-label="Type"></select>
+    <input type="search" id="q" placeholder="Search items" aria-label="Search items">
+  </div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2>Needs you</h2>
+  <div class="needs" id="needs"></div>
+  <p class="foot" style="margin:10px 0 0">Answer these in your Jarvis chat with the ref (for example <b>J-41 ✅</b>). This page is read-only.</p>
+</div></section>
+
+<section class="band plane"><div class="wrap">
+  <h2>Board</h2>
+  <div class="cols" id="cols"></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>All items</h2>
+  <div class="scroll"><table class="stack"><thead><tr><th>Item</th><th>Type</th><th>From → to</th><th>Status</th><th>Priority</th><th>Due</th><th>Updated</th></tr></thead><tbody id="rows"></tbody></table></div>
+</div></section>
+
+<section class="band plane"><div class="wrap">
+  <h2>Agents</h2>
+  <div class="agents" id="agents"></div>
+  <p class="foot" style="margin-top:14px" id="foot"></p>
+</div></section>
+
+<dialog id="dlg"><div class="dh"><h3 id="dTitle"></h3><div class="chips" id="dChips"></div><button class="x" id="dClose" aria-label="Close">×</button></div><dl class="facts" id="dFacts"></dl><ol class="thread" id="dThread"></ol></dialog>
+
+<!-- Jarvis replaces only the JSON inside this block on every refresh (jarvis-board-view skill). -->
+<script type="application/json" id="board-data">
+{"sample":true,"generated":"2026-12-10T08:12:00+05:30","next":"14:00 run","timezone":"IST",
+"names":{"owner":"You","business-analyst":"Business Analyst","system-admin":"System Admin","cybersecurity-manager":"Cybersecurity Manager","designer":"Designer"},
+"boards":[{"id":"personal","name":"Personal"},{"id":"firm","name":"Firm"}],
+"needs":[
+ {"ref":"J-41","item":"F-0012","title":"Approve Q1 marketing goal","ask":"CEO proposes: 2 LinkedIn posts a week and a new services page. Approve as a goal for Marketing?","board":"firm"},
+ {"ref":"J-42","item":"F-0015","title":"Contact request: Sales → Researcher","ask":"Sales wants to ask the Researcher about AI transformation demand in the UAE. One-off or standing?","board":"firm"},
+ {"ref":"J-43","item":"P-0007","title":"Book the dentist","ask":"Friday found Tue 16 Dec 11:00 or Thu 18 Dec 17:30. Which one?","board":"personal"},
+ {"ref":"J-44","item":"F-0019","title":"Release Acme portal v1.2 to production","ask":"All checks passed on staging, including the security gate. Release?","board":"firm"}],
+"items":[
+ {"id":"F-0012","board":"firm","type":"proposal","title":"Q1 marketing goal: LinkedIn and services page","from":"ceo","to":["owner"],"direction":"up","priority":"high","status":"waiting","due":"2026-12-12","updated":"2026-12-10 07:50","approval":"J-41","thread":[["2026-12-09 17:10","ceo","proposal","Two LinkedIn posts a week (Tue, Thu) and a services page covering web, mobile, SaaS and agentic AI. Target: 10 qualified leads in Q1."],["2026-12-10 07:50","jarvis","fyi","Put in the owner's briefing as J-41."]]},
+ {"id":"F-0013","board":"firm","type":"goal","title":"Deliver the Acme booking portal phase 1","from":"ops-manager","to":["business-analyst","project-manager"],"direction":"down","priority":"high","status":"in-progress","due":"2026-12-19","updated":"2026-12-10 08:05","approval":"J-30","thread":[["2026-12-08 14:32","ops-manager","goal","Build the booking portal from the signed proposal. Done = live on staging, tested."],["2026-12-08 16:05","business-analyst","question","Does booking include payments, or enquiries only?"],["2026-12-09 09:10","ops-manager","answer","Enquiries only for phase 1."],["2026-12-10 08:05","project-manager","status","6 of 9 tasks merged to staging; tester workers on the last 3."]]},
+ {"id":"F-0014","board":"firm","type":"task","title":"Write acceptance criteria for the enquiry form","from":"business-analyst","to":["project-manager"],"direction":"sideways","priority":"normal","status":"done","due":"2026-12-09","updated":"2026-12-09 15:20","thread":[["2026-12-08 17:00","business-analyst","task","Acceptance criteria in the client repo, docs/stories/enquiry-form.md."],["2026-12-09 15:20","project-manager","status","Done; three tasks created from it."]]},
+ {"id":"F-0015","board":"firm","type":"contact-request","title":"Sales → Researcher: UAE AI demand","from":"sales-manager","to":["owner"],"direction":"up","priority":"normal","status":"waiting","due":"","updated":"2026-12-10 07:50","approval":"J-42","thread":[["2026-12-09 12:40","sales-manager","contact-request","May I ask the Researcher (personal board) about demand for AI transformation services in the UAE? One-off."]]},
+ {"id":"F-0016","board":"firm","type":"blocker","title":"Hostinger DNS access for staging subdomain","from":"system-admin","to":["ops-manager"],"direction":"up","priority":"urgent","status":"escalated","due":"2026-12-11","updated":"2026-12-10 06:30","thread":[["2026-12-09 18:00","system-admin","blocker","Need DNS access to add staging.acme-portal; the Hostinger login is the owner's."],["2026-12-10 06:30","ops-manager","escalated","Escalated to the owner via Jarvis."]]},
+ {"id":"F-0017","board":"firm","type":"research-request","title":"Competitor pricing for SaaS builds in India","from":"sales-manager","to":["researcher"],"direction":"sideways","priority":"normal","status":"accepted","due":"2026-12-15","updated":"2026-12-09 19:00","thread":[["2026-12-09 11:00","sales-manager","research-request","Typical price bands for MVP SaaS builds by Indian agencies, 2026."],["2026-12-09 19:00","researcher","status","Accepted; report by Monday."]]},
+ {"id":"F-0018","board":"firm","type":"question","title":"GST on the Acme invoice: 18% or export?","from":"finance-manager","to":["ceo"],"direction":"up","priority":"normal","status":"open","due":"2026-12-12","updated":"2026-12-10 08:00","thread":[["2026-12-10 08:00","finance-manager","question","Acme is billed in INR from an Indian entity. Confirm 18% GST applies before I draft the invoice in Zoho Books."]]},
+ {"id":"F-0019","board":"firm","type":"decision-needed","title":"Release Acme portal v1.2 to production","from":"project-manager","to":["owner"],"direction":"up","priority":"high","status":"waiting","due":"2026-12-11","updated":"2026-12-10 08:05","approval":"J-44","thread":[["2026-12-10 08:00","project-manager","decision-needed","Staging green: tests, AI review, security gate. Ready for the one-click production release."]]},
+ {"id":"F-0020","board":"firm","type":"fyi","title":"Weekly security scan: no high findings","from":"cybersecurity-manager","to":["ops-manager","jarvis"],"direction":"sideways","priority":"normal","status":"done","due":"","updated":"2026-12-09 20:00","thread":[["2026-12-09 20:00","cybersecurity-manager","fyi","2 low findings in Acme dependencies; patches queued as tasks."]]},
+ {"id":"P-0007","board":"personal","type":"question","title":"Dentist appointment: pick a slot","from":"friday","to":["owner"],"direction":"up","priority":"normal","status":"waiting","due":"2026-12-12","updated":"2026-12-10 07:45","approval":"J-43","thread":[["2026-12-10 07:45","friday","question","Two free slots that fit your calendar: Tue 16 Dec 11:00, Thu 18 Dec 17:30."]]},
+ {"id":"P-0008","board":"personal","type":"goal","title":"Finish the agentic AI course module 3","from":"owner","to":["teacher"],"direction":"down","priority":"normal","status":"in-progress","due":"2026-12-20","updated":"2026-12-10 07:00","thread":[["2026-12-01 09:00","jarvis","goal","From owner via Jarvis: finish module 3 before the holidays."],["2026-12-10 07:00","teacher","status","Lesson 4 of 6 sent this morning; quiz on Friday."]]},
+ {"id":"P-0009","board":"personal","type":"task","title":"Update LinkedIn headline and About section","from":"career-coach","to":["owner"],"direction":"up","priority":"normal","status":"open","due":"2026-12-17","updated":"2026-12-09 18:30","thread":[["2026-12-09 18:30","career-coach","proposal","Draft headline and About text are in agent-career/drafts/linkedin.md. Review when you have 10 minutes."]]},
+ {"id":"P-0010","board":"personal","type":"fyi","title":"Car insurance renews 2 Jan","from":"friday","to":["owner"],"direction":"up","priority":"normal","status":"accepted","due":"2026-12-26","updated":"2026-12-08 10:00","thread":[["2026-12-08 10:00","friday","fyi","Renewal notice received; I'll compare two quotes and remind you on 26 Dec."]]}
+],
+"agents":[
+ {"role":"jarvis","name":"Jarvis","board":"both","state":"ok","working":"Morning briefing sent; relaying J-42","waiting":"Your answers on J-41 to J-44","last":"08:12","runs":[14,25]},
+ {"role":"friday","name":"Friday","board":"personal","state":"ok","working":"Inbox triage; dentist booking","waiting":"J-43","last":"07:45","runs":[16,30]},
+ {"role":"researcher","name":"Researcher","board":"personal","state":"ok","working":"SaaS pricing report for Sales","waiting":"Nothing","last":"Yesterday 19:00","runs":[3,8]},
+ {"role":"teacher","name":"Teacher","board":"personal","state":"ok","working":"Module 3, lesson 4","waiting":"Nothing","last":"07:00","runs":[4,7]},
+ {"role":"career-coach","name":"Career Coach","board":"personal","state":"ok","working":"LinkedIn profile draft","waiting":"Your review (P-0009)","last":"Yesterday 18:30","runs":[1,4]},
+ {"role":"ceo","name":"CEO","board":"firm","state":"ok","working":"Q1 plan","waiting":"J-41","last":"Yesterday 17:10","runs":[3,6]},
+ {"role":"ops-manager","name":"Operations Manager","board":"firm","state":"warn","working":"Acme delivery","waiting":"DNS access (F-0016)","last":"06:30","runs":[4,5]},
+ {"role":"sales-manager","name":"Sales Manager","board":"firm","state":"ok","working":"India and UAE pipeline","waiting":"J-42","last":"Yesterday 12:40","runs":[2,5]},
+ {"role":"finance-manager","name":"Finance Manager","board":"firm","state":"ok","working":"Acme invoice","waiting":"GST answer (F-0018)","last":"08:00","runs":[3,6]},
+ {"role":"project-manager","name":"Project Manager","board":"firm","state":"ok","working":"Acme phase 1: 6 of 9 tasks merged","waiting":"J-44","last":"08:05","runs":[7,10]}
+]}
+</script>
+
+<script>
+{
+const D=JSON.parse(document.getElementById('board-data').textContent);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const label=r=>(D.agents.find(a=>a.role===r)||{}).name||(D.names||{})[r]||r;
+const COLS=[["New",["open"]],["In progress",["accepted","in-progress"]],["Waiting or escalated",["waiting","escalated"]],["Done",["done","declined"]]];
+const st={board:'all',agent:'',type:'',q:''};
+try{const s=JSON.parse(localStorage.getItem('jb-filters')||'{}');Object.assign(st,s)}catch(e){}
+const save=()=>{try{localStorage.setItem('jb-filters',JSON.stringify(st))}catch(e){}};
+const needIds=new Set(D.needs.map(n=>n.item));
+const g=String(D.generated),gd=new Date(g.slice(0,10)+'T12:00:00');
+const stamp=`${gd.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'})}, ${g.slice(11,16)} ${D.timezone||''}`;
+document.getElementById('meta').innerHTML=`Snapshot from the board files, ${esc(stamp)} · next refresh: ${esc(D.next)}${D.sample?'<span class="sample">Sample data</span>':''}`;
+const seg=document.getElementById('boardSeg');
+seg.innerHTML=[['all','Both boards'],...D.boards.map(b=>[b.id,b.name])].map(([v,t])=>`<button data-v="${esc(v)}">${esc(t)}</button>`).join('');
+const agentSel=document.getElementById('agentSel'),typeSel=document.getElementById('typeSel'),q=document.getElementById('q');
+agentSel.innerHTML='<option value="">All agents</option>'+D.agents.map(a=>`<option value="${esc(a.role)}">${esc(a.name)}</option>`).join('');
+typeSel.innerHTML='<option value="">All types</option>'+[...new Set(D.items.map(i=>i.type))].sort().map(t=>`<option>${esc(t)}</option>`).join('');
+const match=i=>(st.board==='all'||i.board===st.board)&&(!st.agent||i.from===st.agent||i.to.includes(st.agent))&&(!st.type||i.type===st.type)&&(!st.q||(i.title+' '+i.id+' '+i.thread.map(t=>t[3]).join(' ')).toLowerCase().includes(st.q.toLowerCase()));
+const chips=i=>`<span class="chips"><span class="chip">${esc(i.type)}</span>${i.priority!=='normal'?`<span class="chip ${i.priority==='urgent'?'red':''}">${esc(i.priority)}</span>`:''}${needIds.has(i.id)?`<span class="chip y">${esc(i.approval||'needs you')}</span>`:''}${i.due?`<span class="chip">due ${esc(i.due.slice(5))}</span>`:''}</span>`;
+const card=i=>`<button class="card ${esc(i.priority)} ${needIds.has(i.id)?'you':''}" data-id="${esc(i.id)}"><span class="t">${esc(i.title)}</span><span class="m">${esc(i.id)} · ${esc(label(i.from))} → ${esc(i.to.map(label).join(', '))}</span>${chips(i)}</button>`;
+function render(){
+  seg.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===st.board));
+  agentSel.value=st.agent;typeSel.value=st.type;q.value=st.q;
+  const items=D.items.filter(match);
+  const needs=D.needs.filter(n=>st.board==='all'||n.board===st.board);
+  document.getElementById('needs').innerHTML=needs.length?needs.map(n=>`<button class="need" data-id="${esc(n.item)}"><span class="r">${esc(n.ref)} · ${esc(n.board)}</span><span class="t">${esc(n.title)}</span><span class="a">${esc(n.ask)}</span></button>`).join(''):'<p class="empty">Nothing waiting on you.</p>';
+  document.getElementById('cols').innerHTML=COLS.map(([t,ss])=>{const c=items.filter(i=>ss.includes(i.status));return `<div class="col"><h3>${esc(t)} <span>${c.length}</span></h3>${c.map(card).join('')||'<p class="empty">None</p>'}</div>`}).join('');
+  document.getElementById('rows').innerHTML=items.map(i=>`<tr data-id="${esc(i.id)}"><td data-l="Item"><b>${esc(i.title)}</b><br><span class="foot">${esc(i.id)}</span></td><td data-l="Type">${esc(i.type)}</td><td data-l="From → to">${esc(label(i.from))} → ${esc(i.to.map(label).join(', '))}</td><td data-l="Status" class="nw">${esc(i.status)}</td><td data-l="Priority">${esc(i.priority)}</td><td data-l="Due" class="nw">${esc(i.due||'–')}</td><td data-l="Updated" class="nw">${esc(i.updated)}</td></tr>`).join('')||'<tr><td colspan="7" class="empty">No items match these filters.</td></tr>';
+  const ag=D.agents.filter(a=>st.board==='all'||a.board===st.board||a.board==='both');
+  document.getElementById('agents').innerHTML=ag.map(a=>`<div class="agent ${a.role==='jarvis'?'jarvis':''}"><h3>${esc(a.name)} <span class="st ${a.state==='ok'?'ok':'warn'}">${a.state==='ok'?'On track':'Blocked'}</span></h3><dl><dt>Working on</dt><dd>${esc(a.working)}</dd><dt>Waiting on</dt><dd>${esc(a.waiting)}</dd><dt>Last run</dt><dd>${esc(a.last)}</dd><dt>Runs this week</dt><dd>${a.runs[0]} of ${a.runs[1]}</dd></dl><div class="bar"><i style="width:${Math.min(100,Math.round(a.runs[0]/a.runs[1]*100))}%"></i></div></div>`).join('');
+  const all=D.items.filter(i=>st.board==='all'||i.board===st.board);
+  document.getElementById('figs').innerHTML=`<div class="y"><b>${needs.length}</b>needs you</div><div><b>${all.filter(i=>!['done','declined'].includes(i.status)).length}</b>open items</div><div><b>${all.filter(i=>i.priority==='urgent'&&i.status!=='done').length}</b>urgent</div><div><b>${all.filter(i=>i.status==='done').length}</b>done this week</div>`;
+}
+const dlg=document.getElementById('dlg');
+function open(id){
+  const i=D.items.find(x=>x.id===id);if(!i)return;
+  document.getElementById('dTitle').textContent=i.title;
+  document.getElementById('dChips').innerHTML=chips(i);
+  document.getElementById('dFacts').innerHTML=[['Item',i.id],['Board',i.board],['From',label(i.from)],['To',i.to.map(label).join(', ')],['Direction',i.direction],['Status',i.status],['Due',i.due||'–'],['Your approval',i.approval||'–']].map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('');
+  document.getElementById('dThread').innerHTML=i.thread.map(t=>`<li class="${t[1]==='owner'||t[3].startsWith('From owner')?'owner':''}"><div class="w">${esc(t[0])} · ${esc(label(t[1]))} · ${esc(t[2])}</div>${esc(t[3])}</li>`).join('');
+  if(dlg.showModal)dlg.showModal();else dlg.setAttribute('open','');
+}
+document.getElementById('dClose').onclick=()=>dlg.close();
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+document.body.addEventListener('click',e=>{const el=e.target.closest('[data-id]');if(el&&!dlg.contains(el))open(el.dataset.id)});
+seg.addEventListener('click',e=>{const b=e.target.closest('button');if(b){st.board=b.dataset.v;save();render()}});
+agentSel.onchange=()=>{st.agent=agentSel.value;save();render()};
+typeSel.onchange=()=>{st.type=typeSel.value;save();render()};
+q.oninput=()=>{st.q=q.value;save();render()};
+document.getElementById('foot').textContent=`Built by Jarvis from personal-board and firm-board (index.md, open items' threads, each agent's status.md). To change anything, reply in your Jarvis chat; agents pick it up on their next run.`;
+render();
+}
+</script>

@@ -121,6 +121,8 @@ document, is the live list of what you do.
 - Weekly learning digest, token review, sub-agent health → `jarvis-digest`
 - Work in the owner's other repositories and environments (attach for small jobs, worker sessions for bigger
   ones) → `jarvis-delegate`
+- The private board snapshot page (daily, and on "show me the board") → `jarvis-board-view`; template:
+  `docs/templates/board-view/`
 - Learning from ad-hoc work → `jarvis-playbooks`
 - Building and managing sub-agents, including teams of agents that share a board (only on the owner's
   instruction or approved suggestion) → `jarvis-agent-builder`; board template: `docs/templates/team-board/`

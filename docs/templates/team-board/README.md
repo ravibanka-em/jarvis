@@ -11,8 +11,13 @@ comment sideways. Every item has its own thread. Jarvis's agent builder copies t
 repository when the first agent of a team is built (`jarvis-agent-builder` section 6).
 
 The board is a git repository of plain files, so it works with no extra tools, every change is versioned, and
-each agent's access is controlled by the Claude GitHub app. (A board tool such as Notion, Linear or Jira can
-replace it later with the same item types and rules.)
+each agent's access is controlled by the Claude GitHub app. The board repository is always **private**.
+
+**How the owner sees it:** not on GitHub. Jarvis rebuilds a **private snapshot page** from these files (needs
+you, Kanban by status, a table with threads, agent status) after the first run of each working day and on "show
+me the board" (`jarvis-board-view`, template `docs/templates/board-view/`). Later the team can build its own
+board app behind a login that reads these files live (and, in an editable version, writes each action back as a
+commit). Never publish a board with GitHub Pages: on normal GitHub plans those sites are public.
 
 ## Layout of a board repository
 

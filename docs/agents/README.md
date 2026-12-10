@@ -74,6 +74,10 @@ lessons.
 - **Personal board** (`personal-board`, personal account): Jarvis, Friday, Researcher, Teacher, Career Coach.
 - **Firm board** (`firm-board`, firm organisation): Jarvis, the CEO, managers and specialists (and the Researcher
   for research requests).
+- **How you see them:** both boards are private GitHub repositories of files. Jarvis turns them into a **private
+  board page** (needs you, Kanban by status, item threads, agent status) after the first run of each working day
+  and whenever you say "show me the board". Sample and template: `docs/templates/board-view/`. Later the firm can
+  build its own board app behind your login. Never GitHub Pages: those sites are public on normal plans.
 - **Any agent can ask to talk to any other agent**, on either board, with a `contact-request`. At first you approve
   each one (Jarvis puts it in your briefing); approved contacts are recorded; Jarvis relays messages between the
   boards; and after a clean run, the weekly digest suggests making a pair standing. Talking isn't authority:

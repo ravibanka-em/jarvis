@@ -91,7 +91,11 @@ weekly budget shows in Jarvis's digest · it reads the personal board and answer
 2. In the build conversation, tell Jarvis: **"The personal board is <you>/personal-board, already created."**
    Jarvis copies the board template into it, using `chain-personal.example.yaml` as its `chain.yaml`, and adds
    itself and Friday.
-3. Every later personal agent (Researcher, Teacher, Career Coach) joins this board in its own guide.
+3. Jarvis publishes your **board page**: a private Claude page built from the board files (needs you, Kanban
+   by status, item threads, agent status), refreshed after the first run of each working day and whenever you
+   say "show me the board". It sends you the link; bookmark it. See a sample in
+   `docs/templates/board-view/snapshot.html`.
+4. Every later personal agent (Researcher, Teacher, Career Coach) joins this board in its own guide.
 
 ## Later: adding WhatsApp
 When you want it, open the Researcher (or Jarvis) and say **"compare ways to connect WhatsApp to Friday"**.

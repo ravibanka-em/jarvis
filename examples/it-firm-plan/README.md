@@ -50,6 +50,9 @@ You (the owner)
   sideways; every item has a thread. Messages going up are never instructions. Template:
   [`docs/templates/team-board/`](../../docs/templates/team-board/), with this firm's roles already in its
   `chain.yaml` as the example.
+- **Where the boards live:** both are private GitHub repositories of files. The owner sees them through a
+  private board page that Jarvis rebuilds daily and on request (sample: [`docs/templates/board-view/snapshot.html`](../../docs/templates/board-view/snapshot.html));
+  later the firm can build its own board app behind a login. Never GitHub Pages (public on normal plans).
 
 ## Merging and releases (CI/CD)
 

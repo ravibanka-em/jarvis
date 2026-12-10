@@ -78,6 +78,14 @@ home:                          # Jarvis's home base
   repository: ""               # owner/name of this copy (setup fills it in)
   environment: Jarvis          # the cloud environment Jarvis's sessions and routines use (or Default)
 
+board_view:                    # private snapshot page of the team boards (jarvis-board-view)
+  enabled: true                # on once a board exists
+  boards: []                   # owner/name of each board repository, e.g. [me/personal-board, my-firm/firm-board]
+  url: ""                      # the private page's link, saved after the first publish
+  refresh: first-run-of-day    # first-run-of-day (default) | every-run | on-request
+  max_items: 60
+  app_url: ""                  # later: the firm's own board app behind a login (never a public site)
+
 delegation:                    # D31-D32; the project list itself is memory/projects.md
   worker_sessions: allowed     # allowed (★) | not-allowed | unavailable (this account has no session tools)
   max_workers_per_week: 3      # counted inside token_plan.weekly_run_cap

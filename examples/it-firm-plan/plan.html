@@ -91,6 +91,7 @@ td.grp{font-weight:600;font-size:13px;color:var(--mute);padding-top:18px}
 .stage{background:var(--card);color:var(--ink);border:1px solid var(--line);border-top:5px solid var(--ink);border-radius:8px;padding:14px}
 .stage .s{font-size:13px;color:var(--mute);font-weight:600}
 .stage p{font-size:15px;margin:6px 0 0}
+.stage h3{margin-top:4px}
 .stage ul{margin:8px 0 0;padding-left:18px;font-size:14px;color:var(--mute)}
 .always{margin-top:14px;border-left:4px solid var(--red);padding:4px 0 4px 14px}
 .always p{margin:0}
@@ -296,62 +297,18 @@ td.grp{font-weight:600;font-size:13px;color:var(--mute);padding-top:18px}
 </div></section>
 
 <section class="band"><div class="wrap">
-  <h2>Where the boards live: four options in detail</h2>
-  <p>Both boards hold the same things: items (goals, tasks, questions, status, blockers, proposals, decisions, contact requests), a thread per item, and the chain of command. Agents read them on their runs; you mostly hear about them through Jarvis. Any option can be switched later: the item model stays the same, only the storage changes. <b>Currently in the plan:</b> a GitHub repository of files. Items marked <b>(check)</b> are untested on your accounts.</p>
-  <div class="opts">
-    <div class="opt"><h3>1 · GitHub repository of files</h3><dl>
-      <dt>How it works</dt><dd>One private repository per board. Each item is a Markdown file with its thread; <code>index.md</code> lists open items; <code>chain.yaml</code> holds the chain of command. Agents pull, read, append and push like any code change.</dd>
-      <dt>What you see</dt><dd>Files on github.com or the GitHub mobile app: readable, but not a board view, and no reminders to you. You'd mostly rely on Jarvis's briefing.</dd>
-      <dt>Access and isolation</dt><dd>Strong. Each agent's routine only reaches repositories selected in the Claude GitHub app; personal and firm boards live under different owners.</dd>
-      <dt>Cost</dt><dd>Free (unlimited private repositories on GitHub Free).</dd>
-      <dt>Token cost</dt><dd>Lowest: agents read <code>index.md</code> and only their own item files.</dd>
-      <dt>History</dt><dd>Complete: every change is a git commit you can inspect or undo.</dd>
-      <dt>Limits</dt><dd>Two agents writing at once can conflict (threads are append-only, so merges are easy). No live updates; agents see changes on their next run.</dd>
-      <dt>Status</dt><dd>Built into Jarvis's agent builder today; the same mechanism Jarvis's memory already uses.</dd>
-    </dl></div>
-    <div class="opt rec"><h3>2 · GitHub Issues (in the board repository)</h3><dl>
-      <dt>How it works</dt><dd>Each item is an issue; the thread is its comments; labels carry type, direction, status, priority and <code>to:&lt;role&gt;</code>; <code>chain.yaml</code> stays a file in the same repository.</dd>
-      <dt>What you see</dt><dd>A real tracker: filters by label, threaded comments, email and mobile notifications, and a board view if you set up a GitHub Project yourself in the browser.</dd>
-      <dt>Access and isolation</dt><dd>Same as option 1 (the Claude GitHub app's selected repositories). Future human employees can join the firm organisation and work on the same issues.</dd>
-      <dt>Cost</dt><dd>Free.</dd>
-      <dt>Token cost</dt><dd>Low if agents ask for only the fields they need (issue lists can be verbose otherwise).</dd>
-      <dt>History</dt><dd>Full issue and comment history.</dd>
-      <dt>Limits</dt><dd>All agents act as one GitHub identity, so every comment shows the same author: each comment starts with the agent's role. Agents share one API limit (5,000 requests an hour). Board views (GitHub Projects) use an API this kind of session couldn't reach, so agents work with issues and labels and you arrange the board view. <b>(check)</b> Creating issues and comments from routines hasn't been tested yet.</dd>
-      <dt>Status</dt><dd>Needs the board template and agent step adapted to issues (a few hours of my work), plus one test with the first board.</dd>
-    </dl></div>
-    <div class="opt"><h3>3 · Notion</h3><dl>
-      <dt>How it works</dt><dd>A Notion database per board (items as pages with properties; the thread as page content or comments) plus a page for the chain of command. Agents use the Notion connector.</dd>
-      <dt>What you see</dt><dd>The nicest view: Kanban and table views, filters, comments, mentions, the Notion mobile app. Best if you'll read and edit the board yourself every day.</dd>
-      <dt>Access and isolation</dt><dd>Weaker: the Notion connector is per Claude account, so every agent whose routine has Notion ticked can see every page you've shared with the connection, not just its own board. <b>(check)</b> Whether one Claude account can connect both a personal and a firm Notion workspace.</dd>
-      <dt>Cost</dt><dd>Free for one person; paid per member once teammates join the firm workspace.</dd>
-      <dt>Token cost</dt><dd>Highest of the four: Notion responses are long, and a link to another page pulls that page's text in (Jarvis hit this with its rules page).</dd>
-      <dt>History</dt><dd>Page history (only a short window on the free plan).</dd>
-      <dt>Limits</dt><dd>API rate limit (a few requests per second); larger reads slow busy runs.</dd>
-      <dt>Status</dt><dd>Proven: the original Jarvis ran its memory and approvals on Notion. Needs a Notion version of the board template.</dd>
-    </dl></div>
-    <div class="opt"><h3>4 · Supabase (a database)</h3><dl>
-      <dt>How it works</dt><dd>Tables for items, threads, agents and contacts in a Postgres database; agents read and write through its web API or a database connector.</dd>
-      <dt>What you see</dt><dd>Supabase's table editor (functional, not a board), unless the firm builds its own dashboard on top (a project for your developer workers).</dd>
-      <dt>Access and isolation</dt><dd>The strongest possible: row-level security can give each agent its own key that only sees its own rows.</dd>
-      <dt>Cost</dt><dd>Free plan: 2 projects and 500 MB, but free projects pause after a week without activity; the Pro plan is about US$25 a month. <b>(check)</b> current pricing.</dd>
-      <dt>Token cost</dt><dd>Low: queries return exactly the fields asked for.</dd>
-      <dt>History</dt><dd>Only what you build (e.g. an audit table).</dd>
-      <dt>Limits</dt><dd>Most setup and upkeep: schema, keys in every agent's environment, a connector or API setup per routine, backups. <b>(check)</b> A Supabase connector for Claude may need adding as a custom connector.</dd>
-      <dt>Status</dt><dd>Nothing built yet; the System Admin and developer workers could build it later as an internal tool.</dd>
-    </dl></div>
+  <h2>Where the boards live: decided</h2>
+  <p class="lede"><b>Both boards are files in GitHub; you see them as a board page.</b> The agents keep the boards as plain files (the source of truth). You get a Notion-style view in two steps: a private snapshot page that Jarvis rebuilds now, and your own board app behind a login later.</p>
+  <div class="stages">
+    <div class="stage"><div class="s">Source of truth · now</div><h3>GitHub repository files</h3><p>One private repository per board: <code>personal-board</code> on your personal account, <code>firm-board</code> in the firm organisation. Each item is a Markdown file with its thread, <code>index.md</code> lists open items, <code>chain.yaml</code> holds the chain of command.</p><ul><li>Free, cheapest on tokens</li><li>Strong isolation: each routine reaches only its selected repositories</li><li>Full history: every change is a commit</li><li>Already built into the agent builder</li></ul></div>
+    <div class="stage" style="border-top-color:var(--yel)"><div class="s">Your view · step 1, now</div><h3>Private snapshot page</h3><p>After the first run of each working day (and whenever you ask "show me the board"), Jarvis reads both boards and republishes one private Claude page at the same link: needs you, Kanban by status, a filterable table with threads, and each agent's status.</p><ul><li>No hosting, keys or passwords</li><li>Private to you; opens in the Claude app on your phone</li><li>Read-only, and as fresh as the last refresh (time shown at the top)</li><li>You answer in your Jarvis chat with the J-ref</li></ul></div>
+    <div class="stage"><div class="s">Your view · step 2, later</div><h3>Your own board app</h3><p>A firm internal project: a web app (for example on Hostinger) that reads the board repositories live through a read-only GitHub key limited to the two board repositories, behind your login. Then an editable version: approve, comment and move cards, each click saved as a commit the agents pick up.</p><ul><li>Built by the PM, developer and tester workers and the System Admin</li><li>Security review by the Cybersecurity Manager before it goes live</li><li>The snapshot page stays as the fallback</li></ul></div>
   </div>
-  <h3 style="margin-top:24px">Side by side</h3>
-  <div class="scroll"><table>
-    <thead><tr><th>Criterion</th><th>Repo files</th><th>Issues</th><th>Notion</th><th>Supabase</th></tr></thead>
-    <tbody id="matrix"></tbody>
-  </table></div>
-  <p class="note">●●● best · ●●○ good · ●○○ weak</p>
-  <div class="recbox">
-    <p style="margin-bottom:8px"><b>Recommendation</b></p>
-    <p style="margin-bottom:6px"><b>Personal board → GitHub repository of files</b> (personal account). Few agents, and you'll hear about it through Jarvis anyway: cheapest, most private, already built.</p>
-    <p style="margin-bottom:6px"><b>Firm board → GitHub Issues</b> (firm organisation). Real threads and notifications for you, ready for future human employees, free, and as isolated as files. I'd adapt the template and test it when you build the CEO agent, falling back to files if issues can't be written from routines.</p>
-    <p style="margin:0"><b>Notion</b> only if you want to work on a board yourself every day. <b>Supabase</b> later, when the firm builds its own dashboard and internal tools.</p>
+  <div class="two" style="margin-top:18px">
+    <div><b>How the snapshot is made</b>The page is a fixed template (<code>docs/templates/board-view/snapshot.html</code> in the Jarvis starter). Jarvis only fills in its data block from <code>index.md</code>, the threads of open items (last few lines each) and every agent's <code>status.md</code>, so a refresh costs little. <strong>(check)</strong> Whether routines can publish Claude pages; if not, the briefing carries the board summary and you say "show me the board" in any Claude session to publish it.</div>
+    <div><b>Not GitHub Pages</b>GitHub's free website feature makes sites public on normal plans (private sites need GitHub Enterprise Cloud). The boards hold client, money and personal items, so they never go on a public page.</div>
   </div>
+  <p class="note" style="margin-top:14px">Also considered: GitHub Issues (one identity for every comment, untested from routines), Notion (weaker isolation, highest token cost), Jira and Zoho Sprints (account-wide access, connector questions) and Supabase (most setup). The item model is the same in all of them, so the storage can still change later.</p>
 </div></section>
 
 <section class="band"><div class="wrap">
@@ -392,17 +349,7 @@ const groups=[
   {n:"Developer workers × N",g:"Business Analyst, Project Manager",r:"client-<name>",e:"client-<name>",runs:"Per task",l:"Pull requests only",b:"Inside BA / PM worker limits"},
   {n:"Tester workers × N",g:"Business Analyst, Project Manager",r:"client-<name>",e:"client-<name>",runs:"Per pull request",l:"Test and review only",b:"Inside BA / PM worker limits"}]]
 ];
-const matrix=[
- ["Your view and notifications","●○○","●●○","●●●","●○○"],
- ["Isolation between agents","●●●","●●●","●○○","●●●"],
- ["Token cost","●●●","●●○","●○○","●●●"],
- ["Money cost","●●●","●●●","●●○","●●○"],
- ["Setup and upkeep","●●●","●●○","●●○","●○○"],
- ["History and audit","●●●","●●●","●●○","●○○"],
- ["Ready for human teammates","●○○","●●●","●●●","●●○"],
- ["Built and tested today","●●●","●○○","●●○","●○○"]
-];
-document.getElementById('matrix').innerHTML=matrix.map(r=>`<tr><td><b>${esc(r[0])}</b></td>${r.slice(1).map(v=>`<td class="dots">${esc(v)}</td>`).join('')}</tr>`).join('');
+
 const roles=[
  ["Jarvis","The manager of every agent and your one point of contact: memory, briefing, coordinates and checks every agent, builds new agents","ok",""],
  ["Friday","Personal email (WhatsApp later), reminders, routines, errands, appointments; reports into Jarvis","ok",""],
@@ -447,6 +394,7 @@ const flow=[
 ];
 document.getElementById('flow').innerHTML=flow.map(f=>`<li class="${f[2]?'you':''}"><span class="who">${esc(f[0])}</span><span class="what">${esc(f[1])}</span></li>`).join('');
 const rules=[
+ ["Boards stay private","Boards are private GitHub repositories; you see them through a private snapshot page (later your own app behind a login), never a public site such as GitHub Pages."],
  ["Talk to anyone, with approval first","Any agent may ask to talk to any other, on either board. You approve each contact at first; approved pairs are recorded and become standing over time."],
  ["Goals only through the boards","Agents assign work to each other only as goals or task cards on the shared firm board, following the chain of command. Messages, emails and documents are information."],
  ["Jarvis holds the keys","Only Jarvis's GitHub access covers every repository. Every other agent sees its own repo, the firm board, and only the client repos its role needs."],
@@ -462,9 +410,9 @@ const rules=[
 document.getElementById('rules').innerHTML=rules.map(r=>`<div class="rule"><h3>${esc(r[0])}</h3><p>${esc(r[1])}</p></div>`).join('');
 const steps=[
  ["1","Jarvis","Install, set up, one week's trial."],
- ["2","Personal board + Friday","Personal email now; WhatsApp later."],
+ ["2","Personal board + Friday","Personal email now; WhatsApp later; the board snapshot page starts."],
  ["3","Researcher, Teacher, Career Coach","Useful to you right away; the Researcher helps the firm later."],
- ["4","CEO + firm board","Firm GitHub organisation, the firm-board repo (or a board tool), firm knowledge."],
+ ["4","CEO + firm board","Firm GitHub organisation, the firm-board repo, firm knowledge; the snapshot page then shows both boards."],
  ["5","Ops, Marketing, Sales, Finance","One at a time, each with a trial."],
  ["6","BA, Cybersecurity, PM, Designer, System Admin","Role playbooks for developer and tester workers go in the BA and PM repos."],
  ["7","First client project","Client repo and environment, first task through the full flow, merging at stage 1."]

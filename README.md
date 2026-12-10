@@ -79,8 +79,9 @@ CLAUDE.md                 Operating manual (rules that apply to every run)
 config/assistant.yaml     Your settings (filled in by setup)
 memory/                   Everything it learns about you
 .claude/skills/           jarvis-setup, jarvis-run, jarvis-report, jarvis-meetings, jarvis-digest,
-                          jarvis-playbooks, jarvis-delegate, jarvis-agent-builder, jarvis-self-update
-docs/                     Install guide, token plan, FAQ, legacy memory, team-board template
+                          jarvis-playbooks, jarvis-delegate, jarvis-board-view, jarvis-agent-builder,
+                          jarvis-self-update
+docs/                     Install guide, token plan, FAQ, legacy memory, team-board and board-view templates
 plugins/                  Optional Claude Code plugin with the standalone agent builder
 ```
 

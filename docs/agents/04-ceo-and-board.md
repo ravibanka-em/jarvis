@@ -99,4 +99,6 @@ weekly budget shows in Jarvis's digest · it reads the firm board and answers it
 3. In the build conversation, tell Jarvis: **"The board repository is <org>/firm-board, already created."** Jarvis
    copies the template (`docs/templates/team-board/` in your Jarvis repository) into it and adds the CEO to
    `chain.yaml`.
-4. Every later firm agent joins this board in its own guide.
+4. Jarvis adds the firm board to your **board page** (the private snapshot page, `jarvis-board-view`) and sends you the
+   link. That page, not GitHub, is where you look at the board.
+5. Every later firm agent joins this board in its own guide.

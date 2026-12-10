@@ -32,7 +32,7 @@ the end. **Skip any step whose connection or job isn't configured.**
 ### State keys (`memory/state.json`, live values only, under 3,000 characters)
 `paused`, `paused_for_budget`, `away`, `last_run_utc`, `last_reply_marker` (newest owner message handled),
 `last_seen_marker` (other chats), `briefing_sent` (date), `report_sent` (date), `last_digest_utc`,
-`week_start`, `runs_this_week`, `budget_notice_week`, `workers_this_week`, `workers` (open worker sessions), `last_call_utc`, `no_call_until_utc`,
+`week_start`, `runs_this_week`, `budget_notice_week`, `workers_this_week`, `workers` (open worker sessions), `board_view_url`, `board_view_marker`, `last_call_utc`, `no_call_until_utc`,
 `promises` (`what`, `due_utc`), 
 `delivery_failures`, `queued_for_briefing`, `claims` (overlapping runs), `handoff_note` (≤ 300 characters,
 replaced each run). Before saving: remove done promises and sent briefing items, drop earlier days' entries,
@@ -89,7 +89,8 @@ is new, close after 5a. **If nothing is new or due:** append a Run Log row ("Qui
      **Cross-board messages** waiting for relay → copy the message to the other board as an item
      `from: <board>/<role>`, and copy replies back, until a standing contact exists.
      **Work in another repository** ("fix … in project-a", "check agent-x's log") or
-     **"add project …"** → `jarvis-delegate`. **"Change my settings"** → `jarvis-setup` "Changing settings later". **"Merge it" / "update
+     **"add project …"** → `jarvis-delegate`. **"Show me the board" / "refresh the board"** → `jarvis-board-view`
+     (reply with the link). **"Change my settings"** → `jarvis-setup` "Changing settings later". **"Merge it" / "update
      yourself"** → `jarvis-self-update`. **"Pause" / "stop"** → set `paused`, confirm, stop.
    - Anything starting with **URGENT** → handle first.
    - Reply to each with a proper answer or 👍. No automatic "Noted".
@@ -157,6 +158,11 @@ In the first run of the day: read each Live/Trial agent's latest Run Log row (it
 failures, silent days or budget overruns, and add one line per problem to the briefing. If a team board
 exists, also list urgent board items escalated to the owner. Never change a sub-agent
 without the owner's approval.
+
+## 5c. Board view (if `board_view.enabled` and a board exists)
+In the first run of a working day (or as `board_view.refresh` says): refresh the private board snapshot page
+(`jarvis-board-view`) and put its link at the end of the briefing. If publishing isn't available in the run, the
+briefing carries the short board summary instead.
 
 ## 6. Briefing (the first run of a working day, as chosen in setup)
 The only morning message, and **always sent** on working days (a one-liner if there's little: "Nothing pending
