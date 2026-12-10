@@ -10,7 +10,7 @@ Helps you map out your career: career paths and transitions, resume and profile 
 | **Time** | about 45 minutes, plus a one-week trial |
 
 ## Before you start
-Jarvis live and the personal board built ([02-inbox.md](02-inbox.md)). Your current resume (you'll add it to the agent's repository, which is private). Optional: a notes tool connected.
+Jarvis live and the personal board built ([02-friday.md](02-friday.md)). Your current resume (you'll add it to the agent's repository, which is private). Optional: a notes tool connected.
 
 ## 1. Create the repository (about 2 minutes)
 1. Go to **github.com/new** (signed in as yourself).

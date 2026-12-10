@@ -5,23 +5,17 @@ owner: owner
 
 agents:
   jarvis:
-    title: Jarvis (main assistant and coordinator)
+    title: Jarvis (main assistant: manages all agents, the owner's one point of contact)
     reports_to: owner
     accepts_goals_from: [owner]
     may_message: [all]
     relays_owner_goals: true
 
-  inbox:
-    title: Inbox agent (personal email; WhatsApp later)
-    reports_to: owner
-    accepts_goals_from: [owner]
-    may_message: [jarvis, friday]
-
   friday:
-    title: Friday (day-to-day reminders, routines, errands, appointments)
+    title: Friday (personal email, WhatsApp later, reminders, routines, errands, appointments)
     reports_to: owner
     accepts_goals_from: [owner]
-    may_message: [jarvis, inbox]
+    may_message: [jarvis]
 
   researcher:
     title: Researcher (also on the firm board for research requests)

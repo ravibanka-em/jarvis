@@ -13,9 +13,8 @@ organisation.** Jarvis is personal, even though it manages the firm's agents too
 | Repository | GitHub owner | Environment | Guide |
 |---|---|---|---|
 | `jarvis` | **Personal account** | `Jarvis` | [01-jarvis.md](01-jarvis.md) |
-| `personal-board` | **Personal account** | (none; read by the personal agents) | [02-inbox.md](02-inbox.md) |
-| `agent-inbox` | **Personal account** | `Inbox` | [02-inbox.md](02-inbox.md) |
-| `agent-friday` | **Personal account** | `Friday` | [02b-friday.md](02b-friday.md) |
+| `personal-board` | **Personal account** | (none; read by the personal agents) | [02-friday.md](02-friday.md) |
+| `agent-friday` | **Personal account** | `Friday` | [02-friday.md](02-friday.md) |
 | `agent-research` | **Personal account** | `Research` | [03-researcher.md](03-researcher.md) |
 | `agent-teacher` | **Personal account** | `Teach` | [03b-teacher.md](03b-teacher.md) |
 | `agent-career` | **Personal account** | `Career` | [03c-career-coach.md](03c-career-coach.md) |
@@ -34,7 +33,7 @@ organisation.** Jarvis is personal, even though it manages the firm's agents too
 
 **Why:**
 - **The firm owns its work:** client code, the board and the firm's agents stay with the firm if you add
-  people, sell, or change accounts. Your personal assistant, inbox and research stay yours.
+  people, sell, or change accounts. Your personal assistant and personal agents stay yours.
 - **Access stays separate:** the Claude GitHub app is installed **separately** on your personal account and on
   the organisation, each with its own list of selected repositories. Jarvis can use both, because both
   installations belong to you.
@@ -53,7 +52,7 @@ repositories may need a paid organisation plan later; the System Admin will tell
 | Step | Build | Guide |
 |---|---|---|
 | 1 | Jarvis | [01-jarvis.md](01-jarvis.md) |
-| 2 | Personal board + Inbox agent (email only for now), then Friday | [02-inbox.md](02-inbox.md) · [02b-friday.md](02b-friday.md) |
+| 2 | Personal board + Friday (personal email now, WhatsApp later, reminders) | [02-friday.md](02-friday.md) |
 | 3 | Researcher, Teacher, Career Coach | [03](03-researcher.md) · [03b](03b-teacher.md) · [03c](03c-career-coach.md) |
 | 4 | Firm organisation, CEO agent and firm board | [04-ceo-and-board.md](04-ceo-and-board.md) |
 | 5 | Operations, Marketing, Sales and Finance managers (one at a time) | [05](05-operations-manager.md) · [06](06-marketing-manager.md) · [07](07-sales-manager.md) · [07b](07b-finance-manager.md) |
@@ -72,7 +71,7 @@ so their "learning" lives in their role playbooks, which their starting agents i
 lessons.
 
 ## Two boards, and talking to anyone
-- **Personal board** (`personal-board`, personal account): Jarvis, Inbox, Friday, Researcher, Teacher, Career Coach.
+- **Personal board** (`personal-board`, personal account): Jarvis, Friday, Researcher, Teacher, Career Coach.
 - **Firm board** (`firm-board`, firm organisation): Jarvis, the CEO, managers and specialists (and the Researcher
   for research requests).
 - **Any agent can ask to talk to any other agent**, on either board, with a `contact-request`. At first you approve

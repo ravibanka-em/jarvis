@@ -1,6 +1,6 @@
 # Sales Manager
 
-Finds and wins work: leads, pipeline, proposals, follow-ups. Takes goals from the CEO; consults the Researcher on prospects; gives goals to the specialists (e.g. the Business Analyst for scoping a proposal).
+Finds and wins work for the firm's services (**website development, mobile app development, web app development, SaaS, AI transformation and agentic AI**) in **India and the Middle East**: leads, pipeline, proposals, follow-ups. Takes goals from the CEO; consults the Researcher on prospects; gives goals to the specialists (e.g. the Business Analyst for scoping a proposal).
 
 | | |
 |---|---|
@@ -52,8 +52,8 @@ organisation (step 2), so this agent's routines can read and write it. Do this o
 
 | Question | Suggested answer |
 |---|---|
-| M1 Name and purpose | Sales Manager: finds and wins work: leads, pipeline, proposals, follow-ups |
-| M3 Jobs | Lead list and pipeline, proposal drafts (prices always need your approval), follow-up reminders, weekly pipeline report |
+| M1 Name and purpose | Sales Manager: finds and wins work for the firm's services (**website development, mobile app development, web app development, saas, ai transformation and agentic ai**) in **india and the middle east**: leads, pipeline, proposals, follow-ups |
+| M3 Jobs | Lead lists and pipeline for India and the Middle East, proposal drafts per service (prices always need your approval), follow-up reminders, weekly pipeline report, won deals passed to Finance for invoicing |
 | M4 Instructions from | Me; goals from the CEO agent through the firm board |
 | M5 Memory | ★ Files in its repository |
 | M6 Connections | Firm email (read + drafts), CRM or sheet |
@@ -85,3 +85,9 @@ Then say **"routines done"** in your Jarvis session. It checks them and asks you
 
 **Checks:** the agent appears in Jarvis's agent registry and briefing · its Run Log gets a row per run · its
 weekly budget shows in Jarvis's digest · it reads the firm board and answers items addressed to it · talking to agents outside its chain goes through contact requests you approve.
+
+## Services and markets
+- **Services:** website development, mobile app development, web app development, SaaS, AI transformation,
+  agentic AI.
+- **Markets:** India and the Middle East. Proposals use the client's currency (INR or AED) and the Finance
+  Manager's tax rules for that country; prices always need your approval.

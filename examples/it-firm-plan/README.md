@@ -9,10 +9,9 @@ same plan in short.
 
 ```
 You (the owner)
-└── Jarvis · main agent (repo: jarvis · env: Jarvis · access to all repos)
+└── Jarvis · main agent: manages every agent, your one point of contact (repo: jarvis · env: Jarvis · access to all repos)
     ├── Personal lane (shared personal board: personal-board)
-    │   ├── Inbox agent        (agent-inbox · env Inbox)        email now, WhatsApp later
-    │   ├── Friday             (agent-friday · env Friday)      day-to-day reminders, routines, errands
+    │   ├── Friday             (agent-friday · env Friday)      personal email (WhatsApp later), reminders, routines, errands
     │   ├── Researcher         (agent-research · env Research)  consulted by CEO, Marketing, Sales, Finance
     │   ├── Teacher            (agent-teacher · env Teach)      software, mobile, IT and technology lessons
     │   └── Career Coach       (agent-career · env Career)      career map, resume, interviews, job search
@@ -76,7 +75,7 @@ a firm GitHub organisation.
 
 ## Build order
 
-1. Jarvis → 2. Personal board, Inbox agent (email), Friday → 3. Researcher, Teacher, Career Coach → 4. CEO + team board → 5. Operations, Marketing,
+1. Jarvis → 2. Personal board + Friday → 3. Researcher, Teacher, Career Coach → 4. CEO + team board → 5. Operations, Marketing,
 Sales, Finance (one at a time) → 6. Business Analyst, Cybersecurity Manager, Project Manager, Designer, System Admin → 7. first client project through the
 full flow. Each agent: interview, blueprint, "build it", one-week trial, review, then the next.
 

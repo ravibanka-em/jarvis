@@ -1,6 +1,6 @@
 # CEO agent and the firm board
 
-The CEO agent sets the firm's direction: strategy, growth plan, pipeline overview, weekly plan, approvals within the limits you set. This step also creates the **firm board**, the shared repository where all firm agents assign work and talk both ways.
+The CEO agent plans and strategises like the CEO of an IT consulting and services firm: strategy, growth plan, service and market priorities, pipeline overview, weekly plan. **It approves nothing on its own at first:** every plan, goal and decision comes to you, and only after your approval does it post the goal to the firm board. This step also creates the **firm board**, the shared repository where all firm agents assign work and talk both ways.
 
 | | |
 |---|---|
@@ -13,8 +13,8 @@ The CEO agent sets the firm's direction: strategy, growth plan, pipeline overvie
 Jarvis live. A **GitHub organisation** for the firm (github.com → your avatar → **Your organizations** →
 **New organization**; the Free plan is fine to start). Your **firm email** connected in claude.ai → Settings →
 Connectors, if you want the CEO to read it.
-> **Check:** a Claude account may connect only one account per connector type (e.g. one Gmail). If your
-> personal Inbox agent already uses Gmail, the firm email may need a different connector (e.g. a Google Workspace
+> **Check:** a Claude account may connect only one account per connector type (e.g. one Gmail). If Friday
+> already uses your personal Gmail, the firm email may need a different connector (e.g. a Google Workspace
 > or Outlook connector) or a separate setup; Jarvis will tell you what it can see.
 
 ## 1. Create the repository (about 2 minutes)
@@ -59,15 +59,15 @@ See **The firm board** at the end of this guide (do it before step 5).
 | Question | Suggested answer |
 |---|---|
 | M1 Name and purpose | CEO agent: run my IT consulting and services firm's direction and growth |
-| M3 Jobs | Weekly plan and priorities, pipeline and growth review, approving managers' proposals within limits, monthly firm report to me |
+| M3 Jobs | Firm strategy and growth plan (services: website, mobile app, web app, SaaS, AI transformation, agentic AI; markets: India and the Middle East), weekly plan and priorities, pipeline and growth review, recommendations on managers' proposals, monthly firm report to me. Everything goes to me for approval; approved goals go to the firm board |
 | M4 Instructions from | Only me |
 | M5 Memory | ★ Files in its repository |
 | M6 Connections | Firm email (read), firm calendar, CRM or a sheet of clients and leads |
 | M7 Channel | ★ Claude app |
 | M8 Schedule | 1 run a day on working days + weekly plan on Mondays |
-| M9 Always ask | ★ list, plus: prices, proposals, hiring, spending, anything sent to a client |
+| M9 Always ask | **Everything** at first: every goal, plan, priority, proposal decision, price, hire and spend. It posts goals to the firm board only with your approval ref |
 | M10 Token plan | ~6 runs/week |
-| D31 Team | Yes: **create the board now** (`firm-board`); role `ceo`, reports to owner, accepts goals from owner, may message ops-manager, marketing-manager, sales-manager, finance-manager, researcher |
+| D31 Team | Yes: **create the board now** (`firm-board`); role `ceo`, reports to owner, accepts goals from owner, may message ops-manager, marketing-manager, sales-manager, finance-manager, researcher. Every goal it posts carries your approval ref (`owner_approval`) |
 
 4. Read the blueprint, ask for changes, then say **"build it"**. Jarvis fills the repository, sets up the
    agent's memory, adds it to its agent registry and projects list (and adds it to the firm board's `chain.yaml`), and gives you the routine steps.

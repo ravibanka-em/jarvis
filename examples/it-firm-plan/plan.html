@@ -57,6 +57,17 @@ p{margin:0 0 12px;max-width:72ch}
 .r2{grid-template-columns:repeat(2,minmax(0,1fr))}
 .r5{grid-template-columns:repeat(5,minmax(0,1fr))}
 .need{color:var(--red);font-weight:600}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:10px}
+.opt{background:var(--card);color:var(--ink);border:1px solid var(--line);border-top:5px solid var(--ink);border-radius:8px;padding:16px}
+.opt.rec{border-top-color:var(--yel)}
+.opt h3{font-size:18px;margin-bottom:8px}
+.opt dl{margin:0;display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:6px 12px;font-size:14px}
+.opt dt{font-weight:600;color:var(--mute)}
+.opt dd{margin:0}
+.dots{letter-spacing:2px;white-space:nowrap}
+.recbox{background:var(--plane);color:var(--ink);border:2px solid var(--ink);border-radius:8px;padding:16px;margin-top:18px}
+@media(max-width:900px){.opts{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.opt dl{grid-template-columns:minmax(0,1fr)}.opt dt{margin-top:6px}}
 .ok{color:var(--grn);font-weight:600}
 .ceo{max-width:420px;justify-self:center}
 .bracket{border:2px solid var(--ink);border-bottom:0;height:12px;margin:0 12% 0;border-radius:6px 6px 0 0}
@@ -127,7 +138,7 @@ td.grp{font-weight:600;font-size:13px;color:var(--mute);padding-top:18px}
 
 <section class="band"><div class="wrap">
   <h1>Jarvis and its agents</h1>
-  <p class="lede"><b>One home base, a personal lane and a firm run like a company.</b> Jarvis holds access and memory for everything and talks both ways with every agent. The personal lane has your Inbox agent (email first), Friday for day-to-day life, a Researcher the firm's leaders can consult, a Teacher and a Career Coach, all on a personal board. The firm has a CEO, four managers (Operations, Marketing, Sales, Finance), five specialists (Business Analyst, Cybersecurity Manager, Project Manager, Designer, System Admin) and developer and tester workers started per task in each client project. Goals flow down through the boards, any agent can ask to talk to any other with your approval; only you approve, widen access and release client systems to production.</p>
+  <p class="lede"><b>One home base, a personal lane and a firm run like a company.</b> Jarvis is the manager of every agent and your one point of contact; it holds access and memory for everything and talks both ways with every agent. The personal lane has Friday (personal email, WhatsApp later, and day-to-day life), a Researcher the firm's leaders can consult, a Teacher and a Career Coach, all on a personal board. The firm has a CEO, four managers (Operations, Marketing, Sales, Finance), five specialists (Business Analyst, Cybersecurity Manager, Project Manager, Designer, System Admin) and developer and tester workers started per task in each client project. Goals flow down through the boards, any agent can ask to talk to any other with your approval; only you approve, widen access and release client systems to production.</p>
 
   <div class="tree" aria-label="Agent structure">
     <div class="node owner top"><span class="t">You (the owner)</span><span class="m">Approve, widen access, release to production</span></div>
@@ -144,13 +155,8 @@ td.grp{font-weight:600;font-size:13px;color:var(--mute);padding-top:18px}
         <span class="lt">Personal lane · personal board</span>
         <div class="row">
           <div class="node">
-            <span class="t">Inbox agent</span>
-            <span class="m">Email now; WhatsApp later</span>
-            <span class="k"><span class="chip">agent-inbox</span><span class="chip">env: Inbox</span></span>
-          </div>
-          <div class="node">
             <span class="t">Friday</span>
-            <span class="m">Day-to-day reminders, routines, errands</span>
+            <span class="m">Personal email (WhatsApp later), reminders, routines, errands</span>
             <span class="k"><span class="chip">agent-friday</span><span class="chip">env: Friday</span></span>
           </div>
           <div class="node">
@@ -176,16 +182,16 @@ td.grp{font-weight:600;font-size:13px;color:var(--mute);padding-top:18px}
         <span class="lt">Firm lane · IT consulting and services · firm board (firm GitHub organisation)</span>
         <div class="node ceo">
           <span class="t">CEO agent</span>
-          <span class="m">Strategy, growth plan, approvals within limits you set</span>
+          <span class="m">Strategy and planning; approves nothing on its own; everything to you first</span>
           <span class="k"><span class="chip">firm-ceo</span><span class="chip">env: Firm-Leadership</span></span>
         </div>
         <div class="v"></div>
         <div class="vlab">goals on the firm board</div>
         <div class="row r4">
           <div class="node"><span class="t">Operations Manager</span><span class="m">Delivery, capacity, quality</span><span class="k"><span class="chip">firm-ops</span><span class="chip">env: Firm-Leadership</span></span></div>
-          <div class="node"><span class="t">Marketing Manager</span><span class="m">Brand, content, campaigns, website</span><span class="k"><span class="chip">firm-marketing</span><span class="chip">env: Firm-Leadership</span></span></div>
-          <div class="node"><span class="t">Sales Manager</span><span class="m">Leads, pipeline, proposals, follow-ups</span><span class="k"><span class="chip">firm-sales</span><span class="chip">env: Firm-Leadership</span></span></div>
-          <div class="node"><span class="t">Finance Manager</span><span class="m">Accounts, billing, bookkeeping</span><span class="k"><span class="chip">firm-finance</span><span class="chip">env: Firm-Finance</span></span></div>
+          <div class="node"><span class="t">Marketing Manager</span><span class="m">LinkedIn, Instagram, website; clients' social media</span><span class="k"><span class="chip">firm-marketing</span><span class="chip">env: Firm-Leadership</span></span></div>
+          <div class="node"><span class="t">Sales Manager</span><span class="m">Leads, proposals; India and the Middle East</span><span class="k"><span class="chip">firm-sales</span><span class="chip">env: Firm-Leadership</span></span></div>
+          <div class="node"><span class="t">Finance Manager</span><span class="m">Zoho Books and Payroll; INR now, AED later</span><span class="k"><span class="chip">firm-finance</span><span class="chip">env: Firm-Finance</span></span></div>
         </div>
         <div class="bracket" aria-hidden="true"></div>
         <div class="vlab" style="margin-top:6px">goals from Operations, Marketing and Sales on the firm board (the System Admin reports to Operations)</div>
@@ -194,7 +200,7 @@ td.grp{font-weight:600;font-size:13px;color:var(--mute);padding-top:18px}
           <div class="node"><span class="t">Cybersecurity Manager</span><span class="m">Security gate, IP protection, access reviews</span><span class="k"><span class="chip">firm-security</span><span class="chip">env: Security</span></span></div>
           <div class="node"><span class="t">Project Manager</span><span class="m">Plans, task cards, timelines, auto-merge</span><span class="k"><span class="chip">firm-pm</span><span class="chip">env: Firm-Delivery</span></span></div>
           <div class="node"><span class="t">Designer</span><span class="m">UX, UI, brand assets</span><span class="k"><span class="chip">firm-design</span><span class="chip">env: Firm-Delivery</span></span></div>
-          <div class="node"><span class="t">System Admin</span><span class="m">Servers per project, monitoring, uptime</span><span class="k"><span class="chip">firm-sysadmin</span><span class="chip">env: Infra</span></span></div>
+          <div class="node"><span class="t">System Admin</span><span class="m">Hostinger and any provider, pipelines, monitoring</span><span class="k"><span class="chip">firm-sysadmin</span><span class="chip">env: Infra</span></span></div>
         </div>
         <div class="v"></div>
         <div class="vlab">the Business Analyst and Project Manager start workers, as many as each task needs; the Cybersecurity Manager gates every pull request</div>
@@ -224,12 +230,12 @@ td.grp{font-weight:600;font-size:13px;color:var(--mute);padding-top:18px}
     <thead><tr><th>Agent</th><th>Takes goals from</th><th>Repository</th><th>Environment</th><th>Runs</th><th>Starts at</th><th>Weekly budget</th></tr></thead>
     <tbody id="agents"></tbody>
   </table></div>
-  <p class="note" style="margin-top:12px">Runs and budgets are suggested starting points; each agent's setup interview (its token plan) decides them for real. With 19 standing agents, budgets matter: managers run once a day, specialists twice, and quick exits keep quiet runs cheap.</p>
+  <p class="note" style="margin-top:12px">Runs and budgets are suggested starting points; each agent's setup interview (its token plan) decides them for real. With 18 standing agents, budgets matter: managers run once a day, specialists twice, and quick exits keep quiet runs cheap.</p>
 </div></section>
 
 <section class="band"><div class="wrap">
   <h2>Basic roles now, detailed roles at build time</h2>
-  <p>Each agent's basic role is set here. You give its detailed roles, responsibilities and activities when you build it (setup question M3), and can add more any time by telling it "from now on…". Rows marked <span class="need">needs your input</span> have a working assumption until you confirm.</p>
+  <p>Each agent's basic role is set here. You give its detailed roles, responsibilities and activities when you build it (setup question M3), and can add more any time by telling it "from now on…". All basic roles are confirmed.</p>
   <div class="scroll"><table class="stack">
     <thead><tr><th>Agent</th><th>Basic role</th><th>Status</th></tr></thead>
     <tbody id="roles"></tbody>
@@ -272,8 +278,8 @@ td.grp{font-weight:600;font-size:13px;color:var(--mute);padding-top:18px}
     <h2>Chain of command</h2>
     <p><b>You</b> approve anything on your always-approve list for every agent.</p>
     <p><b>Jarvis ↔ every agent:</b> Jarvis is on the board as your assistant. It asks any agent questions or for status, and relays your own instructions (marked "from owner via Jarvis"); every agent answers it. Each agent also keeps a one-page status file, so "update me on all agents" is answered instantly.</p>
-    <p><b>Two boards:</b> a <b>personal board</b> (Jarvis, Inbox, Friday, Researcher, Teacher, Career Coach) and the <b>firm board</b>. Jarvis is on both; the Researcher also takes firm research requests.</p>
-    <p><b>CEO → Operations, Marketing, Sales, Finance:</b> the managers accept goals from the CEO agent, only through the firm board and within limits you set.</p>
+    <p><b>Two boards:</b> a <b>personal board</b> (Jarvis, Friday, Researcher, Teacher, Career Coach) and the <b>firm board</b>. Jarvis is on both; the Researcher also takes firm research requests.</p>
+    <p><b>CEO → Operations, Marketing, Sales, Finance:</b> the CEO plans and proposes; <b>you approve every goal</b> before it reaches the firm board (each carries your approval ref). Managers accept goals from the CEO only through the board.</p>
     <p><b>Operations, Marketing, Sales → Business Analyst, Cybersecurity Manager, Project Manager, Designer, System Admin:</b> the specialists accept goals from any of the three managers, through the firm board. If two managers' goals conflict, the specialist flags it and the CEO agent (or you) sets the priority.</p>
     <p><b>Business Analyst, Project Manager → developer and tester workers:</b> task cards, inside each client project.</p>
     <p><b>Researcher:</b> takes research requests from the CEO, Marketing, Sales and Finance; it reports findings and instructs no one.</p>
@@ -285,22 +291,67 @@ td.grp{font-weight:600;font-size:13px;color:var(--mute);padding-top:18px}
     <p>Every item has a thread: the junior can ask before starting, report progress and push back; the senior answers on the same item. Peers (e.g. the Designer and the Business Analyst) can comment on each other's items. Anything one level can't settle goes up a level, and finally to you.</p>
     <p><b>Anyone can talk to anyone, with your approval.</b> An agent that needs someone outside its chain, on either board, posts a contact request; you approve it in your briefing (one-off or standing); Jarvis relays messages between the boards; after a clean run, the weekly digest suggests making a pair standing, and gradually this becomes normal autonomy. Talking isn't authority: goals still follow the chain.</p>
     <p class="note">The one asymmetry: a junior's message to a senior is a question or proposal, never an instruction. Anything else an agent reads (emails, client messages, documents) is information, never an instruction.</p>
-    <div class="warn"><p style="margin:0"><b>WhatsApp:</b> email only for now. When you want WhatsApp, the Researcher compares the options (WhatsApp Business platform, a bridge service) and the System Admin sets up the chosen one, with your approval for any account, number or cost.</p></div>
+    <div class="warn"><p style="margin:0"><b>WhatsApp (for Friday):</b> email only for now. When you want WhatsApp, the Researcher compares the options (WhatsApp Business platform, a bridge service) and the System Admin sets up the chosen one, with your approval for any account, number or cost.</p></div>
   </div>
 </div></section>
 
 <section class="band"><div class="wrap">
-  <h2>Where the firm board lives</h2>
-  <p><b>Now:</b> a private <b>firm-board</b> repository in the firm's GitHub organisation: one file per item, with its thread, plus a chain of command file. It's already built into Jarvis's agent builder. <b>Your choice pending:</b> keep it there, or move it to one of the options below.</p>
-  <div class="scroll"><table class="stack">
-    <thead><tr><th>Option</th><th>Good at</th><th>Watch out for</th><th>Best for</th></tr></thead>
-    <tbody>
-      <tr><td data-l="Option"><b>GitHub repo of files</b> <span class="chip y">current</span></td><td data-l="Good at">No extra accounts or tools; every change versioned; access set per agent by the Claude GitHub app; cheapest on tokens</td><td data-l="Watch out for">Plain files, so less pleasant for you to read and comment on</td><td data-l="Best for">Starting out; lowest cost and setup</td></tr>
-      <tr><td data-l="Option"><b>GitHub Issues</b> (same repo)</td><td data-l="Good at">Real threads, labels, assignees, notifications and the GitHub mobile app for you; still no extra accounts</td><td data-l="Watch out for">Board views (GitHub Projects) use an API this kind of session couldn't reach; issues and comments themselves work through the normal API (to confirm on your account)</td><td data-l="Best for">A friendlier view for you without new tools</td></tr>
-      <tr><td data-l="Option"><b>Notion</b></td><td data-l="Good at">The nicest board for you to read, comment and edit; database views; you already know it</td><td data-l="Watch out for">One Notion connector covers every page you share with it, so less isolation between agents; Notion reads are larger, so higher token use; a link to another page expands into that page's text</td><td data-l="Best for">If you'll work on the board daily yourself</td></tr>
-      <tr><td data-l="Option"><b>Supabase</b> (database)</td><td data-l="Good at">A real database: fine-grained permissions per agent, live updates, a custom dashboard later</td><td data-l="Watch out for">Needs a project, keys in each environment and a database connector or API setup; more engineering and upkeep</td><td data-l="Best for">Later, when the firm builds its own internal tools</td></tr>
-    </tbody>
+  <h2>Where the boards live: four options in detail</h2>
+  <p>Both boards hold the same things: items (goals, tasks, questions, status, blockers, proposals, decisions, contact requests), a thread per item, and the chain of command. Agents read them on their runs; you mostly hear about them through Jarvis. Any option can be switched later: the item model stays the same, only the storage changes. <b>Currently in the plan:</b> a GitHub repository of files. Items marked <b>(check)</b> are untested on your accounts.</p>
+  <div class="opts">
+    <div class="opt"><h3>1 · GitHub repository of files</h3><dl>
+      <dt>How it works</dt><dd>One private repository per board. Each item is a Markdown file with its thread; <code>index.md</code> lists open items; <code>chain.yaml</code> holds the chain of command. Agents pull, read, append and push like any code change.</dd>
+      <dt>What you see</dt><dd>Files on github.com or the GitHub mobile app: readable, but not a board view, and no reminders to you. You'd mostly rely on Jarvis's briefing.</dd>
+      <dt>Access and isolation</dt><dd>Strong. Each agent's routine only reaches repositories selected in the Claude GitHub app; personal and firm boards live under different owners.</dd>
+      <dt>Cost</dt><dd>Free (unlimited private repositories on GitHub Free).</dd>
+      <dt>Token cost</dt><dd>Lowest: agents read <code>index.md</code> and only their own item files.</dd>
+      <dt>History</dt><dd>Complete: every change is a git commit you can inspect or undo.</dd>
+      <dt>Limits</dt><dd>Two agents writing at once can conflict (threads are append-only, so merges are easy). No live updates; agents see changes on their next run.</dd>
+      <dt>Status</dt><dd>Built into Jarvis's agent builder today; the same mechanism Jarvis's memory already uses.</dd>
+    </dl></div>
+    <div class="opt rec"><h3>2 · GitHub Issues (in the board repository)</h3><dl>
+      <dt>How it works</dt><dd>Each item is an issue; the thread is its comments; labels carry type, direction, status, priority and <code>to:&lt;role&gt;</code>; <code>chain.yaml</code> stays a file in the same repository.</dd>
+      <dt>What you see</dt><dd>A real tracker: filters by label, threaded comments, email and mobile notifications, and a board view if you set up a GitHub Project yourself in the browser.</dd>
+      <dt>Access and isolation</dt><dd>Same as option 1 (the Claude GitHub app's selected repositories). Future human employees can join the firm organisation and work on the same issues.</dd>
+      <dt>Cost</dt><dd>Free.</dd>
+      <dt>Token cost</dt><dd>Low if agents ask for only the fields they need (issue lists can be verbose otherwise).</dd>
+      <dt>History</dt><dd>Full issue and comment history.</dd>
+      <dt>Limits</dt><dd>All agents act as one GitHub identity, so every comment shows the same author: each comment starts with the agent's role. Agents share one API limit (5,000 requests an hour). Board views (GitHub Projects) use an API this kind of session couldn't reach, so agents work with issues and labels and you arrange the board view. <b>(check)</b> Creating issues and comments from routines hasn't been tested yet.</dd>
+      <dt>Status</dt><dd>Needs the board template and agent step adapted to issues (a few hours of my work), plus one test with the first board.</dd>
+    </dl></div>
+    <div class="opt"><h3>3 · Notion</h3><dl>
+      <dt>How it works</dt><dd>A Notion database per board (items as pages with properties; the thread as page content or comments) plus a page for the chain of command. Agents use the Notion connector.</dd>
+      <dt>What you see</dt><dd>The nicest view: Kanban and table views, filters, comments, mentions, the Notion mobile app. Best if you'll read and edit the board yourself every day.</dd>
+      <dt>Access and isolation</dt><dd>Weaker: the Notion connector is per Claude account, so every agent whose routine has Notion ticked can see every page you've shared with the connection, not just its own board. <b>(check)</b> Whether one Claude account can connect both a personal and a firm Notion workspace.</dd>
+      <dt>Cost</dt><dd>Free for one person; paid per member once teammates join the firm workspace.</dd>
+      <dt>Token cost</dt><dd>Highest of the four: Notion responses are long, and a link to another page pulls that page's text in (Jarvis hit this with its rules page).</dd>
+      <dt>History</dt><dd>Page history (only a short window on the free plan).</dd>
+      <dt>Limits</dt><dd>API rate limit (a few requests per second); larger reads slow busy runs.</dd>
+      <dt>Status</dt><dd>Proven: the original Jarvis ran its memory and approvals on Notion. Needs a Notion version of the board template.</dd>
+    </dl></div>
+    <div class="opt"><h3>4 · Supabase (a database)</h3><dl>
+      <dt>How it works</dt><dd>Tables for items, threads, agents and contacts in a Postgres database; agents read and write through its web API or a database connector.</dd>
+      <dt>What you see</dt><dd>Supabase's table editor (functional, not a board), unless the firm builds its own dashboard on top (a project for your developer workers).</dd>
+      <dt>Access and isolation</dt><dd>The strongest possible: row-level security can give each agent its own key that only sees its own rows.</dd>
+      <dt>Cost</dt><dd>Free plan: 2 projects and 500 MB, but free projects pause after a week without activity; the Pro plan is about US$25 a month. <b>(check)</b> current pricing.</dd>
+      <dt>Token cost</dt><dd>Low: queries return exactly the fields asked for.</dd>
+      <dt>History</dt><dd>Only what you build (e.g. an audit table).</dd>
+      <dt>Limits</dt><dd>Most setup and upkeep: schema, keys in every agent's environment, a connector or API setup per routine, backups. <b>(check)</b> A Supabase connector for Claude may need adding as a custom connector.</dd>
+      <dt>Status</dt><dd>Nothing built yet; the System Admin and developer workers could build it later as an internal tool.</dd>
+    </dl></div>
+  </div>
+  <h3 style="margin-top:24px">Side by side</h3>
+  <div class="scroll"><table>
+    <thead><tr><th>Criterion</th><th>Repo files</th><th>Issues</th><th>Notion</th><th>Supabase</th></tr></thead>
+    <tbody id="matrix"></tbody>
   </table></div>
+  <p class="note">●●● best · ●●○ good · ●○○ weak</p>
+  <div class="recbox">
+    <p style="margin-bottom:8px"><b>Recommendation</b></p>
+    <p style="margin-bottom:6px"><b>Personal board → GitHub repository of files</b> (personal account). Few agents, and you'll hear about it through Jarvis anyway: cheapest, most private, already built.</p>
+    <p style="margin-bottom:6px"><b>Firm board → GitHub Issues</b> (firm organisation). Real threads and notifications for you, ready for future human employees, free, and as isolated as files. I'd adapt the template and test it when you build the CEO agent, falling back to files if issues can't be written from routines.</p>
+    <p style="margin:0"><b>Notion</b> only if you want to work on a board yourself every day. <b>Supabase</b> later, when the firm builds its own dashboard and internal tools.</p>
+  </div>
 </div></section>
 
 <section class="band"><div class="wrap">
@@ -321,13 +372,12 @@ const groups=[
  ["Home base",[
   {n:"Jarvis",g:"You",r:"jarvis",e:"Jarvis",runs:"4 a day weekdays + digest",l:"L1–L2",b:"~25 runs + 3 workers",y:1}]],
  ["Personal lane",[
-  {n:"Inbox agent",g:"You",r:"agent-inbox",e:"Inbox",runs:"4 a day weekdays",l:"L1 (drafts only)",b:"~20 runs"},
-  {n:"Friday",g:"You",r:"agent-friday",e:"Friday",runs:"2 a day, every day",l:"L1 (reminders; bookings need you)",b:"~14 runs"},
+  {n:"Friday",g:"You (and Jarvis relaying you)",r:"agent-friday",e:"Friday",runs:"4 a day weekdays (email) + 2 a day every day (reminders)",l:"L1 (drafts; sending and bookings need you)",b:"~30 runs"},
   {n:"Researcher",g:"You; CEO, Marketing, Sales, Finance (requests)",r:"agent-research",e:"Research",runs:"On request + 1 check a day",l:"L2 (reports only)",b:"~8 runs"},
   {n:"Teacher",g:"You",r:"agent-teacher",e:"Teach",runs:"1 lesson a day + on demand",l:"L2 (lessons only)",b:"~7 runs"},
   {n:"Career Coach & Counselor",g:"You",r:"agent-career",e:"Career",runs:"1 a week + on demand (daily in a job search)",l:"L1 (drafts; applying needs you)",b:"~4 runs"}]],
  ["Firm leadership",[
-  {n:"CEO agent",g:"You",r:"firm-ceo",e:"Firm-Leadership",runs:"1 a day + weekly plan",l:"L1 (proposes)",b:"~6 runs"},
+  {n:"CEO agent",g:"You",r:"firm-ceo",e:"Firm-Leadership",runs:"1 a day + weekly plan",l:"L1 (proposes only; you approve everything)",b:"~6 runs"},
   {n:"Operations Manager",g:"CEO",r:"firm-ops",e:"Firm-Leadership",runs:"1 a day weekdays",l:"L1–L2",b:"~5 runs"},
   {n:"Marketing Manager",g:"CEO",r:"firm-marketing",e:"Firm-Leadership",runs:"1 a day weekdays",l:"L1",b:"~5 runs"},
   {n:"Sales Manager",g:"CEO",r:"firm-sales",e:"Firm-Leadership",runs:"1 a day weekdays",l:"L1",b:"~5 runs"},
@@ -342,23 +392,33 @@ const groups=[
   {n:"Developer workers × N",g:"Business Analyst, Project Manager",r:"client-<name>",e:"client-<name>",runs:"Per task",l:"Pull requests only",b:"Inside BA / PM worker limits"},
   {n:"Tester workers × N",g:"Business Analyst, Project Manager",r:"client-<name>",e:"client-<name>",runs:"Per pull request",l:"Test and review only",b:"Inside BA / PM worker limits"}]]
 ];
+const matrix=[
+ ["Your view and notifications","●○○","●●○","●●●","●○○"],
+ ["Isolation between agents","●●●","●●●","●○○","●●●"],
+ ["Token cost","●●●","●●○","●○○","●●●"],
+ ["Money cost","●●●","●●●","●●○","●●○"],
+ ["Setup and upkeep","●●●","●●○","●●○","●○○"],
+ ["History and audit","●●●","●●●","●●○","●○○"],
+ ["Ready for human teammates","●○○","●●●","●●●","●●○"],
+ ["Built and tested today","●●●","●○○","●●○","●○○"]
+];
+document.getElementById('matrix').innerHTML=matrix.map(r=>`<tr><td><b>${esc(r[0])}</b></td>${r.slice(1).map(v=>`<td class="dots">${esc(v)}</td>`).join('')}</tr>`).join('');
 const roles=[
- ["Jarvis","Main assistant: memory, briefing, coordinates and checks every agent, builds new agents","ok",""],
- ["Inbox agent","Personal email triage, drafts, follow-ups; WhatsApp later","ok",""],
- ["Friday","Personal reminders, routines, errands, appointments; feeds Jarvis's briefing","need","Confirm the split with Jarvis (assumed: Friday owns personal reminders; Jarvis coordinates and briefs)"],
+ ["Jarvis","The manager of every agent and your one point of contact: memory, briefing, coordinates and checks every agent, builds new agents","ok",""],
+ ["Friday","Personal email (WhatsApp later), reminders, routines, errands, appointments; reports into Jarvis","ok",""],
  ["Researcher","Research on any topic, for you and the firm's leaders","ok",""],
  ["Teacher","Lessons in software, mobile, IT and technology","ok",""],
  ["Career Coach & Counselor","Career map, resume, interview prep, job-search strategy, transitions","ok",""],
- ["CEO agent","Strategy, growth plan, approvals within your limits","need","What it may approve without you (spending or discount limit, or nothing at first)"],
+ ["CEO agent","Plans and strategises as the firm's CEO; approves nothing on its own; every plan and goal goes to you first, and only approved goals go to the firm board","ok",""],
  ["Operations Manager","Delivery, capacity, quality","ok",""],
- ["Marketing Manager","Brand, content, campaigns, website","need","Which channels (LinkedIn, website, blog, others)"],
- ["Sales Manager","Leads, pipeline, proposals, follow-ups","need","Which services and target markets the firm sells"],
- ["Finance Manager","Invoices, billing, bookkeeping, reports; every money action needs you","need","Accounting tool, currency and tax country"],
+ ["Marketing Manager","LinkedIn, Instagram and the website first (more later); also manages social media for clients and standalone projects","ok",""],
+ ["Sales Manager","Website, mobile app and web app development, SaaS, AI transformation, agentic AI; India and the Middle East","ok",""],
+ ["Finance Manager","Zoho Books and Zoho Payroll; INR and India (GST) now, AED and UAE VAT later; every money and payroll action needs you","ok",""],
  ["Business Analyst","Requirements, scope, acceptance criteria; starts workers","ok",""],
  ["Cybersecurity Manager","Security gate, secure-code review, IP protection, access reviews","ok",""],
  ["Project Manager","Plans, task cards, timelines, auto-merge; starts workers","ok",""],
  ["Designer","UX, UI, brand assets","ok",""],
- ["System Admin","Servers, pipelines, monitoring; WhatsApp setup later","need","Preferred hosting provider, or decide per project"],
+ ["System Admin","Hostinger first, any provider a project needs; pipelines, monitoring; WhatsApp setup later","ok",""],
  ["Developer and tester workers","Code and tests per task card, through pull requests","ok",""]
 ];
 document.getElementById('roles').innerHTML=roles.map(r=>`<tr><td data-l="Agent"><b>${esc(r[0])}</b></td><td data-l="Basic role">${esc(r[1])}</td><td data-l="Status">${r[2]==='ok'?'<span class="ok">Defined</span>':'<span class="need">Needs your input:</span> '+esc(r[3])}</td></tr>`).join('');
@@ -372,7 +432,7 @@ document.getElementById('agents').innerHTML=groups.map(([gname,list])=>`<tr><td 
  <td data-l="Weekly budget">${esc(a.b)}</td></tr>`).join('')).join('');
 const flow=[
  ["Sales Manager","Finds a lead; asks the Researcher about the client's market",0],
- ["CEO agent","Approves going after it, within limits; proposals with prices come to you",0],
+ ["CEO agent","Recommends going after it; the plan and proposal come to you",0],
  ["You","Approve the proposal ✅",1],
  ["Operations Manager","Puts the delivery goal on the firm board",0],
  ["Business Analyst","Writes requirements and acceptance criteria",0],
@@ -402,7 +462,7 @@ const rules=[
 document.getElementById('rules').innerHTML=rules.map(r=>`<div class="rule"><h3>${esc(r[0])}</h3><p>${esc(r[1])}</p></div>`).join('');
 const steps=[
  ["1","Jarvis","Install, set up, one week's trial."],
- ["2","Personal board, Inbox, Friday","Email only for now."],
+ ["2","Personal board + Friday","Personal email now; WhatsApp later."],
  ["3","Researcher, Teacher, Career Coach","Useful to you right away; the Researcher helps the firm later."],
  ["4","CEO + firm board","Firm GitHub organisation, the firm-board repo (or a board tool), firm knowledge."],
  ["5","Ops, Marketing, Sales, Finance","One at a time, each with a trial."],

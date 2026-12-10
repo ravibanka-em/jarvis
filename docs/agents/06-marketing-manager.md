@@ -1,6 +1,6 @@
 # Marketing Manager
 
-Builds the firm's brand and demand: content, campaigns, website, social. Takes goals from the CEO; consults the Researcher; gives goals to the specialists (e.g. the Designer for brand assets, the System Admin for the website).
+Builds the firm's brand and demand, starting with **LinkedIn, Instagram and the firm's website** (more channels added as needed), and also **manages social media for clients and standalone projects** as a service. Takes goals from the CEO; consults the Researcher; gives goals to the specialists (e.g. the Designer for assets, the System Admin for the website).
 
 | | |
 |---|---|
@@ -52,11 +52,11 @@ organisation (step 2), so this agent's routines can read and write it. Do this o
 
 | Question | Suggested answer |
 |---|---|
-| M1 Name and purpose | Marketing Manager: builds the firm's brand and demand: content, campaigns, website, social |
-| M3 Jobs | Marketing plan and calendar, content drafts for approval, campaign ideas, website updates through the specialists, monthly marketing report |
+| M1 Name and purpose | Marketing Manager: builds the firm's brand and demand, starting with **linkedin, instagram and the firm's website** (more channels added as needed), and also **manages social media for clients and standalone projects** as a service |
+| M3 Jobs | Marketing plan and content calendar for LinkedIn, Instagram and the website; post and campaign drafts for approval; website updates through the specialists; social media management for clients and standalone projects (each client's accounts kept separate); monthly marketing report |
 | M4 Instructions from | Me; goals from the CEO agent through the firm board |
 | M5 Memory | ★ Files in its repository |
-| M6 Connections | Firm email (read), social or website tools if connected |
+| M6 Connections | Firm email (read); LinkedIn, Instagram (e.g. via Meta Business Suite) or a scheduling tool if connected; each client's social accounts only through that client's own environment |
 | M7 Channel | ★ Claude app |
 | M8 Schedule | 1 run a day on working days |
 | M9 Always ask | ★ list, plus: anything sent to a client or published |
@@ -85,3 +85,10 @@ Then say **"routines done"** in your Jarvis session. It checks them and asks you
 
 **Checks:** the agent appears in Jarvis's agent registry and briefing · its Run Log gets a row per run · its
 weekly budget shows in Jarvis's digest · it reads the firm board and answers items addressed to it · talking to agents outside its chain goes through contact requests you approve.
+
+## Clients' and standalone projects' social media
+- **Each client's accounts stay separate:** connect them only through that client's own environment
+  (`client-<name>`), never the firm's. A standalone project gets its own environment the same way.
+- **Every post, reply and ad needs approval:** yours at first; later the client's, if you agree a workflow.
+- **Ads and paid boosts** always need your approval for the budget.
+- **New channels** (YouTube, X, Facebook…) are added when you say so: tell the Marketing Manager "add <channel>".

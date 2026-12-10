@@ -1,6 +1,6 @@
 # Jarvis (main agent)
 
-Your main agent and home base: memory, the list of projects it may work in, the registry of every agent it
+Your main agent and home base: the **manager of all other agents** and your one point of contact. Memory, the list of projects it may work in, the registry of every agent it
 builds, your daily briefing, health checks and token budgets for all agents.
 
 | | |
@@ -20,8 +20,8 @@ the Claude GitHub app installed on the organisation (see below), not by living t
 Follow **[docs/install.md](../install.md)**: it is the full step-by-step guide for Jarvis. While you do:
 
 1. **Part A, step 4:** **Owner = your personal account**, **Private**.
-2. **Part B1, step 8 (Claude GitHub app on your personal account):** select `jarvis`, plus `agent-inbox` and
-   `agent-research` once you create them.
+2. **Part B1, step 8 (Claude GitHub app on your personal account):** select `jarvis`, plus `personal-board` and each
+   personal agent's repository (`agent-friday`, `agent-research`, …) as you create them.
 3. **Part B2:** create the `Jarvis` environment.
 4. **Part D:** in setup, choice **D31 (projects)**: start with ★ none. Each agent's guide adds its repository to
    Jarvis's projects list when it's built.

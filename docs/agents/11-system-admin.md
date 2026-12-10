@@ -1,6 +1,6 @@
 # System Admin
 
-Sets up servers for each client project, builds and maintains each project's CI/CD pipeline, monitors websites and servers, and helps set up WhatsApp later. Reports to Operations; also takes goals from Marketing and Sales.
+Sets up and manages hosting for the firm and each client project, starting with **Hostinger** (the firm's own website and initial projects) and handling whatever provider a client or project needs; builds and maintains each project's CI/CD pipeline; monitors websites and servers; and helps set up WhatsApp later. Reports to Operations; also takes goals from Marketing and Sales.
 
 | | |
 |---|---|
@@ -57,11 +57,11 @@ organisation (step 2), so this agent's routines can read and write it. Do this o
 
 | Question | Suggested answer |
 |---|---|
-| M1 Name and purpose | System Admin: sets up servers for each client project, builds and maintains each project's ci/cd pipeline, monitors websites and servers, and helps set up whatsapp later |
-| M3 Jobs | Server setup per project, CI/CD pipeline per client repository, uptime monitoring (reads alerts from a monitoring service), deploys to staging, production releases after your one click |
+| M1 Name and purpose | System Admin: sets up and manages hosting for the firm and each client project, starting with **hostinger** (the firm's own website and initial projects) and handling whatever provider a client or project needs; builds and maintains each project's ci/cd pipeline; monitors websites and servers; and helps set up whatsapp later |
+| M3 Jobs | Hosting setup and management on Hostinger and any other provider a project needs (one provider's access per project environment), CI/CD pipeline per client repository, uptime monitoring (reads alerts from a monitoring service), deploys to staging, production releases after your one click, provider documentation per project |
 | M4 Instructions from | Me; goals from the Operations, Marketing and Sales managers through the firm board |
 | M5 Memory | ★ Files in its repository |
-| M6 Connections | GitHub (client repositories), monitoring service alerts (email), hosting provider (via keys in each project's environment) |
+| M6 Connections | GitHub (client repositories), monitoring service alerts (email), hosting providers such as Hostinger (API access per project environment) |
 | M7 Channel | ★ Claude app |
 | M8 Schedule | 2 runs a day on working days |
 | M9 Always ask | ★ list, plus: any server, security or database change; production releases |

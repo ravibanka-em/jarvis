@@ -1,6 +1,6 @@
 # Finance Manager (accounts, billing, bookkeeping)
 
-Runs the firm's money: invoices and billing, payment reminders, expenses, bookkeeping and monthly reports. Works alongside Operations, Marketing and Sales, reporting to the CEO. Every money action needs your approval.
+Runs the firm's money in **Zoho Books** and **Zoho Payroll**: invoices and billing, payment reminders, expenses, bookkeeping, payroll preparation and monthly reports, in **INR under Indian tax (GST)** at first, adding **AED and UAE VAT** later. Works alongside Operations, Marketing and Sales, reporting to the CEO. Every money and payroll action needs your approval.
 
 | | |
 |---|---|
@@ -11,9 +11,9 @@ Runs the firm's money: invoices and billing, payment reminders, expenses, bookke
 
 ## Before you start
 The CEO agent and firm board built ([04-ceo-and-board.md](04-ceo-and-board.md)). An accounting tool for the
-firm (e.g. Xero, QuickBooks, Zoho Books, or a spreadsheet to start), connected in claude.ai → Settings →
-Connectors if a connector exists; otherwise the System Admin helps you add its API key to the **Firm-Finance**
-environment as a secure network secret.
+firm: **Zoho Books** and **Zoho Payroll**, connected in claude.ai → Settings → Connectors (a Zoho connector
+signed in as **you or a finance user**, never someone else's account), or, if no connector covers them, their API
+access added to the **Firm-Finance** environment as a secure network secret (the System Admin gives you the steps).
 
 ## 1. Create the repository (about 2 minutes)
 1. Go to **github.com/new** (signed in as yourself).
@@ -60,13 +60,13 @@ organisation (step 2), so this agent's routines can read and write it. Do this o
 | Question | Suggested answer |
 |---|---|
 | M1 Name and purpose | Finance Manager: accounts, invoicing, billing, bookkeeping and monthly financial reports for the firm |
-| M3 Jobs | Draft invoices for won and delivered work, payment reminders, record expenses and receipts, monthly bookkeeping and P&L summary, cash-flow warnings |
+| M3 Jobs | Draft invoices in Zoho Books for won and delivered work (GST-compliant, INR), payment reminders, record expenses and receipts, monthly bookkeeping and P&L summary, payroll preparation in Zoho Payroll, cash-flow warnings. Later: AED invoices and UAE VAT when the firm starts operating there |
 | M4 Instructions from | Me; goals from the CEO agent through the firm board |
 | M5 Memory | ★ Files in its repository (no card numbers or passwords, ever) |
-| M6 Connections | Accounting tool (or sheet), firm email (read + drafts). Read only for any bank feed |
+| M6 Connections | Zoho Books, Zoho Payroll, firm email (read + drafts). Read only for any bank feed. Payroll data (salaries, personal details) stays in Zoho Payroll, never copied into its files |
 | M7 Channel | ★ Claude app |
 | M8 Schedule | 1 run a day on working days + monthly close |
-| M9 Always ask | ★ list, plus: **every** invoice, payment, refund, price, tax or bank action; it drafts, you approve |
+| M9 Always ask | ★ list, plus: **every** invoice, payment, refund, price, tax filing, payroll run or bank action; it drafts, you approve |
 | M10 Token plan | ~6 runs/week |
 | D31 Team | Yes, board `firm-board`; role `finance-manager`, reports to ceo, accepts goals from ceo, may message ops-manager, marketing-manager, sales-manager, project-manager, researcher |
 
@@ -80,8 +80,8 @@ only the listed connectors (untick the rest).
 
 | Routine | Schedule (your time zone) | Model | Connectors |
 |---|---|---|---|
-| Finance run | Mon–Fri 16:00 | Capable | Accounting tool, firm email |
-| Monthly close | 1st working day of the month, 10:00 | Capable | Same |
+| Finance run | Mon–Fri 16:00 | Capable | Zoho Books, firm email |
+| Monthly close and payroll prep | 1st working day of the month, 10:00 | Capable | Zoho Books, Zoho Payroll |
 
 Then say **"routines done"** in your Jarvis session. It checks them and asks you to press **Run now** once on each
 (dry runs: nothing is sent until go-live).
@@ -99,4 +99,9 @@ weekly budget shows in Jarvis's digest · it reads the firm board and answers it
   approve each one (a `J-n` approval ref).
 - Sales tells it about won deals and the Project Manager about delivered milestones, on the board; it drafts the
   matching invoices.
-- Tax and legal questions are flagged for you or your accountant; it never gives a final answer on them.
+- Tax and legal questions are flagged for you or your accountant; it never gives a final answer on them (GST now,
+  UAE VAT later).
+- Payroll: it prepares runs and payslip checks in Zoho Payroll; you approve every run. Salary and personal data
+  never leave Zoho Payroll.
+- Currency: INR at first; when the UAE entity starts, Jarvis helps you add AED, UAE VAT and the new organisation
+  in Zoho Books with the Finance Manager.
