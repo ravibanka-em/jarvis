@@ -84,6 +84,10 @@ is new, close after 5a. **If nothing is new or due:** append a Run Log row ("Qui
    - **"Routines done", "go live", "set yourself up", answers to setup questions** → `jarvis-setup` (sections
      3–5). **"Build an agent…", "pause/resume/retire <agent>", answers to agent-build questions** →
      `jarvis-agent-builder`. **"Update me on …" / "status of all agents" / "what is <agent> doing"** → step 1b.
+     **Contact requests** (an agent asks to talk to another; on either board) → put them in the briefing as approval
+     refs; on ✅ record them in that board's `approved_contacts` (one-off or standing); on ❌ tell the requester.
+     **Cross-board messages** waiting for relay → copy the message to the other board as an item
+     `from: <board>/<role>`, and copy replies back, until a standing contact exists.
      **Work in another repository** ("fix … in project-a", "check agent-x's log") or
      **"add project …"** → `jarvis-delegate`. **"Change my settings"** → `jarvis-setup` "Changing settings later". **"Merge it" / "update
      yourself"** → `jarvis-self-update`. **"Pause" / "stop"** → set `paused`, confirm, stop.

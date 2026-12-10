@@ -45,7 +45,7 @@ agents:
     title: Business Analyst
     reports_to: ops-manager
     accepts_goals_from: [ops-manager, marketing-manager, sales-manager]
-    may_message: [project-manager, designer, system-admin]
+    may_message: [project-manager, cybersecurity-manager, designer, system-admin]
     starts_workers: [developer, tester]
 
   project-manager:
@@ -54,6 +54,13 @@ agents:
     accepts_goals_from: [ops-manager, marketing-manager, sales-manager]
     may_message: [business-analyst, designer, system-admin]
     starts_workers: [developer, tester]
+
+  cybersecurity-manager:
+    title: Cybersecurity Manager (secure code, IP protection, security gate)
+    reports_to: ops-manager
+    accepts_goals_from: [ops-manager, marketing-manager, sales-manager]
+    may_message: [business-analyst, project-manager, designer, system-admin]
+    starts_workers: [security-reviewer]
 
   designer:
     title: Designer
@@ -73,6 +80,12 @@ agents:
     accepts_goals_from: [owner]
     accepts_requests_from: [ceo, marketing-manager, sales-manager, finance-manager]   # research-request items only
     may_message: [ceo, marketing-manager, sales-manager]
+
+# Talking to anyone (beyond may_message): an agent posts a contact-request; the owner approves it (via Jarvis).
+# Approved contacts are recorded here. Scope: one-off (a single item) or standing (until revoked).
+contact_policy: ask-owner          # ask-owner (start) | standing-allowed (owner raises it later, per pair or per agent)
+approved_contacts: []              # e.g. - {from: sales-manager, to: finance-manager, scope: standing, approved: J-31, date: 2027-01-12}
+cross_board: relay-via-jarvis      # messages to agents on another board go through Jarvis until a standing contact exists
 
 conflicts:
   resolver: ceo                    # who settles clashing goals between managers; escalate to owner if unsure

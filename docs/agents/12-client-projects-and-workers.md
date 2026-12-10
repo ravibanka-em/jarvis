@@ -40,8 +40,9 @@ client-<name>"**. Then put a `goal` on the firm board (or ask the Operations Man
 client-<name> project."** From there the System Admin and Project Manager take over:
 
 ## 5. Pipeline and protection (System Admin, with a few clicks from you)
-The System Admin writes the CI/CD pipeline (GitHub Actions) into the repository: build, tests, lint, type
-checks, security scan, preview deploy and smoke tests, the AI review step, auto-merge into staging, staging
+The System Admin writes the CI/CD pipeline (GitHub Actions) into the repository, with the **Cybersecurity
+Manager's security gate** as required checks (code scan, dependency and licence check, secret scan): build,
+tests, lint, type checks, security gate, preview deploy and smoke tests, the AI review step, auto-merge into staging, staging
 deploy, and a production deploy with your approval. Then it gives you these settings to click, in the
 repository's **Settings**:
 1. **General → Pull Requests → Allow auto-merge:** on.

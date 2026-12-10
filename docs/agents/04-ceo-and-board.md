@@ -52,7 +52,9 @@ See **The firm board** at the end of this guide (do it before step 5).
 1. Open a session on **your Jarvis repository** (claude.ai/code or the mobile app), environment **Jarvis**.
 2. Say: **"Build an agent for the CEO of my IT consulting and services firm, and create the firm board. I've already created the repository <org>/firm-ceo
    and the environment Firm-Leadership."**
-3. Jarvis asks the 11 required questions, then up to 31 choices. Suggested answers for this agent:
+3. Jarvis asks the 11 required questions, then up to 31 choices. Suggested answers for this agent (its **basic
+   role**; give your **detailed roles, responsibilities and activities** at M3, or add them later by telling the
+   agent "from now on…"):
 
 | Question | Suggested answer |
 |---|---|
@@ -89,7 +91,7 @@ Then say **"routines done"** in your Jarvis session. It checks them and asks you
 3. Only after that review, start the next agent in the [build order](README.md#build-order).
 
 **Checks:** the agent appears in Jarvis's agent registry and briefing · its Run Log gets a row per run · its
-weekly budget shows in Jarvis's digest · it reads the firm board and answers items addressed to it.
+weekly budget shows in Jarvis's digest · it reads the firm board and answers items addressed to it · talking to agents outside its chain goes through contact requests you approve.
 
 ## The firm board (created in this step)
 1. **Create it yourself first**, like step 1: Owner = **your organisation**, name `firm-board`, Private, empty.

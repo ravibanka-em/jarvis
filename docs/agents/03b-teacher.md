@@ -39,11 +39,18 @@ The Claude GitHub app is installed **separately** on your personal account and o
    specific websites: add them under **Allowed domains** only when a lesson needs them.
 5. Save.
 
-## 4. Build it with Jarvis (about 20–30 minutes)
+## 4. Give it the personal board
+The personal board repository (`personal-board`, on your personal account) must also be selected in the Claude
+GitHub app on your personal account (step 2), so this agent's routines can read and write it. Do this once; it
+covers all personal agents.
+
+## 5. Build it with Jarvis (about 20–30 minutes)
 1. Open a session on **your Jarvis repository** (claude.ai/code or the mobile app), environment **Jarvis**.
 2. Say: **"Build an agent for a teacher to help me learn software development, mobile app development, IT and general technology. I've already created the repository <you>/agent-teacher
    and the environment Teach."**
-3. Jarvis asks the 11 required questions, then up to 31 choices. Suggested answers for this agent:
+3. Jarvis asks the 11 required questions, then up to 31 choices. Suggested answers for this agent (its **basic
+   role**; give your **detailed roles, responsibilities and activities** at M3, or add them later by telling the
+   agent "from now on…"):
 
 | Question | Suggested answer |
 |---|---|
@@ -57,12 +64,12 @@ The Claude GitHub app is installed **separately** on your personal account and o
 | M9 Always ask | ★ list, plus: creating repositories or accounts, anything that costs money |
 | M10 Token plan | ~7 runs/week + on-demand sessions |
 | D7 Learning | ★ all: it adapts lessons from my quiz results and feedback |
-| D31 Team | ★ No; it may consult the Researcher through Jarvis for current information |
+| D31 Team | Personal board: role `teacher`, reports to owner, may message jarvis, researcher, career-coach |
 
 4. Read the blueprint, ask for changes, then say **"build it"**. Jarvis fills the repository, sets up the
-   agent's memory, adds it to its agent registry and projects list, and gives you the routine steps.
+   agent's memory, adds it to its agent registry and projects list (and adds it to the personal board's `chain.yaml`), and gives you the routine steps.
 
-## 5. Create its routines (about 5 minutes)
+## 6. Create its routines (about 5 minutes)
 At **claude.ai/code/routines → New routine**, once per routine below. Paste the prompt Jarvis gives you (it's
 also in the agent's `docs/routines/`), choose repository **<you>/agent-teacher**, environment **Teach**, and tick
 only the listed connectors (untick the rest).
@@ -74,13 +81,13 @@ only the listed connectors (untick the rest).
 Then say **"routines done"** in your Jarvis session. It checks them and asks you to press **Run now** once on each
 (dry runs: nothing is sent until go-live).
 
-## 6. Trial and go-live
+## 7. Trial and go-live
 1. Watch the dry runs; when they look right, open a session on **<you>/agent-teacher** and say **"go live"**.
 2. One week at low autonomy (drafts and proposals only), then a review in Jarvis's weekly digest.
 3. Only after that review, start the next agent in the [build order](README.md#build-order).
 
 **Checks:** the agent appears in Jarvis's agent registry and briefing · its Run Log gets a row per run · its
-weekly budget shows in Jarvis's digest.
+weekly budget shows in Jarvis's digest · it reads the personal board and answers items addressed to it · talking to agents outside its chain goes through contact requests you approve.
 
 ## Using it
 - **Start a topic:** open a session on `agent-teacher` and say e.g. **"Teach me React Native from scratch; I have

@@ -55,6 +55,9 @@ p{margin:0 0 12px;max-width:72ch}
 .r3{grid-template-columns:repeat(3,minmax(0,1fr))}
 .r4{grid-template-columns:repeat(4,minmax(0,1fr))}
 .r2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.r5{grid-template-columns:repeat(5,minmax(0,1fr))}
+.need{color:var(--red);font-weight:600}
+.ok{color:var(--grn);font-weight:600}
 .ceo{max-width:420px;justify-self:center}
 .bracket{border:2px solid var(--ink);border-bottom:0;height:12px;margin:0 12% 0;border-radius:6px 6px 0 0}
 .bracket.up{border-top:0;border-bottom:2px solid var(--ink);border-radius:0 0 6px 6px}
@@ -116,14 +119,15 @@ td.grp{font-weight:600;font-size:13px;color:var(--mute);padding-top:18px}
 .steps p{font-size:14px;color:var(--mute);margin:6px 0 0}
 
 @media(max-width:1000px){.steps{grid-template-columns:minmax(0,1fr)}.steps li{border-top:0;border-left:6px solid var(--line);padding:4px 0 14px 14px}.steps li:first-child{border-left-color:var(--yel)}.grid2{grid-template-columns:minmax(0,1fr)}.lanes{grid-template-columns:minmax(0,1fr)}.lane.personal{order:2}}
-@media(max-width:760px){.r4{grid-template-columns:repeat(2,minmax(0,1fr))}.stages{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:520px){.r3,.r4,.r2{grid-template-columns:minmax(0,1fr)}.bracket{display:none}}
+@media(max-width:1100px){.r5{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:760px){.r4,.r5{grid-template-columns:repeat(2,minmax(0,1fr))}.stages{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.r3,.r4,.r5,.r2{grid-template-columns:minmax(0,1fr)}.bracket{display:none}}
 @media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0;text-align:right}.stack td::before{content:attr(data-l);color:var(--mute);font-size:12px;flex:0 0 7.5em;text-align:left}.stack td.grp{display:block;text-align:left}.stack td.grp::before{content:none}.flow li{grid-template-columns:1.8em minmax(0,1fr)}.flow li .what{grid-column:2}}
 </style>
 
 <section class="band"><div class="wrap">
   <h1>Jarvis and its agents</h1>
-  <p class="lede"><b>One home base, a personal lane and a firm run like a company.</b> Jarvis holds access and memory for everything and talks both ways with every agent. The personal lane has your Inbox agent (email first), a Researcher the firm's leaders can consult, and a Teacher for you. The firm has a CEO, four managers (Operations, Marketing, Sales, Finance), four specialists (Business Analyst, Project Manager, Designer, System Admin) and developer and tester workers started per task in each client project. Goals flow down through a shared firm board; only you approve, widen access and release client systems to production.</p>
+  <p class="lede"><b>One home base, a personal lane and a firm run like a company.</b> Jarvis holds access and memory for everything and talks both ways with every agent. The personal lane has your Inbox agent (email first), Friday for day-to-day life, a Researcher the firm's leaders can consult, a Teacher and a Career Coach, all on a personal board. The firm has a CEO, four managers (Operations, Marketing, Sales, Finance), five specialists (Business Analyst, Cybersecurity Manager, Project Manager, Designer, System Admin) and developer and tester workers started per task in each client project. Goals flow down through the boards, any agent can ask to talk to any other with your approval; only you approve, widen access and release client systems to production.</p>
 
   <div class="tree" aria-label="Agent structure">
     <div class="node owner top"><span class="t">You (the owner)</span><span class="m">Approve, widen access, release to production</span></div>
@@ -137,12 +141,17 @@ td.grp{font-weight:600;font-size:13px;color:var(--mute);padding-top:18px}
     <div class="vlab">builds every agent; two-way with all of them: asks questions, gets status, relays your instructions</div>
     <div class="lanes">
       <div class="lane personal">
-        <span class="lt">Personal lane</span>
+        <span class="lt">Personal lane · personal board</span>
         <div class="row">
           <div class="node">
             <span class="t">Inbox agent</span>
             <span class="m">Email now; WhatsApp later</span>
             <span class="k"><span class="chip">agent-inbox</span><span class="chip">env: Inbox</span></span>
+          </div>
+          <div class="node">
+            <span class="t">Friday</span>
+            <span class="m">Day-to-day reminders, routines, errands</span>
+            <span class="k"><span class="chip">agent-friday</span><span class="chip">env: Friday</span></span>
           </div>
           <div class="node">
             <span class="t">Researcher</span>
@@ -154,12 +163,17 @@ td.grp{font-weight:600;font-size:13px;color:var(--mute);padding-top:18px}
             <span class="m">Lessons in software, mobile, IT and technology</span>
             <span class="k"><span class="chip">agent-teacher</span><span class="chip">env: Teach</span></span>
           </div>
+          <div class="node">
+            <span class="t">Career Coach &amp; Counselor</span>
+            <span class="m">Career map, resume, interviews, job search</span>
+            <span class="k"><span class="chip">agent-career</span><span class="chip">env: Career</span></span>
+          </div>
         </div>
         <div class="consult">The Researcher is consulted by the CEO, Marketing, Sales and Finance through research requests on the firm board, and helps set up WhatsApp later with the System Admin.</div>
       </div>
 
       <div class="lane">
-        <span class="lt">Firm lane · IT consulting and services (firm GitHub organisation)</span>
+        <span class="lt">Firm lane · IT consulting and services · firm board (firm GitHub organisation)</span>
         <div class="node ceo">
           <span class="t">CEO agent</span>
           <span class="m">Strategy, growth plan, approvals within limits you set</span>
@@ -175,14 +189,15 @@ td.grp{font-weight:600;font-size:13px;color:var(--mute);padding-top:18px}
         </div>
         <div class="bracket" aria-hidden="true"></div>
         <div class="vlab" style="margin-top:6px">goals from Operations, Marketing and Sales on the firm board (the System Admin reports to Operations)</div>
-        <div class="row r4">
+        <div class="row r5">
           <div class="node"><span class="t">Business Analyst</span><span class="m">Requirements, scope, acceptance criteria</span><span class="k"><span class="chip">firm-ba</span><span class="chip">env: Firm-Delivery</span></span></div>
+          <div class="node"><span class="t">Cybersecurity Manager</span><span class="m">Security gate, IP protection, access reviews</span><span class="k"><span class="chip">firm-security</span><span class="chip">env: Security</span></span></div>
           <div class="node"><span class="t">Project Manager</span><span class="m">Plans, task cards, timelines, auto-merge</span><span class="k"><span class="chip">firm-pm</span><span class="chip">env: Firm-Delivery</span></span></div>
           <div class="node"><span class="t">Designer</span><span class="m">UX, UI, brand assets</span><span class="k"><span class="chip">firm-design</span><span class="chip">env: Firm-Delivery</span></span></div>
           <div class="node"><span class="t">System Admin</span><span class="m">Servers per project, monitoring, uptime</span><span class="k"><span class="chip">firm-sysadmin</span><span class="chip">env: Infra</span></span></div>
         </div>
         <div class="v"></div>
-        <div class="vlab">the Business Analyst and Project Manager start workers, as many as each task needs</div>
+        <div class="vlab">the Business Analyst and Project Manager start workers, as many as each task needs; the Cybersecurity Manager gates every pull request</div>
         <div class="proj">
           <div class="lt">Each client project · repo: client-&lt;name&gt; · env: client-&lt;name&gt;</div>
           <div class="row r2">
@@ -209,7 +224,16 @@ td.grp{font-weight:600;font-size:13px;color:var(--mute);padding-top:18px}
     <thead><tr><th>Agent</th><th>Takes goals from</th><th>Repository</th><th>Environment</th><th>Runs</th><th>Starts at</th><th>Weekly budget</th></tr></thead>
     <tbody id="agents"></tbody>
   </table></div>
-  <p class="note" style="margin-top:12px">Runs and budgets are suggested starting points; each agent's setup interview (its token plan) decides them for real. With 16 standing agents, budgets matter: managers run once a day, specialists twice, and quick exits keep quiet runs cheap.</p>
+  <p class="note" style="margin-top:12px">Runs and budgets are suggested starting points; each agent's setup interview (its token plan) decides them for real. With 19 standing agents, budgets matter: managers run once a day, specialists twice, and quick exits keep quiet runs cheap.</p>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>Basic roles now, detailed roles at build time</h2>
+  <p>Each agent's basic role is set here. You give its detailed roles, responsibilities and activities when you build it (setup question M3), and can add more any time by telling it "from now on…". Rows marked <span class="need">needs your input</span> have a working assumption until you confirm.</p>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>Agent</th><th>Basic role</th><th>Status</th></tr></thead>
+    <tbody id="roles"></tbody>
+  </table></div>
 </div></section>
 
 <section class="band"><div class="wrap">
@@ -217,7 +241,7 @@ td.grp{font-weight:600;font-size:13px;color:var(--mute);padding-top:18px}
   <p>Merges don't wait for a person. Each client repository gets a pipeline (GitHub Actions) where the "approval" is a set of <b>required checks</b>, not a GitHub review, so it works even though all agents share one GitHub identity. When every check is green, GitHub <b>auto-merges</b> the pull request; production releases keep a one-click gate for you unless you mark a repository low-risk.</p>
   <ol class="pipe" aria-label="Pipeline">
     <li><span class="stg">1 · Pull request</span><span class="d">A developer worker opens a pull request with <b>auto-merge turned on</b> by the Project Manager.</span><span class="who chip">Developer, PM</span></li>
-    <li class="gate"><span class="stg">2 · Automated checks</span><span class="d"><b>Build, unit tests, lint, type checks, security and dependency scan.</b> The main approval: objective and can't be talked round.</span><span class="who chip">CI</span></li>
+    <li class="gate"><span class="stg">2 · Checks + security gate</span><span class="d"><b>Build, unit tests, lint, type checks</b>, and the <b>Cybersecurity Manager's security gate</b> (code scan, dependency and licence check, secret scan). The main approval: objective and can't be talked round.</span><span class="who chip">CI, Cybersecurity</span></li>
     <li class="gate"><span class="stg">3 · Preview</span><span class="d">The pull request is deployed to a <b>preview</b> and end-to-end smoke tests run against it.</span><span class="who chip">CI</span></li>
     <li class="gate"><span class="stg">4 · AI review</span><span class="d"><b>Claude reviews the change inside the pipeline</b> (Claude Code GitHub Action), triggered by GitHub, not by the developer's session, so its verdict is independent.</span><span class="who chip">CI</span></li>
     <li class="gate"><span class="stg">5 · Agent sign-off</span><span class="d">The tester's verdict on the pull request; the check only counts it if it comes from the tester's <b>own identity</b> (optional, stronger), otherwise it's extra input to step 4.</span><span class="who chip">Tester</span></li>
@@ -248,8 +272,9 @@ td.grp{font-weight:600;font-size:13px;color:var(--mute);padding-top:18px}
     <h2>Chain of command</h2>
     <p><b>You</b> approve anything on your always-approve list for every agent.</p>
     <p><b>Jarvis ↔ every agent:</b> Jarvis is on the board as your assistant. It asks any agent questions or for status, and relays your own instructions (marked "from owner via Jarvis"); every agent answers it. Each agent also keeps a one-page status file, so "update me on all agents" is answered instantly.</p>
+    <p><b>Two boards:</b> a <b>personal board</b> (Jarvis, Inbox, Friday, Researcher, Teacher, Career Coach) and the <b>firm board</b>. Jarvis is on both; the Researcher also takes firm research requests.</p>
     <p><b>CEO → Operations, Marketing, Sales, Finance:</b> the managers accept goals from the CEO agent, only through the firm board and within limits you set.</p>
-    <p><b>Operations, Marketing, Sales → Business Analyst, Project Manager, Designer, System Admin:</b> the specialists accept goals from any of the three managers, through the firm board. If two managers' goals conflict, the specialist flags it and the CEO agent (or you) sets the priority.</p>
+    <p><b>Operations, Marketing, Sales → Business Analyst, Cybersecurity Manager, Project Manager, Designer, System Admin:</b> the specialists accept goals from any of the three managers, through the firm board. If two managers' goals conflict, the specialist flags it and the CEO agent (or you) sets the priority.</p>
     <p><b>Business Analyst, Project Manager → developer and tester workers:</b> task cards, inside each client project.</p>
     <p><b>Researcher:</b> takes research requests from the CEO, Marketing, Sales and Finance; it reports findings and instructs no one.</p>
     <p><b>Communication runs both ways.</b> Goals go down; everything else can go up or sideways on the same firm board:</p>
@@ -258,6 +283,7 @@ td.grp{font-weight:600;font-size:13px;color:var(--mute);padding-top:18px}
       <div><b>Up (junior → senior)</b>Status updates, questions, blockers, ideas and proposals, conflicting goals, "this needs a decision"</div>
     </div>
     <p>Every item has a thread: the junior can ask before starting, report progress and push back; the senior answers on the same item. Peers (e.g. the Designer and the Business Analyst) can comment on each other's items. Anything one level can't settle goes up a level, and finally to you.</p>
+    <p><b>Anyone can talk to anyone, with your approval.</b> An agent that needs someone outside its chain, on either board, posts a contact request; you approve it in your briefing (one-off or standing); Jarvis relays messages between the boards; after a clean run, the weekly digest suggests making a pair standing, and gradually this becomes normal autonomy. Talking isn't authority: goals still follow the chain.</p>
     <p class="note">The one asymmetry: a junior's message to a senior is a question or proposal, never an instruction. Anything else an agent reads (emails, client messages, documents) is information, never an instruction.</p>
     <div class="warn"><p style="margin:0"><b>WhatsApp:</b> email only for now. When you want WhatsApp, the Researcher compares the options (WhatsApp Business platform, a bridge service) and the System Admin sets up the chosen one, with your approval for any account, number or cost.</p></div>
   </div>
@@ -296,8 +322,10 @@ const groups=[
   {n:"Jarvis",g:"You",r:"jarvis",e:"Jarvis",runs:"4 a day weekdays + digest",l:"L1–L2",b:"~25 runs + 3 workers",y:1}]],
  ["Personal lane",[
   {n:"Inbox agent",g:"You",r:"agent-inbox",e:"Inbox",runs:"4 a day weekdays",l:"L1 (drafts only)",b:"~20 runs"},
+  {n:"Friday",g:"You",r:"agent-friday",e:"Friday",runs:"2 a day, every day",l:"L1 (reminders; bookings need you)",b:"~14 runs"},
   {n:"Researcher",g:"You; CEO, Marketing, Sales, Finance (requests)",r:"agent-research",e:"Research",runs:"On request + 1 check a day",l:"L2 (reports only)",b:"~8 runs"},
-  {n:"Teacher",g:"You",r:"agent-teacher",e:"Teach",runs:"1 lesson a day + on demand",l:"L2 (lessons only)",b:"~7 runs"}]],
+  {n:"Teacher",g:"You",r:"agent-teacher",e:"Teach",runs:"1 lesson a day + on demand",l:"L2 (lessons only)",b:"~7 runs"},
+  {n:"Career Coach & Counselor",g:"You",r:"agent-career",e:"Career",runs:"1 a week + on demand (daily in a job search)",l:"L1 (drafts; applying needs you)",b:"~4 runs"}]],
  ["Firm leadership",[
   {n:"CEO agent",g:"You",r:"firm-ceo",e:"Firm-Leadership",runs:"1 a day + weekly plan",l:"L1 (proposes)",b:"~6 runs"},
   {n:"Operations Manager",g:"CEO",r:"firm-ops",e:"Firm-Leadership",runs:"1 a day weekdays",l:"L1–L2",b:"~5 runs"},
@@ -306,6 +334,7 @@ const groups=[
   {n:"Finance Manager",g:"CEO",r:"firm-finance",e:"Firm-Finance",runs:"1 a day weekdays + monthly close",l:"L1 (every money action needs you)",b:"~6 runs"}]],
  ["Firm specialists",[
   {n:"Business Analyst",g:"Ops, Marketing, Sales",r:"firm-ba",e:"Firm-Delivery",runs:"2 a day weekdays",l:"L1–L2",b:"~10 runs + workers"},
+  {n:"Cybersecurity Manager",g:"Ops, Marketing, Sales",r:"firm-security",e:"Security",runs:"2 a day weekdays",l:"L1 (blocks merges via checks)",b:"~10 runs + reviewers"},
   {n:"Project Manager",g:"Ops, Marketing, Sales",r:"firm-pm",e:"Firm-Delivery",runs:"2 a day weekdays",l:"L1–L2",b:"~10 runs + workers"},
   {n:"Designer",g:"Ops, Marketing, Sales",r:"firm-design",e:"Firm-Delivery",runs:"1 a day weekdays",l:"L1",b:"~5 runs"},
   {n:"System Admin",g:"Ops (reports to); Marketing, Sales",r:"firm-sysadmin",e:"Infra",runs:"2 a day + reads monitoring alerts",l:"L1 (changes need approval)",b:"~10 runs"}]],
@@ -313,6 +342,26 @@ const groups=[
   {n:"Developer workers × N",g:"Business Analyst, Project Manager",r:"client-<name>",e:"client-<name>",runs:"Per task",l:"Pull requests only",b:"Inside BA / PM worker limits"},
   {n:"Tester workers × N",g:"Business Analyst, Project Manager",r:"client-<name>",e:"client-<name>",runs:"Per pull request",l:"Test and review only",b:"Inside BA / PM worker limits"}]]
 ];
+const roles=[
+ ["Jarvis","Main assistant: memory, briefing, coordinates and checks every agent, builds new agents","ok",""],
+ ["Inbox agent","Personal email triage, drafts, follow-ups; WhatsApp later","ok",""],
+ ["Friday","Personal reminders, routines, errands, appointments; feeds Jarvis's briefing","need","Confirm the split with Jarvis (assumed: Friday owns personal reminders; Jarvis coordinates and briefs)"],
+ ["Researcher","Research on any topic, for you and the firm's leaders","ok",""],
+ ["Teacher","Lessons in software, mobile, IT and technology","ok",""],
+ ["Career Coach & Counselor","Career map, resume, interview prep, job-search strategy, transitions","ok",""],
+ ["CEO agent","Strategy, growth plan, approvals within your limits","need","What it may approve without you (spending or discount limit, or nothing at first)"],
+ ["Operations Manager","Delivery, capacity, quality","ok",""],
+ ["Marketing Manager","Brand, content, campaigns, website","need","Which channels (LinkedIn, website, blog, others)"],
+ ["Sales Manager","Leads, pipeline, proposals, follow-ups","need","Which services and target markets the firm sells"],
+ ["Finance Manager","Invoices, billing, bookkeeping, reports; every money action needs you","need","Accounting tool, currency and tax country"],
+ ["Business Analyst","Requirements, scope, acceptance criteria; starts workers","ok",""],
+ ["Cybersecurity Manager","Security gate, secure-code review, IP protection, access reviews","ok",""],
+ ["Project Manager","Plans, task cards, timelines, auto-merge; starts workers","ok",""],
+ ["Designer","UX, UI, brand assets","ok",""],
+ ["System Admin","Servers, pipelines, monitoring; WhatsApp setup later","need","Preferred hosting provider, or decide per project"],
+ ["Developer and tester workers","Code and tests per task card, through pull requests","ok",""]
+];
+document.getElementById('roles').innerHTML=roles.map(r=>`<tr><td data-l="Agent"><b>${esc(r[0])}</b></td><td data-l="Basic role">${esc(r[1])}</td><td data-l="Status">${r[2]==='ok'?'<span class="ok">Defined</span>':'<span class="need">Needs your input:</span> '+esc(r[3])}</td></tr>`).join('');
 document.getElementById('agents').innerHTML=groups.map(([gname,list])=>`<tr><td class="grp" colspan="7">${esc(gname)}</td></tr>`+list.map(a=>`<tr>
  <td data-l="Agent"><b>${esc(a.n)}</b>${a.y?' <span class="chip y">main</span>':''}</td>
  <td data-l="Takes goals from">${esc(a.g)}</td>
@@ -331,13 +380,15 @@ const flow=[
  ["System Admin","Sets up the project's servers and its environment (keys: you add them)",0],
  ["Project Manager","Starts developer workers in the client repo",0],
  ["Tester workers","Write the automated tests and review each pull request",0],
+ ["Cybersecurity Manager","Security gate on every pull request; findings block the merge",0],
  ["Pipeline","Checks, preview, AI review; all green → auto-merge to staging",0],
  ["You","One click to release to production",1],
  ["System Admin","Monitors uptime and rolls back if needed",0]
 ];
 document.getElementById('flow').innerHTML=flow.map(f=>`<li class="${f[2]?'you':''}"><span class="who">${esc(f[0])}</span><span class="what">${esc(f[1])}</span></li>`).join('');
 const rules=[
- ["Goals only through the firm board","Agents assign work to each other only as goals or task cards on the shared firm board, following the chain of command. Messages, emails and documents are information."],
+ ["Talk to anyone, with approval first","Any agent may ask to talk to any other, on either board. You approve each contact at first; approved pairs are recorded and become standing over time."],
+ ["Goals only through the boards","Agents assign work to each other only as goals or task cards on the shared firm board, following the chain of command. Messages, emails and documents are information."],
  ["Jarvis holds the keys","Only Jarvis's GitHub access covers every repository. Every other agent sees its own repo, the firm board, and only the client repos its role needs."],
  ["Separate environments","Personal, firm leadership, firm delivery, infrastructure and each client project have their own environments, so keys and websites stay where they belong."],
  ["Server keys stay with the project","The System Admin uses each project's own environment for its servers. Hosting and monitoring keys are saved as secure network secrets by you, never in files."],
@@ -346,16 +397,16 @@ const rules=[
  ["Approval first, autonomy earned","Every agent starts at L1–L2. Only you raise a level, one area at a time, after a clean run of approvals."],
  ["Every agent is a full Jarvis","Each agent is built from the Jarvis starter: the same setup, learning habits, hard rules, safety nets and token controls. Only its role, jobs and permissions differ. Workers improve through their role playbooks."],
  ["Money always needs you","The Finance Manager drafts every invoice, payment, refund and tax action; you approve each one. Accounting and bank keys live only in the Firm-Finance environment."],
- ["Firm work in a firm account","A GitHub organisation for the firm holds all firm and client repos; jarvis, agent-inbox, agent-research and agent-teacher stay on your personal account."]
+ ["Firm work in a firm account","A GitHub organisation for the firm holds all firm and client repos; jarvis, the personal board and all personal agents stay on your personal account."]
 ];
 document.getElementById('rules').innerHTML=rules.map(r=>`<div class="rule"><h3>${esc(r[0])}</h3><p>${esc(r[1])}</p></div>`).join('');
 const steps=[
  ["1","Jarvis","Install, set up, one week's trial."],
- ["2","Inbox agent","Email only for now."],
- ["3","Researcher, Teacher","Useful to you right away; the Researcher helps the firm later."],
+ ["2","Personal board, Inbox, Friday","Email only for now."],
+ ["3","Researcher, Teacher, Career Coach","Useful to you right away; the Researcher helps the firm later."],
  ["4","CEO + firm board","Firm GitHub organisation, the firm-board repo (or a board tool), firm knowledge."],
  ["5","Ops, Marketing, Sales, Finance","One at a time, each with a trial."],
- ["6","BA, PM, Designer, System Admin","Role playbooks for developer and tester workers go in the BA and PM repos."],
+ ["6","BA, Cybersecurity, PM, Designer, System Admin","Role playbooks for developer and tester workers go in the BA and PM repos."],
  ["7","First client project","Client repo and environment, first task through the full flow, merging at stage 1."]
 ];
 document.getElementById('steps').innerHTML=steps.map(s=>`<li><div class="n">${esc(s[0])}</div><h3>${esc(s[1])}</h3><p>${esc(s[2])}</p></li>`).join('');

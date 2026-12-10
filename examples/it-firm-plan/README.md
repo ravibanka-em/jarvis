@@ -10,10 +10,12 @@ same plan in short.
 ```
 You (the owner)
 └── Jarvis · main agent (repo: jarvis · env: Jarvis · access to all repos)
-    ├── Personal lane
+    ├── Personal lane (shared personal board: personal-board)
     │   ├── Inbox agent        (agent-inbox · env Inbox)        email now, WhatsApp later
+    │   ├── Friday             (agent-friday · env Friday)      day-to-day reminders, routines, errands
     │   ├── Researcher         (agent-research · env Research)  consulted by CEO, Marketing, Sales, Finance
-    │   └── Teacher            (agent-teacher · env Teach)      software, mobile, IT and technology lessons
+    │   ├── Teacher            (agent-teacher · env Teach)      software, mobile, IT and technology lessons
+    │   └── Career Coach       (agent-career · env Career)      career map, resume, interviews, job search
     └── Firm lane (firm GitHub organisation, shared team board: firm-board)
         └── CEO agent                     (firm-ceo · env Firm-Leadership)
             ├── Operations Manager        (firm-ops · env Firm-Leadership)
@@ -22,6 +24,7 @@ You (the owner)
             └── Finance Manager           (firm-finance · env Firm-Finance)   accounts, billing, bookkeeping
                   ↓ goals from any of the three managers
                 ├── Business Analyst      (firm-ba · env Firm-Delivery)    starts developer and tester workers
+                ├── Cybersecurity Manager (firm-security · env Security)   security gate, IP protection
                 ├── Project Manager       (firm-pm · env Firm-Delivery)    starts workers, turns on auto-merge
                 ├── Designer              (firm-design · env Firm-Delivery)
                 └── System Admin          (firm-sysadmin · env Infra)      reports to Operations; servers, monitoring, pipelines
@@ -34,6 +37,9 @@ You (the owner)
 - The owner approves anything on each agent's always-approve list.
 - **Jarvis** is on the board as role `jarvis`: it can ask any agent questions or for status and relay the
   owner's own instructions; every agent keeps a one-page `memory/status.md` Jarvis reads for instant updates.
+- **Talking to anyone:** any agent can ask to talk to any other agent, on either board, through a contact request
+  the owner approves; approved contacts are recorded, Jarvis relays across boards, and clean pairs become
+  standing over time. Talking isn't authority: goals follow the chain.
 - **Every agent is built from the Jarvis starter**, with the same setup, learning, rules and token controls;
   workers improve through their role playbooks.
 - CEO → Operations, Marketing, Sales, Finance: goals through the team board, within limits the owner sets.
@@ -70,8 +76,8 @@ a firm GitHub organisation.
 
 ## Build order
 
-1. Jarvis → 2. Inbox agent (email) → 3. Researcher, Teacher → 4. CEO + team board → 5. Operations, Marketing,
-Sales, Finance (one at a time) → 6. Business Analyst, Project Manager, Designer, System Admin → 7. first client project through the
+1. Jarvis → 2. Personal board, Inbox agent (email), Friday → 3. Researcher, Teacher, Career Coach → 4. CEO + team board → 5. Operations, Marketing,
+Sales, Finance (one at a time) → 6. Business Analyst, Cybersecurity Manager, Project Manager, Designer, System Admin → 7. first client project through the
 full flow. Each agent: interview, blueprint, "build it", one-week trial, review, then the next.
 
 Step-by-step build guides for every agent in this plan: [docs/agents/](../../docs/agents/README.md).

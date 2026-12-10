@@ -13,9 +13,12 @@ organisation.** Jarvis is personal, even though it manages the firm's agents too
 | Repository | GitHub owner | Environment | Guide |
 |---|---|---|---|
 | `jarvis` | **Personal account** | `Jarvis` | [01-jarvis.md](01-jarvis.md) |
+| `personal-board` | **Personal account** | (none; read by the personal agents) | [02-inbox.md](02-inbox.md) |
 | `agent-inbox` | **Personal account** | `Inbox` | [02-inbox.md](02-inbox.md) |
+| `agent-friday` | **Personal account** | `Friday` | [02b-friday.md](02b-friday.md) |
 | `agent-research` | **Personal account** | `Research` | [03-researcher.md](03-researcher.md) |
 | `agent-teacher` | **Personal account** | `Teach` | [03b-teacher.md](03b-teacher.md) |
+| `agent-career` | **Personal account** | `Career` | [03c-career-coach.md](03c-career-coach.md) |
 | `firm-board` | **Firm organisation** | (none; read by the firm agents) | [04-ceo-and-board.md](04-ceo-and-board.md) |
 | `firm-ceo` | **Firm organisation** | `Firm-Leadership` | [04-ceo-and-board.md](04-ceo-and-board.md) |
 | `firm-ops` | **Firm organisation** | `Firm-Leadership` | [05-operations-manager.md](05-operations-manager.md) |
@@ -23,6 +26,7 @@ organisation.** Jarvis is personal, even though it manages the firm's agents too
 | `firm-sales` | **Firm organisation** | `Firm-Leadership` | [07-sales-manager.md](07-sales-manager.md) |
 | `firm-finance` | **Firm organisation** | `Firm-Finance` (kept separate: accounting keys) | [07b-finance-manager.md](07b-finance-manager.md) |
 | `firm-ba` | **Firm organisation** | `Firm-Delivery` | [08-business-analyst.md](08-business-analyst.md) |
+| `firm-security` | **Firm organisation** | `Security` | [08b-cybersecurity-manager.md](08b-cybersecurity-manager.md) |
 | `firm-pm` | **Firm organisation** | `Firm-Delivery` | [09-project-manager.md](09-project-manager.md) |
 | `firm-design` | **Firm organisation** | `Firm-Delivery` | [10-designer.md](10-designer.md) |
 | `firm-sysadmin` | **Firm organisation** | `Infra` | [11-system-admin.md](11-system-admin.md) |
@@ -49,11 +53,11 @@ repositories may need a paid organisation plan later; the System Admin will tell
 | Step | Build | Guide |
 |---|---|---|
 | 1 | Jarvis | [01-jarvis.md](01-jarvis.md) |
-| 2 | Inbox agent (email only for now) | [02-inbox.md](02-inbox.md) |
-| 3 | Researcher, then Teacher | [03-researcher.md](03-researcher.md) · [03b-teacher.md](03b-teacher.md) |
+| 2 | Personal board + Inbox agent (email only for now), then Friday | [02-inbox.md](02-inbox.md) · [02b-friday.md](02b-friday.md) |
+| 3 | Researcher, Teacher, Career Coach | [03](03-researcher.md) · [03b](03b-teacher.md) · [03c](03c-career-coach.md) |
 | 4 | Firm organisation, CEO agent and firm board | [04-ceo-and-board.md](04-ceo-and-board.md) |
 | 5 | Operations, Marketing, Sales and Finance managers (one at a time) | [05](05-operations-manager.md) · [06](06-marketing-manager.md) · [07](07-sales-manager.md) · [07b](07b-finance-manager.md) |
-| 6 | Business Analyst, Project Manager, Designer, System Admin | [08](08-business-analyst.md) · [09](09-project-manager.md) · [10](10-designer.md) · [11](11-system-admin.md) |
+| 6 | Business Analyst, Cybersecurity Manager, Project Manager, Designer, System Admin | [08](08-business-analyst.md) · [08b](08b-cybersecurity-manager.md) · [09](09-project-manager.md) · [10](10-designer.md) · [11](11-system-admin.md) |
 | 7 | First client project with developer and tester workers | [12-client-projects-and-workers.md](12-client-projects-and-workers.md) |
 
 Each agent: create its repository (right owner) → give Claude access → environment → build it with Jarvis
@@ -66,6 +70,19 @@ Jarvis's agent builder creates each agent **from the Jarvis starter itself**: th
 Only its role, jobs and permissions differ, set by the interview. Workers (developers, testers) are short-lived,
 so their "learning" lives in their role playbooks, which their starting agents improve from each worker's
 lessons.
+
+## Two boards, and talking to anyone
+- **Personal board** (`personal-board`, personal account): Jarvis, Inbox, Friday, Researcher, Teacher, Career Coach.
+- **Firm board** (`firm-board`, firm organisation): Jarvis, the CEO, managers and specialists (and the Researcher
+  for research requests).
+- **Any agent can ask to talk to any other agent**, on either board, with a `contact-request`. At first you approve
+  each one (Jarvis puts it in your briefing); approved contacts are recorded; Jarvis relays messages between the
+  boards; and after a clean run, the weekly digest suggests making a pair standing. Talking isn't authority:
+  goals still follow each agent's chain.
+
+## Basic roles now, detailed roles at build time
+Each guide gives the agent's **basic role**. Give the detailed roles, responsibilities and activities when you
+build it (interview question M3), or add them any time later by telling the agent "from now on…".
 
 ## Talking to all your agents through Jarvis
 Every agent rewrites a one-page `memory/status.md` at the end of each run. Ask Jarvis **"update me on all

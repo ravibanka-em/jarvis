@@ -37,11 +37,16 @@ The Claude GitHub app is installed **separately** on your personal account and o
 4. If the settings show a **Repositories** list, add `<you>/agent-inbox`.
 5. Save.
 
-## 4. Build it with Jarvis (about 20–30 minutes)
+## 4. Create the personal board
+See **The personal board** at the end of this guide (do it before step 5).
+
+## 5. Build it with Jarvis (about 20–30 minutes)
 1. Open a session on **your Jarvis repository** (claude.ai/code or the mobile app), environment **Jarvis**.
 2. Say: **"Build an agent for my personal email (email only for now). I've already created the repository <you>/agent-inbox
    and the environment Inbox."**
-3. Jarvis asks the 11 required questions, then up to 31 choices. Suggested answers for this agent:
+3. Jarvis asks the 11 required questions, then up to 31 choices. Suggested answers for this agent (its **basic
+   role**; give your **detailed roles, responsibilities and activities** at M3, or add them later by telling the
+   agent "from now on…"):
 
 | Question | Suggested answer |
 |---|---|
@@ -54,12 +59,12 @@ The Claude GitHub app is installed **separately** on your personal account and o
 | M8 Schedule | ★ 4 runs on working days |
 | M9 Always ask | ★ list, plus: sending any email |
 | M10 Token plan | ~20 runs/week, quick check only at the cap |
-| D31 Team | ★ No (works alone for you) |
+| D31 Team | Yes: **create the personal board now** (`personal-board`); role `inbox`, reports to owner, may message jarvis, friday |
 
 4. Read the blueprint, ask for changes, then say **"build it"**. Jarvis fills the repository, sets up the
-   agent's memory, adds it to its agent registry and projects list, and gives you the routine steps.
+   agent's memory, adds it to its agent registry and projects list (and adds it to the personal board's `chain.yaml`), and gives you the routine steps.
 
-## 5. Create its routines (about 5 minutes)
+## 6. Create its routines (about 5 minutes)
 At **claude.ai/code/routines → New routine**, once per routine below. Paste the prompt Jarvis gives you (it's
 also in the agent's `docs/routines/`), choose repository **<you>/agent-inbox**, environment **Inbox**, and tick
 only the listed connectors (untick the rest).
@@ -71,13 +76,21 @@ only the listed connectors (untick the rest).
 Then say **"routines done"** in your Jarvis session. It checks them and asks you to press **Run now** once on each
 (dry runs: nothing is sent until go-live).
 
-## 6. Trial and go-live
+## 7. Trial and go-live
 1. Watch the dry runs; when they look right, open a session on **<you>/agent-inbox** and say **"go live"**.
 2. One week at low autonomy (drafts and proposals only), then a review in Jarvis's weekly digest.
 3. Only after that review, start the next agent in the [build order](README.md#build-order).
 
 **Checks:** the agent appears in Jarvis's agent registry and briefing · its Run Log gets a row per run · its
-weekly budget shows in Jarvis's digest.
+weekly budget shows in Jarvis's digest · it reads the personal board and answers items addressed to it · talking to agents outside its chain goes through contact requests you approve.
+
+## The personal board (created in this step)
+1. **Create it yourself first**, like step 1: Owner = **your personal account**, name `personal-board`, Private,
+   empty. Add it to the Claude GitHub app on your personal account (step 2).
+2. In the build conversation, tell Jarvis: **"The personal board is <you>/personal-board, already created."**
+   Jarvis copies the board template into it, using `chain-personal.example.yaml` as its `chain.yaml`, and adds
+   itself and the Inbox agent.
+3. Every later personal agent (Friday, Researcher, Teacher, Career Coach) joins this board in its own guide.
 
 ## Later: adding WhatsApp
 When you want it, open the Researcher (or Jarvis) and say **"compare ways to connect WhatsApp to my Inbox agent"**.

@@ -1,0 +1,50 @@
+# Example chain for a PERSONAL board (the owner's personal agents). Copy as chain.yaml in the personal board
+# repository. Same rules as the firm board; the owner sets each agent's goals, and Jarvis coordinates.
+
+owner: owner
+
+agents:
+  jarvis:
+    title: Jarvis (main assistant and coordinator)
+    reports_to: owner
+    accepts_goals_from: [owner]
+    may_message: [all]
+    relays_owner_goals: true
+
+  inbox:
+    title: Inbox agent (personal email; WhatsApp later)
+    reports_to: owner
+    accepts_goals_from: [owner]
+    may_message: [jarvis, friday]
+
+  friday:
+    title: Friday (day-to-day reminders, routines, errands, appointments)
+    reports_to: owner
+    accepts_goals_from: [owner]
+    may_message: [jarvis, inbox]
+
+  researcher:
+    title: Researcher (also on the firm board for research requests)
+    reports_to: owner
+    accepts_goals_from: [owner]
+    may_message: [jarvis, teacher, career-coach]
+
+  teacher:
+    title: Teacher (software, mobile, IT, technology)
+    reports_to: owner
+    accepts_goals_from: [owner]
+    may_message: [jarvis, researcher, career-coach]
+
+  career-coach:
+    title: Career Coach & Counselor
+    reports_to: owner
+    accepts_goals_from: [owner]
+    may_message: [jarvis, researcher, teacher]
+
+contact_policy: ask-owner
+approved_contacts: []
+cross_board: relay-via-jarvis
+
+conflicts:
+  resolver: jarvis                 # Jarvis proposes; the owner decides
+  escalate_after_rounds: 2
