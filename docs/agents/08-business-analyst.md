@@ -48,21 +48,21 @@ organisation (step 2), so this agent's routines can read and write it. Do this o
 1. Open a session on **your Jarvis repository** (claude.ai/code or the mobile app), environment **Jarvis**.
 2. Say: **"Build an agent for the Business Analyst of my IT firm, reporting to the Operations Manager. I've already created the repository <org>/firm-ba
    and the environment Firm-Delivery."**
-3. Jarvis asks the 11 required questions, then up to 31 choices. Suggested answers for this agent (its **basic
-   role**; give your **detailed roles, responsibilities and activities** at M3, or add them later by telling the
+3. Jarvis asks the 11 required questions (M1–M11), then up to 31 choices (D1–D31), the same build flow for every agent. Suggested answers for this agent (its **basic
+   role**; give your **detailed roles, responsibilities and activities** at M2 (Jobs), or add them later by telling the
    agent "from now on…"):
 
 | Question | Suggested answer |
 |---|---|
 | M1 Name and purpose | Business Analyst: turns goals into requirements, scope and acceptance criteria, and starts developer and tester workers in client projects |
-| M3 Jobs | Requirements and acceptance criteria for each goal, scoping for proposals, starting developer and tester workers, checking work against requirements |
-| M4 Instructions from | Me; goals from the Operations, Marketing and Sales managers through the firm board |
+| M2 Jobs | Requirements and acceptance criteria for each goal, scoping for proposals, starting developer and tester workers, checking work against requirements |
+| M3 Instructions from | Me; goals from the Operations, Marketing and Sales managers through the firm board |
 | M5 Memory | ★ Files in its repository |
 | M6 Connections | GitHub (client repositories), firm email (read) |
 | M7 Channel | ★ Claude app |
 | M8 Schedule | 2 runs a day on working days |
 | M9 Always ask | ★ list, plus: anything sent to a client |
-| M10 Token plan | ~10 runs/week + up to 5 workers/week |
+| M11 Token plan | ~10 runs/week + up to 5 workers/week |
 | D31 Team | Yes, board `firm-board`; role `business-analyst`, reports to ops-manager, accepts goals from ops-manager, marketing-manager, sales-manager; starts workers: developer, tester |
 | D32 Worker sessions | Allowed, each with a task card from the board |
 | D29 Model per routine | ★ The suggested models below (one-week trial) |

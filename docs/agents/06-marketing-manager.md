@@ -46,21 +46,21 @@ organisation (step 2), so this agent's routines can read and write it. Do this o
 1. Open a session on **your Jarvis repository** (claude.ai/code or the mobile app), environment **Jarvis**.
 2. Say: **"Build an agent for the Marketing Manager of my IT firm, reporting to the CEO agent. I've already created the repository <org>/firm-marketing
    and the environment Firm-Leadership."**
-3. Jarvis asks the 11 required questions, then up to 31 choices. Suggested answers for this agent (its **basic
-   role**; give your **detailed roles, responsibilities and activities** at M3, or add them later by telling the
+3. Jarvis asks the 11 required questions (M1–M11), then up to 31 choices (D1–D31), the same build flow for every agent. Suggested answers for this agent (its **basic
+   role**; give your **detailed roles, responsibilities and activities** at M2 (Jobs), or add them later by telling the
    agent "from now on…"):
 
 | Question | Suggested answer |
 |---|---|
 | M1 Name and purpose | Marketing Manager: builds the firm's brand and demand, starting with **linkedin, instagram and the firm's website** (more channels added as needed), and also **manages social media for clients and standalone projects** as a service |
-| M3 Jobs | Marketing plan and content calendar for LinkedIn, Instagram and the website; post and campaign drafts for approval; website updates through the specialists; social media management for clients and standalone projects (each client's accounts kept separate); monthly marketing report |
-| M4 Instructions from | Me; goals from the CEO agent through the firm board |
+| M2 Jobs | Marketing plan and content calendar for LinkedIn, Instagram and the website; post and campaign drafts for approval; website updates through the specialists; social media management for clients and standalone projects (each client's accounts kept separate); monthly marketing report |
+| M3 Instructions from | Me; goals from the CEO agent through the firm board |
 | M5 Memory | ★ Files in its repository |
 | M6 Connections | Firm email (read); LinkedIn, Instagram (e.g. via Meta Business Suite) or a scheduling tool if connected; each client's social accounts only through that client's own environment |
 | M7 Channel | ★ Claude app |
 | M8 Schedule | 1 run a day on working days |
 | M9 Always ask | ★ list, plus: anything sent to a client or published |
-| M10 Token plan | ~5 runs/week |
+| M11 Token plan | ~5 runs/week |
 | D31 Team | Yes, board `firm-board`; role `marketing-manager`, reports to ceo, accepts goals from ceo, may message ops-manager, sales-manager, finance-manager, business-analyst, project-manager, designer, system-admin, researcher |
 | D29 Model per routine | ★ The suggested models below (one-week trial) |
 | D30 Weekly token optimisation | ★ Self-review every week |

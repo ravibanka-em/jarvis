@@ -46,21 +46,21 @@ organisation (step 2), so this agent's routines can read and write it. Do this o
 1. Open a session on **your Jarvis repository** (claude.ai/code or the mobile app), environment **Jarvis**.
 2. Say: **"Build an agent for the Project Manager of my IT firm, reporting to the Operations Manager. I've already created the repository <org>/firm-pm
    and the environment Firm-Delivery."**
-3. Jarvis asks the 11 required questions, then up to 31 choices. Suggested answers for this agent (its **basic
-   role**; give your **detailed roles, responsibilities and activities** at M3, or add them later by telling the
+3. Jarvis asks the 11 required questions (M1–M11), then up to 31 choices (D1–D31), the same build flow for every agent. Suggested answers for this agent (its **basic
+   role**; give your **detailed roles, responsibilities and activities** at M2 (Jobs), or add them later by telling the
    agent "from now on…"):
 
 | Question | Suggested answer |
 |---|---|
 | M1 Name and purpose | Project Manager: plans the work into task cards and timelines, starts developer and tester workers, turns on auto-merge and chases failed checks |
-| M3 Jobs | Plans, task cards and timelines, starting developer and tester workers, opening pull requests with auto-merge, chasing failed pipeline checks, status on the board |
-| M4 Instructions from | Me; goals from the Operations, Marketing and Sales managers through the firm board |
+| M2 Jobs | Plans, task cards and timelines, starting developer and tester workers, opening pull requests with auto-merge, chasing failed pipeline checks, status on the board |
+| M3 Instructions from | Me; goals from the Operations, Marketing and Sales managers through the firm board |
 | M5 Memory | ★ Files in its repository |
 | M6 Connections | GitHub (client repositories), task board if any |
 | M7 Channel | ★ Claude app |
 | M8 Schedule | 2 runs a day on working days |
 | M9 Always ask | ★ list, plus: anything sent to a client |
-| M10 Token plan | ~10 runs/week + up to 5 workers/week |
+| M11 Token plan | ~10 runs/week + up to 5 workers/week |
 | D31 Team | Yes, board `firm-board`; role `project-manager`, reports to ops-manager, accepts goals from ops-manager, marketing-manager, sales-manager; starts workers: developer, tester |
 | D32 Worker sessions | Allowed, each with a task card from the board |
 | D29 Model per routine | ★ The suggested models below (one-week trial) |

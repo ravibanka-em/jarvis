@@ -44,21 +44,21 @@ See **The personal board** at the end of this guide (do it before step 5).
 1. Open a session on **your Jarvis repository** (claude.ai/code or the mobile app), environment **Jarvis**.
 2. Say: **"Build an agent for Friday: my personal email (WhatsApp later) and my day-to-day reminders and activities. I've already created the repository <you>/agent-friday
    and the environment Friday."**
-3. Jarvis asks the 11 required questions, then up to 31 choices. Suggested answers for this agent (its **basic
-   role**; give your **detailed roles, responsibilities and activities** at M3, or add them later by telling the
+3. Jarvis asks the 11 required questions (M1–M11), then up to 31 choices (D1–D31), the same build flow for every agent. Suggested answers for this agent (its **basic
+   role**; give your **detailed roles, responsibilities and activities** at M2 (Jobs), or add them later by telling the
    agent "from now on…"):
 
 | Question | Suggested answer |
 |---|---|
 | M1 Name and purpose | Friday: run my personal day: email, reminders, routines, errands and appointments |
-| M3 Jobs | Personal email triage, draft replies in my style and follow-ups; personal reminders and recurring routines; appointments and renewals (bills, documents, subscriptions); errands and personal to-dos; a short evening look at tomorrow; feeds Jarvis's morning briefing. WhatsApp later |
-| M4 Instructions from | Me, and Jarvis relaying my instructions |
+| M2 Jobs | Personal email triage, draft replies in my style and follow-ups; personal reminders and recurring routines; appointments and renewals (bills, documents, subscriptions); errands and personal to-dos; a short evening look at tomorrow; feeds Jarvis's morning briefing. WhatsApp later |
+| M3 Instructions from | Me, and Jarvis relaying my instructions |
 | M5 Memory | ★ Files in its repository |
 | M6 Connections | Personal email (read + drafts), personal calendar (read; changes after approval), to-do or notes app if any. Never: any firm or work account |
 | M7 Channel | ★ Claude app; reports into Jarvis's briefing |
 | M8 Schedule | 4 runs on working days for email (e.g. 08:15, 11:15, 14:15, 17:15) + morning and evening reminder runs every day |
 | M9 Always ask | ★ list, plus: sending any email, booking or cancelling anything, payments, messages to anyone |
-| M10 Token plan | ~30 runs/week, quick exit when nothing's new |
+| M11 Token plan | ~30 runs/week, quick exit when nothing's new |
 | D31 Team | Yes: **create the personal board now** (`personal-board`); role `friday`, reports to owner (managed by jarvis), may message jarvis |
 | D29 Model per routine | ★ The suggested models below (one-week trial) |
 | D30 Weekly token optimisation | ★ Self-review every week |

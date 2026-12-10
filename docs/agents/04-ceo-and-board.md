@@ -52,21 +52,21 @@ See **The firm board** at the end of this guide (do it before step 5).
 1. Open a session on **your Jarvis repository** (claude.ai/code or the mobile app), environment **Jarvis**.
 2. Say: **"Build an agent for the CEO of my IT consulting and services firm, and create the firm board. I've already created the repository <org>/firm-ceo
    and the environment Firm-Leadership."**
-3. Jarvis asks the 11 required questions, then up to 31 choices. Suggested answers for this agent (its **basic
-   role**; give your **detailed roles, responsibilities and activities** at M3, or add them later by telling the
+3. Jarvis asks the 11 required questions (M1–M11), then up to 31 choices (D1–D31), the same build flow for every agent. Suggested answers for this agent (its **basic
+   role**; give your **detailed roles, responsibilities and activities** at M2 (Jobs), or add them later by telling the
    agent "from now on…"):
 
 | Question | Suggested answer |
 |---|---|
 | M1 Name and purpose | CEO agent: run my IT consulting and services firm's direction and growth |
-| M3 Jobs | Firm strategy and growth plan (services: website, mobile app, web app, SaaS, AI transformation, agentic AI; markets: India and the Middle East), weekly plan and priorities, pipeline and growth review, recommendations on managers' proposals, monthly firm report to me. Everything goes to me for approval; approved goals go to the firm board |
-| M4 Instructions from | Only me |
+| M2 Jobs | Firm strategy and growth plan (services: website, mobile app, web app, SaaS, AI transformation, agentic AI; markets: India and the Middle East), weekly plan and priorities, pipeline and growth review, recommendations on managers' proposals, monthly firm report to me. Everything goes to me for approval; approved goals go to the firm board |
+| M3 Instructions from | Only me |
 | M5 Memory | ★ Files in its repository |
 | M6 Connections | Firm email (read), firm calendar, CRM or a sheet of clients and leads |
 | M7 Channel | ★ Claude app |
 | M8 Schedule | 1 run a day on working days + weekly plan on Mondays |
 | M9 Always ask | **Everything** at first: every goal, plan, priority, proposal decision, price, hire and spend. It posts goals to the firm board only with your approval ref |
-| M10 Token plan | ~6 runs/week |
+| M11 Token plan | ~6 runs/week |
 | D31 Team | Yes: **create the board now** (`firm-board`); role `ceo`, reports to owner, accepts goals from owner, may message ops-manager, marketing-manager, sales-manager, finance-manager, researcher. Every goal it posts carries your approval ref (`owner_approval`) |
 | D29 Model per routine | ★ The suggested models below (one-week trial) |
 | D30 Weekly token optimisation | ★ Self-review every week |

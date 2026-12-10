@@ -46,21 +46,21 @@ organisation (step 2), so this agent's routines can read and write it. Do this o
 1. Open a session on **your Jarvis repository** (claude.ai/code or the mobile app), environment **Jarvis**.
 2. Say: **"Build an agent for the Operations Manager of my IT firm, reporting to the CEO agent. I've already created the repository <org>/firm-ops
    and the environment Firm-Leadership."**
-3. Jarvis asks the 11 required questions, then up to 31 choices. Suggested answers for this agent (its **basic
-   role**; give your **detailed roles, responsibilities and activities** at M3, or add them later by telling the
+3. Jarvis asks the 11 required questions (M1–M11), then up to 31 choices (D1–D31), the same build flow for every agent. Suggested answers for this agent (its **basic
+   role**; give your **detailed roles, responsibilities and activities** at M2 (Jobs), or add them later by telling the
    agent "from now on…"):
 
 | Question | Suggested answer |
 |---|---|
 | M1 Name and purpose | Operations Manager: runs delivery: capacity, quality, project health |
-| M3 Jobs | Delivery, capacity and quality across client projects; turning CEO goals into goals for the specialists; weekly delivery report |
-| M4 Instructions from | Me; goals from the CEO agent through the firm board |
+| M2 Jobs | Delivery, capacity and quality across client projects; turning CEO goals into goals for the specialists; weekly delivery report |
+| M3 Instructions from | Me; goals from the CEO agent through the firm board |
 | M5 Memory | ★ Files in its repository |
 | M6 Connections | Task board (if any), firm email (read), GitHub |
 | M7 Channel | ★ Claude app |
 | M8 Schedule | 1 run a day on working days |
 | M9 Always ask | ★ list, plus: anything sent to a client or published |
-| M10 Token plan | ~5 runs/week |
+| M11 Token plan | ~5 runs/week |
 | D31 Team | Yes, board `firm-board`; role `ops-manager`, reports to ceo, accepts goals from ceo, may message marketing-manager, sales-manager, finance-manager, business-analyst, project-manager, designer, system-admin |
 | D29 Model per routine | ★ The suggested models below (one-week trial) |
 | D30 Weekly token optimisation | ★ Self-review every week |

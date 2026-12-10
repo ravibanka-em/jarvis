@@ -53,21 +53,21 @@ organisation (step 2), so this agent's routines can read and write it. Do this o
 1. Open a session on **your Jarvis repository** (claude.ai/code or the mobile app), environment **Jarvis**.
 2. Say: **"Build an agent for the Finance Manager of my IT firm (accounts, billing, bookkeeping), reporting to the CEO agent. I've already created the repository <org>/firm-finance
    and the environment Firm-Finance."**
-3. Jarvis asks the 11 required questions, then up to 31 choices. Suggested answers for this agent (its **basic
-   role**; give your **detailed roles, responsibilities and activities** at M3, or add them later by telling the
+3. Jarvis asks the 11 required questions (M1–M11), then up to 31 choices (D1–D31), the same build flow for every agent. Suggested answers for this agent (its **basic
+   role**; give your **detailed roles, responsibilities and activities** at M2 (Jobs), or add them later by telling the
    agent "from now on…"):
 
 | Question | Suggested answer |
 |---|---|
 | M1 Name and purpose | Finance Manager: accounts, invoicing, billing, bookkeeping and monthly financial reports for the firm |
-| M3 Jobs | Draft invoices in Zoho Books for won and delivered work (GST-compliant, INR), payment reminders, record expenses and receipts, monthly bookkeeping and P&L summary, payroll preparation in Zoho Payroll, cash-flow warnings. Later: AED invoices and UAE VAT when the firm starts operating there |
-| M4 Instructions from | Me; goals from the CEO agent through the firm board |
+| M2 Jobs | Draft invoices in Zoho Books for won and delivered work (GST-compliant, INR), payment reminders, record expenses and receipts, monthly bookkeeping and P&L summary, payroll preparation in Zoho Payroll, cash-flow warnings. Later: AED invoices and UAE VAT when the firm starts operating there |
+| M3 Instructions from | Me; goals from the CEO agent through the firm board |
 | M5 Memory | ★ Files in its repository (no card numbers or passwords, ever) |
 | M6 Connections | Zoho Books, Zoho Payroll, firm email (read + drafts). Read only for any bank feed. Payroll data (salaries, personal details) stays in Zoho Payroll, never copied into its files |
 | M7 Channel | ★ Claude app |
 | M8 Schedule | 1 run a day on working days + monthly close |
 | M9 Always ask | ★ list, plus: **every** invoice, payment, refund, price, tax filing, payroll run or bank action; it drafts, you approve |
-| M10 Token plan | ~6 runs/week |
+| M11 Token plan | ~6 runs/week |
 | D31 Team | Yes, board `firm-board`; role `finance-manager`, reports to ceo, accepts goals from ceo, may message ops-manager, marketing-manager, sales-manager, project-manager, researcher |
 | D29 Model per routine | ★ The suggested models below (one-week trial) |
 | D30 Weekly token optimisation | ★ Self-review every week |

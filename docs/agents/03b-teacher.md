@@ -48,21 +48,21 @@ covers all personal agents.
 1. Open a session on **your Jarvis repository** (claude.ai/code or the mobile app), environment **Jarvis**.
 2. Say: **"Build an agent for a teacher to help me learn software development, mobile app development, IT and general technology. I've already created the repository <you>/agent-teacher
    and the environment Teach."**
-3. Jarvis asks the 11 required questions, then up to 31 choices. Suggested answers for this agent (its **basic
-   role**; give your **detailed roles, responsibilities and activities** at M3, or add them later by telling the
+3. Jarvis asks the 11 required questions (M1–M11), then up to 31 choices (D1–D31), the same build flow for every agent. Suggested answers for this agent (its **basic
+   role**; give your **detailed roles, responsibilities and activities** at M2 (Jobs), or add them later by telling the
    agent "from now on…"):
 
 | Question | Suggested answer |
 |---|---|
 | M1 Name and purpose | Teacher: help me learn software development, mobile apps, IT and technology, at my pace |
-| M3 Jobs | Learning plan per topic (on request), a short daily lesson or exercise, quizzes and spaced review of past topics, weekly progress summary |
-| M4 Instructions from | Only me |
+| M2 Jobs | Learning plan per topic (on request), a short daily lesson or exercise, quizzes and spaced review of past topics, weekly progress summary |
+| M3 Instructions from | Only me |
 | M5 Memory | ★ Files in its repository: what I've learned, quiz results, topics to review |
 | M6 Connections | None required; optionally a notes tool. It may create practice repositories under my personal account, with my OK |
 | M7 Channel | ★ Claude app (lessons arrive as the run's message; reply there to answer quizzes) |
 | M8 Schedule | 1 lesson a day at a time I choose (e.g. 07:30) + on demand |
 | M9 Always ask | ★ list, plus: creating repositories or accounts, anything that costs money |
-| M10 Token plan | ~7 runs/week + on-demand sessions |
+| M11 Token plan | ~7 runs/week + on-demand sessions |
 | D7 Learning | ★ all: it adapts lessons from my quiz results and feedback |
 | D31 Team | Personal board: role `teacher`, reports to owner, may message jarvis, researcher, career-coach |
 | D29 Model per routine | ★ The suggested models below (one-week trial) |

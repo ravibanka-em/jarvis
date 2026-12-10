@@ -48,21 +48,21 @@ covers all personal agents.
 1. Open a session on **your Jarvis repository** (claude.ai/code or the mobile app), environment **Jarvis**.
 2. Say: **"Build an agent for research on any topic or domain, for me and later for my firm's CEO, Marketing and Sales agents. I've already created the repository <you>/agent-research
    and the environment Research."**
-3. Jarvis asks the 11 required questions, then up to 31 choices. Suggested answers for this agent (its **basic
-   role**; give your **detailed roles, responsibilities and activities** at M3, or add them later by telling the
+3. Jarvis asks the 11 required questions (M1–M11), then up to 31 choices (D1–D31), the same build flow for every agent. Suggested answers for this agent (its **basic
+   role**; give your **detailed roles, responsibilities and activities** at M2 (Jobs), or add them later by telling the
    agent "from now on…"):
 
 | Question | Suggested answer |
 |---|---|
 | M1 Name and purpose | Researcher: deep, sourced research on any topic |
-| M3 Jobs | Research on request (on event), a short daily check for new requests |
-| M4 Instructions from | Me; research requests (only) from the CEO, Marketing and Sales agents once the firm board exists |
+| M2 Jobs | Research on request (on event), a short daily check for new requests |
+| M3 Instructions from | Me; research requests (only) from the CEO, Marketing and Sales agents once the firm board exists |
 | M5 Memory | ★ Files in its repository; reports saved in `reports/` |
 | M6 Connections | None required; optionally a notes tool |
 | M7 Channel | ★ Claude app |
 | M8 Schedule | 1 check a day on working days + on demand |
 | M9 Always ask | ★ list (it doesn't send anything outside) |
-| M10 Token plan | ~8 runs/week; research jobs over 25 steps need your OK |
+| M11 Token plan | ~8 runs/week; research jobs over 25 steps need your OK |
 | D31 Team | Personal board: role `researcher`, reports to owner, may message jarvis, teacher, career-coach. Later also the firm board (research requests from ceo, marketing-manager, sales-manager, finance-manager) |
 | D29 Model per routine | ★ The suggested models below (one-week trial) |
 | D30 Weekly token optimisation | ★ Self-review every week |

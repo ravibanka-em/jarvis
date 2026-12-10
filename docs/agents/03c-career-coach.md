@@ -48,21 +48,21 @@ covers all personal agents.
 1. Open a session on **your Jarvis repository** (claude.ai/code or the mobile app), environment **Jarvis**.
 2. Say: **"Build an agent for a career coach and counselor: career mapping, resume, interview prep and job-search strategy. I've already created the repository <you>/agent-career
    and the environment Career."**
-3. Jarvis asks the 11 required questions, then up to 31 choices. Suggested answers for this agent (its **basic
-   role**; give your **detailed roles, responsibilities and activities** at M3, or add them later by telling the
+3. Jarvis asks the 11 required questions (M1–M11), then up to 31 choices (D1–D31), the same build flow for every agent. Suggested answers for this agent (its **basic
+   role**; give your **detailed roles, responsibilities and activities** at M2 (Jobs), or add them later by telling the
    agent "from now on…"):
 
 | Question | Suggested answer |
 |---|---|
 | M1 Name and purpose | Career Coach & Counselor: map my career and help me move it forward |
-| M3 Jobs | Career map and paths, resume and LinkedIn profile edits (drafts), tailored applications per role, interview prep and mock interviews, job-search plan and weekly tracker, transition advice |
-| M4 Instructions from | Only me |
+| M2 Jobs | Career map and paths, resume and LinkedIn profile edits (drafts), tailored applications per role, interview prep and mock interviews, job-search plan and weekly tracker, transition advice |
+| M3 Instructions from | Only me |
 | M5 Memory | ★ Files in its repository: my experience, goals, applications, interview notes (private) |
 | M6 Connections | None required; optionally personal email (read, to track application replies) and a notes tool |
 | M7 Channel | ★ Claude app |
 | M8 Schedule | 1 check a week + on demand; daily during an active job search |
 | M9 Always ask | ★ list, plus: applying, messaging recruiters or employers, sharing my resume, anything public |
-| M10 Token plan | ~4 runs/week (raise during a job search) |
+| M11 Token plan | ~4 runs/week (raise during a job search) |
 | D31 Team | Personal board: role `career-coach`, reports to owner, may message jarvis, researcher, teacher (e.g. market research, a learning plan for a skill gap) |
 | D29 Model per routine | ★ The suggested models below (one-week trial) |
 | D30 Weekly token optimisation | ★ By Jarvis, from its Run Log |

@@ -103,7 +103,7 @@ lessons.
 
 ## Basic roles now, detailed roles at build time
 Each guide gives the agent's **basic role**. Give the detailed roles, responsibilities and activities when you
-build it (interview question M3), or add them any time later by telling the agent "from now on…".
+build it (interview question M2, Jobs), or add them any time later by telling the agent "from now on…".
 
 ## Talking to all your agents through Jarvis
 Every agent rewrites a one-page `memory/status.md` at the end of each run. Ask Jarvis **"update me on all
